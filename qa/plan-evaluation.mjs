@@ -4,16 +4,30 @@
 // Un seul outil de test : Playwright (navigateur pour l'interface, module request pour l'API).
 const A = "Mohamed Aziz Rouissi", B = "Mohamed Bouchahda", M = "Mohamed Hosni Missaoui";
 
+// Organisation en deux équipes de test (demande de l'encadrant) :
+// - équipe boîte noire : conçoit ses tests à partir des exigences, de l'interface et de l'API, SANS lire le code ;
+// - équipe boîte blanche : conçoit ses tests à partir du code source (décisions, conditions, chemins, couverture).
+export const EQUIPES = [
+  { nom: "Équipe boîte noire", membres: ["Mohamed Hosni Missaoui", "Mohamed Bouchahda"],
+    base: "Exigences EF / ENF, cas d'utilisation, interface et documentation de l'API",
+    interdit: "Lire le code source du backend ou du frontend",
+    techniques: "Partitions d'équivalence, valeurs limites, table de décision, transitions d'états, mesures (performance, affichage, navigateurs)" },
+  { nom: "Équipe boîte blanche", membres: ["Mohamed Aziz Rouissi"],
+    base: "Code source : contrôleurs Spring Boot, filtre de sécurité, code React",
+    interdit: "—",
+    techniques: "Couverture des instructions, des décisions, des conditions, des branches et des chemins" },
+];
+
 export const TYPES = [
-  { famille: "Fonctionnel", prefixe: "TF", titre: "Tests fonctionnels", question: "Que fait le système ?",
+  { famille: "Fonctionnel", prefixe: "TF", equipe: "Équipe boîte noire", titre: "Tests fonctionnels", question: "Que fait le système ?",
     def: "Ils évaluent les fonctionnalités que le système doit réaliser, à partir des spécifications (exigences, cas d'utilisation, règles de gestion)." },
-  { famille: "Non fonctionnel", prefixe: "TNF", titre: "Tests non fonctionnels", question: "Comment le système fonctionne-t-il ?",
+  { famille: "Non fonctionnel", prefixe: "TNF", equipe: "Équipe boîte noire", titre: "Tests non fonctionnels", question: "Comment le système fonctionne-t-il ?",
     def: "Ils évaluent les caractéristiques du système : performance, sécurité, utilisabilité, compatibilité, fiabilité." },
-  { famille: "Structurel", prefixe: "TST", titre: "Tests structurels (boîte blanche)", question: "Comment le système est-il construit ?",
+  { famille: "Structurel", prefixe: "TST", equipe: "Équipe boîte blanche", titre: "Tests structurels (boîte blanche)", question: "Comment le système est-il construit ?",
     def: "Ils sont conçus à partir de la structure interne du code (décisions, conditions, chemins) et mesurent la couverture atteinte. Ils sont exécutés au niveau de l'API (intégration)." },
-  { famille: "Lié aux changements", prefixe: "TC", titre: "Tests liés aux changements", question: "La correction fonctionne-t-elle sans rien casser ?",
+  { famille: "Lié aux changements", prefixe: "TC", equipe: "Équipe boîte noire", titre: "Tests liés aux changements", question: "La correction fonctionne-t-elle sans rien casser ?",
     def: "Tests de confirmation : rejouer les tests qui ont échoué après la correction. Tests de régression : rejouer les tests existants pour vérifier qu'une modification n'a pas introduit de défaut ailleurs." },
-  { famille: "Maintenance", prefixe: "TM", titre: "Tests de maintenance", question: "Le système reste-t-il correct après une évolution ?",
+  { famille: "Maintenance", prefixe: "TM", equipe: "Équipe boîte noire", titre: "Tests de maintenance", question: "Le système reste-t-il correct après une évolution ?",
     def: "Effectués sur le système existant lors de modifications, de migrations ou de mises à jour : tests des modifications puis tests de régression." },
 ];
 

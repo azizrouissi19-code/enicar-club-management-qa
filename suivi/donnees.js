@@ -40,11 +40,11 @@ window.SUIVI = {
       "objectifs": [
         {
           "texte": "Plan de test : 5 tests pour chacun des 5 types de test du cours",
-          "atteint": false
+          "atteint": true
         },
         {
           "texte": "Plan de test saisi dans l'outil de gestion des tests (GitHub), chaque test assigné",
-          "atteint": false
+          "atteint": true
         },
         {
           "texte": "Outil de test (Playwright) installé sur le poste, avec captures de la configuration et de l'environnement",
@@ -52,10 +52,37 @@ window.SUIVI = {
         },
         {
           "texte": "Rapport CR3 : CR1 + CR2 + besoins, architecture, conception",
+          "atteint": true
+        }
+      ],
+      "faits_marquants": "Plan de test rédigé : 25 tests, 5 par type de test du cours. Playwright installé et configuré sur le poste, 25 tests planifiés (captures dans le rapport). Rapport CR3 produit.",
+      "difficultes": "Les deux membres ne sont pas encore collaborateurs du dépôt GitHub : ils ne peuvent pas être assignés à leurs issues.",
+      "prochaines_etapes": "Organisation en équipe boîte noire / équipe boîte blanche ; écriture des premiers tests Playwright."
+    },
+    {
+      "semaine": "2026-S48",
+      "date_debut": "2026-11-23",
+      "phase": "Équipe boîte noire / boîte blanche — écriture des tests",
+      "statut": "Dans les temps",
+      "objectifs": [
+        {
+          "texte": "Plan de test saisi dans GitHub : jalon, 25 issues, tableau Projects",
+          "atteint": true
+        },
+        {
+          "texte": "Organisation en équipe boîte noire (Missaoui, Bouchahda) et équipe boîte blanche (Rouissi)",
+          "atteint": true
+        },
+        {
+          "texte": "Chaque membre invité sur le dépôt GitHub et assigné à ses tests",
+          "atteint": false
+        },
+        {
+          "texte": "Premiers tests Playwright écrits par chaque équipe",
           "atteint": false
         }
       ],
-      "faits_marquants": "",
+      "faits_marquants": "Plan saisi dans GitHub : jalon « CR2 — Plan de test », 25 issues (#74 à #98) avec libellés de type, d'équipe et de responsable, tableau Projects. Section « équipe boîte noire / équipe boîte blanche » ajoutée au rapport.",
       "difficultes": "",
       "prochaines_etapes": ""
     }
@@ -117,7 +144,7 @@ window.SUIVI = {
       "tache": "Plan de test (document) : stratégie, niveaux, 5 types de test, critères, répartition",
       "lot": "Tests",
       "membre": "Mohamed Aziz Rouissi",
-      "statut": "En cours",
+      "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-19"
     },
@@ -137,7 +164,7 @@ window.SUIVI = {
       "tache": "Conception des tests fonctionnels TF-01 à TF-05 (résultat attendu, technique, exigences)",
       "lot": "Tests",
       "membre": "Mohamed Hosni Missaoui",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-20"
     },
@@ -147,7 +174,7 @@ window.SUIVI = {
       "tache": "Conception des tests liés aux changements TC-01 à TC-05 (confirmation, régression)",
       "lot": "Tests",
       "membre": "Mohamed Hosni Missaoui",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Normale",
       "echeance": "2026-11-20"
     },
@@ -157,7 +184,7 @@ window.SUIVI = {
       "tache": "Conception des tests non fonctionnels TNF-01 à TNF-05 (performance, sécurité, utilisabilité, compatibilité, fiabilité)",
       "lot": "Tests",
       "membre": "Mohamed Bouchahda",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-20"
     },
@@ -167,7 +194,7 @@ window.SUIVI = {
       "tache": "Conception des tests de maintenance TM-01 à TM-05",
       "lot": "Tests",
       "membre": "Mohamed Bouchahda",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Normale",
       "echeance": "2026-11-20"
     },
@@ -177,7 +204,7 @@ window.SUIVI = {
       "tache": "Conception des tests structurels TST-01 à TST-05 (boîte blanche)",
       "lot": "Tests",
       "membre": "Mohamed Aziz Rouissi",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-20"
     },
@@ -187,7 +214,7 @@ window.SUIVI = {
       "tache": "Saisie du plan de test dans GitHub : une issue par test, assignée à son responsable",
       "lot": "Gestion",
       "membre": "Mohamed Aziz Rouissi",
-      "statut": "À faire",
+      "statut": "Terminée",
       "priorite": "Normale",
       "echeance": "2026-11-21"
     },
@@ -197,39 +224,79 @@ window.SUIVI = {
       "tache": "Rapport CR3 (CR1 + CR2 + besoins, architecture, conception) et revue formelle",
       "lot": "Rapport",
       "membre": "Mohamed Aziz Rouissi",
-      "statut": "En cours",
+      "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-21"
     },
     {
       "id": "t11",
       "semaine": "2026-S48",
-      "tache": "Exécution de TF-01 et TF-02 (Playwright)",
+      "tache": "Équipe boîte noire — écriture et exécution de TF-01 et TF-02 (Playwright)",
       "lot": "Tests",
       "membre": "Mohamed Hosni Missaoui",
       "statut": "À faire",
       "priorite": "Normale",
-      "echeance": "2026-11-27"
+      "echeance": "2026-12-01"
     },
     {
       "id": "t12",
       "semaine": "2026-S48",
-      "tache": "Exécution de TNF-01 (performance) et TNF-02 (sécurité) (Playwright)",
+      "tache": "Équipe boîte noire — écriture et exécution de TNF-01 (performance) et TNF-02 (sécurité) (Playwright)",
       "lot": "Tests",
       "membre": "Mohamed Bouchahda",
       "statut": "À faire",
       "priorite": "Normale",
-      "echeance": "2026-11-27"
+      "echeance": "2026-12-01"
     },
     {
       "id": "t13",
       "semaine": "2026-S48",
-      "tache": "Environnement de test et exécution des tests structurels TST-01 à TST-05 (Playwright)",
+      "tache": "Équipe boîte blanche — écriture et exécution des tests structurels TST-01 à TST-05 (Playwright)",
       "lot": "Infrastructure",
       "membre": "Mohamed Aziz Rouissi",
       "statut": "À faire",
       "priorite": "Normale",
-      "echeance": "2026-11-25"
+      "echeance": "2026-12-01"
+    },
+    {
+      "id": "t24",
+      "semaine": "2026-S48",
+      "tache": "Saisie du plan dans GitHub : jalon CR2, 25 issues, libellés et tableau Projects",
+      "lot": "Gestion",
+      "membre": "Mohamed Aziz Rouissi",
+      "statut": "Terminée",
+      "priorite": "Haute",
+      "echeance": "2026-11-28"
+    },
+    {
+      "id": "t25",
+      "semaine": "2026-S48",
+      "tache": "Organisation équipe boîte noire / équipe boîte blanche (règles, exemple commun, rapport)",
+      "lot": "Tests",
+      "membre": "Mohamed Aziz Rouissi",
+      "statut": "Terminée",
+      "priorite": "Haute",
+      "echeance": "2026-11-28"
+    },
+    {
+      "id": "t26",
+      "semaine": "2026-S48",
+      "tache": "Créer un compte GitHub, accepter l'invitation au dépôt et suivre ses issues TF et TC",
+      "lot": "Gestion",
+      "membre": "Mohamed Hosni Missaoui",
+      "statut": "À faire",
+      "priorite": "Haute",
+      "echeance": "2026-11-30"
+    },
+    {
+      "id": "t27",
+      "semaine": "2026-S48",
+      "tache": "Créer un compte GitHub, accepter l'invitation au dépôt et suivre ses issues TNF et TM",
+      "lot": "Gestion",
+      "membre": "Mohamed Bouchahda",
+      "statut": "À faire",
+      "priorite": "Haute",
+      "echeance": "2026-11-30"
     },
     {
       "id": "t14",
@@ -293,7 +360,6 @@ window.SUIVI = {
     }
   ],
   "phases": {
-    "2026-S48": "Exécution : tests fonctionnels, non fonctionnels et structurels",
     "2026-S49": "Exécution (suite) et suivi des anomalies",
     "2026-S50": "Tests de maintenance, tests liés aux changements et rapport final"
   }

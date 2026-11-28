@@ -3,7 +3,7 @@
 // Usage : node qa/report/build-conception.mjs  →  qa/report/Rapport_Conception_Plan_de_Test.html
 import { writeFileSync, readFileSync } from "node:fs";
 import { EXIGENCES, CAS, RESPONSABLE } from "../referentiel.mjs";
-import { PLAN, TYPES } from "../plan-evaluation.mjs";
+import { PLAN, TYPES, EQUIPES } from "../plan-evaluation.mjs";
 
 const window = {};
 new Function("window", readFileSync(new URL("../../suivi/donnees.js", import.meta.url), "utf8"))(window);
@@ -200,29 +200,49 @@ ${img("conception/cycleV.svg", "Correspondance entre phases de développement et
 <h2>4.4 Les cinq types de test du cours</h2>
 <p>Le chapitre 2 du cours distingue cinq types de test. Chacun répond à une question différente ; le plan en prévoit 5 de chaque.</p>
 <table><tr><th>Type</th><th>Question</th><th>Définition (cours, chapitre 2)</th><th>Tests</th><th>Responsable</th></tr>
-${TYPES.map((y) => `<tr><td><b>${y.titre}</b></td><td><i>${y.question}</i></td><td>${esc(y.def)}</td><td>${ids((t) => t.famille === y.famille)}</td><td>${respOf(y.famille)}</td></tr>`).join("")}</table>
+${TYPES.map((y) => `<tr><td><b>${y.titre}</b><br><span style="color:#0e7c86;font-size:8.5pt">${y.equipe}</span></td><td><i>${y.question}</i></td><td>${esc(y.def)}</td><td>${ids((t) => t.famille === y.famille)}</td><td>${respOf(y.famille)}</td></tr>`).join("")}</table>
 
-<h2>4.5 Tests fonctionnels (5)</h2>
+<h2>4.5 Équipe boîte noire et équipe boîte blanche</h2>
+<p>À la demande de l'encadrant, l'équipe est organisée en <b>deux équipes de test</b> qui n'abordent pas le logiciel de la même façon :</p>
+<ul><li>l'<b>équipe boîte noire</b> teste le logiciel <b>de l'extérieur</b>, comme un utilisateur : elle conçoit ses tests à partir des exigences et observe seulement les entrées et les sorties, <b>sans lire le code</b> ;</li>
+<li>l'<b>équipe boîte blanche</b> teste le logiciel <b>de l'intérieur</b> : elle conçoit ses tests en lisant le code source, pour que chaque décision, condition et chemin du code soit exécuté.</li></ul>
+<table><tr><th>Équipe</th><th>Membres</th><th>Se base sur</th><th>N'a pas le droit de</th><th>Techniques</th><th>Tests</th></tr>
+${EQUIPES.map((e) => `<tr><td><b>${e.nom}</b></td><td>${e.membres.join("<br>")}</td><td>${esc(e.base)}</td><td>${esc(e.interdit)}</td><td>${esc(e.techniques)}</td><td style="white-space:nowrap">${TYPES.filter((y) => y.equipe === e.nom).map((y) => `${y.prefixe}-01 à ${y.prefixe}-05`).join("<br>")}</td></tr>`).join("")}</table>
+<h3>Règles de fonctionnement</h3>
+<ol><li><b>Séparation :</b> l'équipe boîte noire travaille sur l'application démarrée (navigateur, API) et sur le cahier des exigences ; elle n'ouvre pas les dossiers <code>backend/src</code> et <code>frontend/src</code>.</li>
+<li><b>Conception indépendante :</b> chaque équipe conçoit ses tests sans voir ceux de l'autre, puis les saisit dans GitHub avec le libellé de son équipe.</li>
+<li><b>Mise en commun :</b> après l'exécution, l'équipe boîte blanche mesure la couverture du code atteinte par les tests de l'équipe boîte noire (TST-05) et signale les parties du code qu'aucun test n'a exécutées ; des tests sont ajoutés pour ces parties.</li>
+<li><b>Anomalies :</b> une anomalie trouvée par une équipe est re-testée par la même équipe (tests de confirmation TC-01 et TC-02).</li></ol>
+<h3>Exemple : la même fonction testée par les deux équipes</h3>
+<table><tr><th></th><th>Équipe boîte noire — TF-04</th><th>Équipe boîte blanche — TST-01</th></tr>
+<tr><td>Fonction</td><td colspan="2" style="text-align:center">Réservation d'une salle (exigence EF-09)</td></tr>
+<tr><td>Point de départ</td><td>L'exigence EF-09 et le diagramme d'états : une réservation commence à PENDING puis devient APPROVED ou REJECTED</td><td>Le code de <code>ReservationController.createReservation</code> et ses décisions : type de ressource, ressource existante, déjà réservée</td></tr>
+<tr><td>Comment les cas sont choisis</td><td>Transitions d'états, comme un utilisateur : un membre réserve, l'administration approuve, une seconde réservation est refusée</td><td>Couverture des décisions : chaque <code>if</code> du code est vrai au moins une fois et faux au moins une fois</td></tr>
+<tr><td>Ce que l'équipe observe</td><td>Ce qui s'affiche à l'écran</td><td>Le code de réponse de l'API (200, 400, 409) et les branches du code exécutées</td></tr>
+<tr><td>Ce qu'elle peut trouver</td><td>Une fonction qui ne correspond pas au besoin</td><td>Du code jamais exécuté, une condition oubliée, un cas d'erreur mal traité</td></tr></table>
+<p class="note">Les deux approches se complètent : la boîte noire vérifie que le logiciel fait ce qui est demandé ; la boîte blanche vérifie que tout le code écrit est testé.</p>
+
+<h2>4.6 Tests fonctionnels (5)</h2>
 <p>Ils vérifient <b>ce que fait</b> l'application : les règles métier des exigences fonctionnelles, en boîte noire.</p>
 ${tableType("Fonctionnel")}
 
-<h2>4.6 Tests non fonctionnels (5)</h2>
+<h2>4.7 Tests non fonctionnels (5)</h2>
 <p>Ils vérifient <b>comment se comporte</b> l'application : une caractéristique de qualité par test (performance, sécurité, utilisabilité, compatibilité, fiabilité).</p>
 ${tableType("Non fonctionnel")}
 
-<h2>4.7 Tests structurels — boîte blanche (5)</h2>
+<h2>4.8 Tests structurels — boîte blanche (5)</h2>
 <p>Ils sont conçus en lisant le <b>code</b> : chaque décision, condition ou chemin du code testé est exercé au moins une fois. Les quatre premiers visent les contrôleurs et le filtre de sécurité du backend, à travers l'API ; le cinquième mesure la couverture du code du frontend pendant les scénarios.</p>
 ${tableType("Structurel")}
 
-<h2>4.8 Tests liés aux changements (5)</h2>
+<h2>4.9 Tests liés aux changements (5)</h2>
 <p>Ils sont exécutés <b>après une modification</b> : les tests de <b>confirmation</b> rejouent le test qui avait échoué pour vérifier la correction ; les tests de <b>régression</b> rejouent les tests existants pour vérifier que rien d'autre n'a été cassé.</p>
 ${tableType("Lié aux changements")}
 
-<h2>4.9 Tests de maintenance (5)</h2>
+<h2>4.10 Tests de maintenance (5)</h2>
 <p>Ils portent sur le système existant lorsqu'il <b>évolue</b> : migration de la base, mises à jour, modification d'une fonction, changement de configuration. Chacun teste la modification puis enchaîne une régression.</p>
 ${tableType("Maintenance")}
 
-<h2>4.10 Techniques de test</h2>
+<h2>4.11 Techniques de test</h2>
 <table><tr><th>Famille</th><th>Technique</th><th>Tests</th></tr>
 <tr><td>Statique</td><td>Revue des exigences et revue de code</td><td>Reformulation des besoins en critères mesurables ; lecture du code pour concevoir TST-01 à TST-04 ; revue formelle du rapport (chapitre 10)</td></tr>
 <tr><td rowspan="4">Boîte noire</td><td>Partitions d'équivalence</td><td>TF-01, TF-02</td></tr>
@@ -236,29 +256,29 @@ ${tableType("Maintenance")}
 <tr><td>Liés aux changements</td><td>Confirmation et régression</td><td>TC-01 à TC-05 ; la régression termine aussi chaque test de maintenance</td></tr>
 <tr><td>Mesure</td><td>Charge, mise en page, navigateurs</td><td>TNF-01 (50 requêtes simultanées), TNF-03 (360 px), TNF-04 (deux navigateurs)</td></tr></table>
 
-<h2>4.11 Répartition des tests dans l'équipe</h2>
+<h2>4.12 Répartition des tests dans l'équipe</h2>
 <table><tr><th>Membre</th><th>Rôle</th>${TYPES.map((y) => `<th>${y.titre.replace(/^Tests /, "").replace(/ \(.*\)/, "").replace(/^./, (c) => c.toUpperCase())}</th>`).join("")}<th>Total</th></tr>
-${SUIVI.equipe.map((m) => `<tr><td><b>${m}</b></td><td>${m === SUIVI.chef ? "Chef d'équipe" : "Membre"}</td>${TYPES.map((y) => `<td>${ids((t) => t.resp === m && t.famille === y.famille) || "—"}</td>`).join("")}<td>${PLAN.filter((t) => t.resp === m).length}</td></tr>`).join("")}
+${SUIVI.equipe.map((m) => `<tr><td><b>${m}</b></td><td>${m === SUIVI.chef ? "Chef d'équipe" : "Membre"}<br><span style="color:#0e7c86;font-size:8.5pt">${(EQUIPES.find((e) => e.membres.includes(m)) || {}).nom || ""}</span></td>${TYPES.map((y) => `<td>${ids((t) => t.resp === m && t.famille === y.famille) || "—"}</td>`).join("")}<td>${PLAN.filter((t) => t.resp === m).length}</td></tr>`).join("")}
 <tr><td colspan="${TYPES.length + 2}"><b>Total</b></td><td><b>${PLAN.length}</b></td></tr></table>
 <p>La répartition suit les types de test. ${M_} prend les tests fonctionnels et les tests liés aux changements, qui rejouent surtout ses propres tests après chaque correction. ${B_} prend les tests non fonctionnels et les tests de maintenance, qui touchent l'environnement (base, versions, configuration). Le chef d'équipe, ${SUIVI.chef}, prend les tests structurels, qui demandent de lire le code du backend, en plus de la coordination : il relit les tests, suit l'avancement dans le tableau de suivi et valide les critères de sortie.</p>
 
-<h2>4.12 Matrice de traçabilité exigences → tests</h2>
+<h2>4.13 Matrice de traçabilité exigences → tests</h2>
 <table><tr><th>Exigence</th><th>Criticité</th><th>Tests qui la vérifieront</th></tr>
 ${EXIGENCES.map((e) => { const l = PLAN.filter((t) => t.ex.includes(e.id)).map((t) => t.id); return `<tr><td>${e.id} ${esc(e.titre)}</td><td>${e.crit}</td><td>${l.length ? l.join(", ") : "<i>hors périmètre de cette campagne</i>"}</td></tr>`; }).join("")}</table>
 <div class="note">Toutes les exigences <b>critiques</b> sont couvertes. Au total, ${EXIGENCES.filter((e) => PLAN.some((t) => t.ex.includes(e.id))).length} exigences sur ${EXIGENCES.length} sont vérifiées par au moins un test. Les autres, de criticité majeure ou mineure, sont hors périmètre de cette campagne et seront ajoutées si le temps le permet.</div>
 
-<h2>4.13 Environnement et données de test</h2>
+<h2>4.14 Environnement et données de test</h2>
 <ul>
 <li><b>Intégration et système :</b> backend réel sur MySQL 8 (Docker) ; chaque test crée ses propres données pour pouvoir être rejoué.</li>
 <li><b>Acceptation :</b> base réinitialisée ; comptes admin@enicar.tn et ahmed@enicar.tn.</li>
 <li><b>Navigateurs :</b> Microsoft Edge et Firefox, en 1440 × 900 et en 360 × 800 (smartphone).</li></ul>
-<h2>4.14 Critères d'entrée, de sortie et de suspension</h2>
+<h2>4.15 Critères d'entrée, de sortie et de suspension</h2>
 <table><tr><th>Critère</th><th>Définition</th></tr>
 <tr><td>Entrée</td><td>Application compilée et démarrée ; base de test accessible ; exigences et cas de test publiés sur GitHub</td></tr>
 <tr><td>Sortie</td><td>100 % des cas exécutés ; aucune anomalie critique ou majeure ouverte ; 100 % des exigences critiques couvertes ; couverture des instructions ≥ 70 % ; p95 &lt; 500 ms</td></tr>
 <tr><td>Suspension</td><td>Environnement indisponible ou anomalie bloquante empêchant plus de 30 % des tests</td></tr>
 <tr><td>Reprise</td><td>Correctif livré ; re-test de confirmation puis non-régression complète</td></tr></table>
-<h2>4.15 Gestion des anomalies et des tests</h2>
+<h2>4.16 Gestion des anomalies et des tests</h2>
 <p><b>Cycle de vie d'une anomalie :</b> Détectée → Confirmée → Corrigée → Re-testée → Fermée. <b>Gravité :</b> critique (sécurité, perte de données), majeure (fonction dégradée), mineure (gêne). Sur GitHub, chaque exigence, chaque cas de test et chaque anomalie est une issue ; une anomalie est liée à l'exigence concernée et au test qui l'a détectée, et la Pull Request qui la corrige la ferme. Les jalons représentent les campagnes de test.</p>
 
 <h1>5. Outil de test : Playwright</h1>
@@ -346,16 +366,19 @@ ${img("captures-outil/c4-uimode.png", "Interface graphique de Playwright (UI Mod
 ${img("captures-outil/c5-uimode-test.png", "UI Mode : fiche du test TST-01 — source, responsable et exigences en annotations, statut « Did not run »")}
 
 <h1>6. Le plan de test dans l'outil de gestion</h1>
-<p>Le plan de test est livré sous deux formes : ce document, et sa saisie dans l'outil de gestion des tests (GitHub). Chacun des ${PLAN.length} tests y devient une issue assignée à son responsable et rangée dans le jalon de la campagne.</p>
+<p>Le plan de test est livré sous deux formes : ce document, et sa saisie dans l'outil de gestion des tests (GitHub), où il est consultable à l'adresse <code>github.com/azizrouissi19-code/enicar-club-management-qa/milestone/4</code>. Chacun des ${PLAN.length} tests y est une issue assignée à son responsable et rangée dans le jalon de la campagne.</p>
 <table><tr><th>Élément GitHub</th><th>Contenu</th></tr>
 <tr><td>Jalon</td><td>« CR2 — Plan de test » : regroupe les ${PLAN.length} tests de la campagne</td></tr>
 <tr><td>Issues</td><td>${PLAN.length} issues : ${TYPES.map((y) => `5 <code>[${y.prefixe}-xx]</code>`).join(", ")}</td></tr>
-<tr><td>Libellés</td><td>Type : <code>fonctionnel</code>, <code>non fonctionnel</code>, <code>structurel</code>, <code>lié aux changements</code>, <code>maintenance</code> ; niveau : <code>intégration</code>, <code>système</code>, <code>acceptation</code></td></tr>
+<tr><td>Libellés</td><td>type : <code>type: fonctionnel</code>, <code>type: non fonctionnel</code>, <code>type: structurel</code>, <code>type: changements</code>, <code>type: maintenance</code> ; niveau : <code>niveau: intégration</code>, <code>niveau: système</code>, <code>niveau: acceptation</code> ; équipe : <code>équipe boîte noire</code>, <code>équipe boîte blanche</code> ; responsable : <code>responsable: …</code></td></tr>
 <tr><td>Assignation</td><td>${TYPES.map((y) => `${y.titre.replace(/ \(.*\)/, "")} : ${respOf(y.famille)}`).join(" · ")}</td></tr>
 <tr><td>Tableau Projects</td><td>Les ${PLAN.length} tests dans la colonne « À faire » au début de la campagne</td></tr></table>
+${img("captures-outil/g1-jalon.png", "Le jalon « CR2 — Plan de test » dans GitHub : les 25 tests, avec leurs libellés de type, de niveau, d'équipe et de responsable")}
+${img("captures-outil/g2-projects.png", "Le tableau GitHub Projects « CR2 — Plan de test » : les 25 tests dans la colonne Todo")}
+<p class="note">Seuls les membres invités comme collaborateurs du dépôt peuvent être assignés à une issue. En attendant l'invitation des deux membres, le libellé <code>responsable: …</code> indique le responsable de chaque test.</p>
 <h3>Exemple de fiche de test dans l'outil : issue [TST-01]</h3>
 ${code(`Titre : [TST-01] Décisions de ReservationController.createReservation
-Libellés : structurel · intégration          Assignée à : ${SUIVI.chef}          Jalon : CR2 — Plan de test
+Libellés : type: structurel · niveau: intégration · équipe boîte blanche · responsable: Aziz Rouissi          Assignée à : ${SUIVI.chef}          Jalon : CR2 — Plan de test
 
 | Niveau      | Technique                                          | Outil                        |
 |-------------|----------------------------------------------------|------------------------------|
@@ -366,6 +389,7 @@ Décisions du code à couvrir (vraie et fausse au moins une fois) :
 Vérifie : EF-09 (Réservation de ressources), ENF-02 (Sécurité et robustesse de l'API)
 Résultat attendu : 200 PENDING ; 400 ressource inexistante ou type inconnu ; 409 double réservation.
 Fichier : frontend/tests/plan/structurels/TST.spec.js`)}
+${img("captures-outil/g3-issue-TST01.png", "La fiche du test TST-01 dans GitHub (issue #84)")}
 
 <section class="part"><div class="k">PARTIE 3 — COMPLÉMENTS DU RAPPORT</div><div class="t">Besoins, architecture, conception et revue</div><ul><li>7. Spécification des besoins</li><li>8. Architecture</li><li>9. Conception</li><li>10. Revue formelle du rapport</li></ul></section>
 <h1>7. Spécification des besoins</h1>
