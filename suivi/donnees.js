@@ -72,14 +72,6 @@ window.SUIVI = {
         {
           "texte": "Organisation en équipe boîte noire (Missaoui, Bouchahda) et équipe boîte blanche (Rouissi)",
           "atteint": true
-        },
-        {
-          "texte": "Chaque membre invité sur le dépôt GitHub et assigné à ses tests",
-          "atteint": false
-        },
-        {
-          "texte": "Premiers tests Playwright écrits par chaque équipe",
-          "atteint": false
         }
       ],
       "faits_marquants": "Plan saisi dans GitHub : jalon « CR2 — Plan de test », 25 issues (#74 à #98) avec libellés de type, d'équipe et de responsable, tableau Projects. Section « équipe boîte noire / équipe boîte blanche » ajoutée au rapport.",
@@ -229,36 +221,6 @@ window.SUIVI = {
       "echeance": "2026-11-21"
     },
     {
-      "id": "t11",
-      "semaine": "2026-S48",
-      "tache": "Équipe boîte noire — écriture et exécution de TF-01 et TF-02 (Playwright)",
-      "lot": "Tests",
-      "membre": "Mohamed Hosni Missaoui",
-      "statut": "À faire",
-      "priorite": "Normale",
-      "echeance": "2026-12-01"
-    },
-    {
-      "id": "t12",
-      "semaine": "2026-S48",
-      "tache": "Équipe boîte noire — écriture et exécution de TNF-01 (performance) et TNF-02 (sécurité) (Playwright)",
-      "lot": "Tests",
-      "membre": "Mohamed Bouchahda",
-      "statut": "À faire",
-      "priorite": "Normale",
-      "echeance": "2026-12-01"
-    },
-    {
-      "id": "t13",
-      "semaine": "2026-S48",
-      "tache": "Équipe boîte blanche — écriture et exécution des tests structurels TST-01 à TST-05 (Playwright)",
-      "lot": "Infrastructure",
-      "membre": "Mohamed Aziz Rouissi",
-      "statut": "À faire",
-      "priorite": "Normale",
-      "echeance": "2026-12-01"
-    },
-    {
       "id": "t24",
       "semaine": "2026-S48",
       "tache": "Saisie du plan dans GitHub : jalon CR2, 25 issues, libellés et tableau Projects",
@@ -277,26 +239,6 @@ window.SUIVI = {
       "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-28"
-    },
-    {
-      "id": "t26",
-      "semaine": "2026-S48",
-      "tache": "Créer un compte GitHub, accepter l'invitation au dépôt et suivre ses issues TF et TC",
-      "lot": "Gestion",
-      "membre": "Mohamed Hosni Missaoui",
-      "statut": "À faire",
-      "priorite": "Haute",
-      "echeance": "2026-11-30"
-    },
-    {
-      "id": "t27",
-      "semaine": "2026-S48",
-      "tache": "Créer un compte GitHub, accepter l'invitation au dépôt et suivre ses issues TNF et TM",
-      "lot": "Gestion",
-      "membre": "Mohamed Bouchahda",
-      "statut": "À faire",
-      "priorite": "Haute",
-      "echeance": "2026-11-30"
     },
     {
       "id": "t14",
