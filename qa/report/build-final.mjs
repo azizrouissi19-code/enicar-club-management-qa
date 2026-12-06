@@ -67,22 +67,22 @@ const OUTILS = [
 
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport final atelier test logiciel</title>
 <style>
-@page{size:A4;margin:16mm 15mm 16mm 15mm}
+@page{size:A4;margin:11mm 12mm 11mm 12mm}
 :root{--c:#13233f;--c2:#0e7c86;--soft:#e9f3f4;--line:#cfd8e3}
-*{box-sizing:border-box}body{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:10pt;line-height:1.5;color:#1b1b1b;background:#fff;margin:0}
-h1{color:var(--c);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:19pt;border-bottom:3px solid var(--c2);padding-bottom:4px;margin:0 0 10px;page-break-before:always}
-h2{color:var(--c2);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:13pt;margin:16px 0 6px;page-break-after:avoid}
+*{box-sizing:border-box}body{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:9.4pt;line-height:1.38;color:#1b1b1b;background:#fff;margin:0}
+h1{color:var(--c);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:19pt;border-bottom:3px solid var(--c2);padding-bottom:4px;margin:14px 0 8px;page-break-after:avoid}
+h2{color:var(--c2);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:12pt;margin:11px 0 4px;page-break-after:avoid}
 h3{color:var(--c);font-size:10.8pt;margin:12px 0 4px;page-break-after:avoid}
 p{margin:4px 0 7px;text-align:justify}ul,ol{margin:3px 0 8px;padding-left:20px}li{margin:2px 0}
-table{width:100%;border-collapse:collapse;margin:6px 0 11px;font-size:8.7pt}tr{page-break-inside:avoid}
-th{background:var(--c);color:#fff;text-align:left;padding:4px 6px;font-weight:600}td{border:1px solid var(--line);padding:3px 6px;vertical-align:top}
+table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:8.2pt}tr{page-break-inside:avoid}
+th{background:var(--c);color:#fff;text-align:left;padding:4px 6px;font-weight:600}td{border:1px solid var(--line);padding:2px 5px;vertical-align:top}
 tr:nth-child(even) td{background:#f6f8fb}
 pre{font-family:Consolas,monospace;font-size:8pt;background:#f3f5f8;border-left:3px solid var(--c2);padding:7px 9px;white-space:pre-wrap;margin:5px 0 9px;page-break-inside:avoid}
 code{font-family:Consolas,monospace;font-size:8.6pt;background:#eef1f5;padding:0 3px}
-figure{margin:8px auto 12px;page-break-inside:avoid;text-align:center}figure img{max-width:100%}
+figure{margin:5px auto 8px;page-break-inside:avoid;text-align:center}figure img{max-width:100%;max-height:70mm;object-fit:contain}
 figcaption{font-size:8.4pt;color:#444;margin-top:4px}
 .note{background:var(--soft);border-left:4px solid var(--c2);padding:6px 10px;margin:8px 0}
-.cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover{height:272mm;display:flex;flex-direction:column;justify-content:space-between}
 .cover .top{color:var(--c2);font-weight:700;letter-spacing:1.5px;font-size:10pt}
 .cover .t{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:30pt;color:var(--c);font-weight:700;line-height:1.12;margin-top:46px}
 .cover .s{font-size:13.5pt;margin-top:12px;color:#333}
@@ -91,9 +91,9 @@ figcaption{font-size:8.4pt;color:#444;margin-top:4px}
 .toc div{display:flex;justify-content:space-between;border-bottom:1px dotted #aaa;padding:3px 0}.toc .l2{padding-left:18px;font-size:9.3pt;color:#333}
 .badge{display:inline-block;padding:0 7px;border-radius:9px;font-size:8pt;font-weight:600;background:#e6ecf3;color:#36495e}
 .b-f{background:#dff1e5;color:#17633a}.b-nf{background:#fbeed8;color:#7a4e00}
-.part{page-break-before:always;height:250mm;display:flex;flex-direction:column;justify-content:center;border-left:8px solid var(--c2);padding-left:24px}
+.part{page-break-before:always;border-left:6px solid var(--c2);padding:6px 0 6px 14px;margin-bottom:4px;background:var(--soft)}.part ul{display:none}
 .part .k{color:var(--c2);font-weight:700;letter-spacing:2px;font-size:11pt}
-.part .t{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:26pt;color:var(--c);font-weight:700;margin:8px 0 14px}
+.part .t{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:16pt;color:var(--c);font-weight:700;margin:2px 0 0}
 .part ul{font-size:11.5pt;color:#333}
 .v{display:inline-block;border-radius:999px;padding:1px 8px;font-weight:700;font-size:8pt;white-space:nowrap}
 .v.ok{background:#dcfce7;color:#166534}.v.fix{background:#fef3c7;color:#92400e}.v.na{background:#e5e7eb;color:#374151}
@@ -119,7 +119,7 @@ table.res td{font-size:8.3pt}
 <div><b>Date :</b> 6 décembre 2026 · Année universitaire 2026 – 2027</div>
 </div>
 </section>
-<section class="toc"><h1 style="page-break-before:always">Sommaire</h1>
+<section class="toc"><h1 style="page-break-before:always;margin-top:0">Sommaire</h1>
 <div>1. Introduction</div>
 <div><b>Partie 1 — CR1 : description du projet et outil de gestion des tests</b></div>
 <div class="l2">2. Description du projet · 3. Outil de gestion des tests : GitHub</div>
@@ -380,7 +380,6 @@ ${img("captures-outil/c2-environnement.png", "Environnement de test du poste : v
 
 <h2>5.8 Les tests du plan dans Playwright (état au CR2)</h2>
 <p>Playwright reconnaît les ${PLAN.length} tests du plan, dans les cinq dossiers, pour chacun des deux navigateurs (${PLAN.length * 2} exécutions prévues). Au moment du CR2, ils étaient déclarés « à écrire » (<code>test.fixme</code>) ; ils ont ensuite été écrits puis exécutés (chapitre 11).</p>
-${img("captures-outil/c3-liste.png", "Liste des 25 tests du plan par Playwright (npx playwright test --list)")}
 ${img("captures-outil/c4-uimode.png", "Interface graphique de Playwright (UI Mode) : arborescence des tests du plan, par type")}
 ${img("captures-outil/c5-uimode-test.png", "UI Mode : fiche du test TST-01 — source, responsable et exigences en annotations, statut « Did not run »")}
 
@@ -392,22 +391,9 @@ ${img("captures-outil/c5-uimode-test.png", "UI Mode : fiche du test TST-01 — s
 <tr><td>Libellés</td><td>type : <code>type: fonctionnel</code>, <code>type: non fonctionnel</code>, <code>type: structurel</code>, <code>type: changements</code>, <code>type: maintenance</code> ; niveau : <code>niveau: intégration</code>, <code>niveau: système</code>, <code>niveau: acceptation</code> ; équipe : <code>équipe boîte noire</code>, <code>équipe boîte blanche</code> ; responsable : <code>responsable: …</code></td></tr>
 <tr><td>Assignation</td><td>${TYPES.map((y) => `${y.titre.replace(/ \(.*\)/, "")} : ${respOf(y.famille)}`).join(" · ")}</td></tr>
 <tr><td>Tableau Projects</td><td>Les ${PLAN.length} tests dans la colonne « À faire » au début de la campagne</td></tr></table>
-${img("captures-outil/g1-jalon.png", "Le jalon « CR2 — Plan de test » dans GitHub : les 25 tests, avec leurs libellés de type, de niveau, d'équipe et de responsable")}
 ${img("captures-outil/g2-projects.png", "Le tableau GitHub Projects « CR2 — Plan de test » : les 25 tests dans la colonne Todo")}
 <p class="note">Seuls les membres invités comme collaborateurs du dépôt peuvent être assignés à une issue. En attendant l'invitation des deux membres, le libellé <code>responsable: …</code> indique le responsable de chaque test.</p>
 <h3>Exemple de fiche de test dans l'outil : issue [TST-01]</h3>
-${code(`Titre : [TST-01] Décisions de ReservationController.createReservation
-Libellés : type: structurel · niveau: intégration · équipe boîte blanche · responsable: Aziz Rouissi          Assignée à : ${SUIVI.chef}          Jalon : CR2 — Plan de test
-
-| Niveau      | Technique                                          | Outil                        |
-|-------------|----------------------------------------------------|------------------------------|
-| Intégration | Couverture des décisions (boîte blanche)           | Playwright — module request  |
-
-Décisions du code à couvrir (vraie et fausse au moins une fois) :
-  type = ROOM ?   type = EQUIPMENT ?   ressource existante ?   déjà réservée à cette date ?
-Vérifie : EF-09 (Réservation de ressources), ENF-02 (Sécurité et robustesse de l'API)
-Résultat attendu : 200 PENDING ; 400 ressource inexistante ou type inconnu ; 409 double réservation.
-Fichier : frontend/tests/plan/structurels/TST.spec.js`)}
 ${img("captures-outil/g3-issue-TST01.png", "La fiche du test TST-01 dans GitHub (issue #84)")}
 
 <section class="part"><div class="k">PARTIE 3 — COMPLÉMENTS DU RAPPORT</div><div class="t">Besoins, architecture, conception et revue</div><ul><li>7. Spécification des besoins</li><li>8. Architecture</li><li>9. Conception</li><li>10. Revue formelle du rapport</li></ul></section>
@@ -613,7 +599,7 @@ ${img("captures-outil/x3-issue-TST02-resultat.png", "Résultat d'exécution enre
 <p>Nous avons choisi de tester la plateforme de gestion des clubs de l'ENICarthage et en avons exprimé les besoins sous forme de ${EXIGENCES.length} exigences vérifiables. GitHub nous a servi d'outil de gestion des tests : chaque exigence, chaque test et chaque anomalie y est une issue, et les liens entre eux assurent la traçabilité. Le plan de test prévoit ${PLAN.length} tests, 5 pour chacun des 5 types du cours, répartis entre une équipe boîte noire (${EQUIPES[0].membres.join(", ")}) et une équipe boîte blanche (${EQUIPES[1].membres.join(", ")}), tous exécutés avec un seul outil, Playwright.</p>
 <p>L'exécution, en quatre itérations, a associé des techniques statiques (revue de code, ESLint, PMD, CPD, audit des dépendances) et dynamiques, des tests automatisés et des étapes manuelles. Elle a détecté <b>${ANOMALIES.length} anomalies</b> que les tests fonctionnels ne voyaient pas : une lenteur due à une requête SQL par club (test de performance), un contrôle d'accès oublié dans l'API (test structurel, boîte blanche) et une adresse d'API codée en dur (test de maintenance). Toutes ont été corrigées, confirmées par des tests de confirmation et suivies de tests de régression. La version finale v1.2.1 atteint tous les critères de sortie : couverture de ${COUV.global} %, temps de réponse au 95e centile de ${PERF2.p95} ms et aucune anomalie ouverte.</p>
 <p>Ce travail montre l'intérêt de combiner les types de test : chaque type a trouvé ce que les autres ne pouvaient pas voir. Les limites restent les tests unitaires (hors de ce plan), une mesure de charge depuis un seul poste, et les exigences de criticité mineure non couvertes (équipements, profil et notifications).</p>
-<h1>Annexe — Liens</h1>
+<h1 style="page-break-before:always">Annexe — Liens</h1>
 <p>Tous les éléments cités dans ce rapport sont consultables en ligne (dépôt public).</p>
 <table class="liens"><tr><th>Élément</th><th>Lien</th></tr><tr><td>Dépôt du projet (code, tests, résultats)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa">https://github.com/azizrouissi19-code/enicar-club-management-qa</a></td></tr><tr><td>Outil de gestion des tests : jalon « CR2 — Plan de test » (25 tests + 3 anomalies)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/milestone/4?closed=1">https://github.com/azizrouissi19-code/enicar-club-management-qa/milestone/4?closed=1</a></td></tr><tr><td>Tableau GitHub Projects du plan de test</td><td><a href="https://github.com/users/azizrouissi19-code/projects/2">https://github.com/users/azizrouissi19-code/projects/2</a></td></tr><tr><td>Exigences EF / ENF (issues #1 à #20)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+label%3Aexigence">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+label%3Aexigence</a></td></tr><tr><td>Tests de l'équipe boîte noire</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+milestone%3A%22CR2+%E2%80%94+Plan+de+test%22+label%3A%22%C3%A9quipe+bo%C3%AEte+noire%22">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+milestone%3A%22CR2+%E2%80%94+Plan+de+test%22+label%3A%22%C3%A9quipe+bo%C3%AEte+noire%22</a></td></tr><tr><td>Tests de l'équipe boîte blanche</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+milestone%3A%22CR2+%E2%80%94+Plan+de+test%22+label%3A%22%C3%A9quipe+bo%C3%AEte+blanche%22">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues?q=is%3Aissue+milestone%3A%22CR2+%E2%80%94+Plan+de+test%22+label%3A%22%C3%A9quipe+bo%C3%AEte+blanche%22</a></td></tr><tr><td>Anomalie ANO-20 (performance)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/99">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/99</a></td></tr><tr><td>Anomalie ANO-21 (contrôle d'accès)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/100">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/100</a></td></tr><tr><td>Anomalie ANO-22 (configuration)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/101">https://github.com/azizrouissi19-code/enicar-club-management-qa/issues/101</a></td></tr><tr><td>Versions testées (v1.0.2 à v1.2.1)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/tags">https://github.com/azizrouissi19-code/enicar-club-management-qa/tags</a></td></tr><tr><td>Historique des corrections (commits)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/commits/main">https://github.com/azizrouissi19-code/enicar-club-management-qa/commits/main</a></td></tr><tr><td>Scripts des 25 tests Playwright</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/frontend/tests/plan">https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/frontend/tests/plan</a></td></tr><tr><td>Configuration Playwright</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/blob/main/frontend/playwright.plan.config.js">https://github.com/azizrouissi19-code/enicar-club-management-qa/blob/main/frontend/playwright.plan.config.js</a></td></tr><tr><td>Résultats d'exécution, mesures et captures</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/qa/results/plan">https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/qa/results/plan</a></td></tr><tr><td>Analyse statique (ESLint, PMD, CPD, npm audit)</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/qa/results/plan/statique">https://github.com/azizrouissi19-code/enicar-club-management-qa/tree/main/qa/results/plan/statique</a></td></tr><tr><td>Tableau de suivi hebdomadaire de l'équipe</td><td><a href="https://azizrouissi19-code.github.io/enicar-club-management-qa/suivi/">https://azizrouissi19-code.github.io/enicar-club-management-qa/suivi/</a></td></tr><tr><td>Ce rapport (PDF) dans le dépôt</td><td><a href="https://github.com/azizrouissi19-code/enicar-club-management-qa/blob/main/qa/report/Rapport_Final_Atelier_Test_Logiciel_Clubs_ENICarthage.pdf">https://github.com/azizrouissi19-code/enicar-club-management-qa/blob/main/qa/report/Rapport_Final_Atelier_Test_Logiciel_Clubs_ENICarthage.pdf</a></td></tr></table>
 
