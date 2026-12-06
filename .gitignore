@@ -34,3 +34,4 @@ qa/results/*.exec
 # Rapports Playwright du plan (générés localement)
 qa/results/plan-report/
 qa/results/plan-artifacts/
+qa/results/plan-relances/

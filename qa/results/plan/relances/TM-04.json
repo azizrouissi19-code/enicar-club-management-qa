@@ -1,0 +1,12 @@
+[
+  {
+    "titre": "TF-04 : Réservation d'une salle puis approbation par l'administration",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-01 : Décisions de ReservationController.createReservation",
+    "projet": "edge",
+    "statut": "passed"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "titre": "TNF-02 : Mot de passe haché et jamais renvoyé par l'API",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-01 : Décisions de ReservationController.createReservation",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-02 : Conditions de EventController.createEvent",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-03 : Branches de AuthController.register",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-04 : Chemins du filtre TokenAuthenticationFilter",
+    "projet": "edge",
+    "statut": "passed"
+  }
+]

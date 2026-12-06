@@ -1,71 +1,51 @@
+/* eslint-disable no-empty-pattern -- Playwright exige la déstructuration du 1er argument, même vide */
 // Tests liés aux changements — La correction fonctionne-t-elle sans rien casser ?
-// Tests de confirmation : rejouer les tests qui ont échoué après la correction. Tests de régression : rejouer les tests existants pour vérifier qu'une modification n'a pas introduit de défaut ailleurs.
-// Fichier généré par qa/plan-squelette.mjs : les tests sont planifiés (test.fixme), pas encore écrits.
-import { test } from "@playwright/test";
+// Équipe boîte noire (Mohamed Hosni Missaoui). Confirmation : rejouer, sans les modifier, les tests qui avaient échoué.
+// Régression : rejouer les tests existants après une correction. Les tests sont relancés par Playwright lui-même.
+import { test, expect } from "@playwright/test";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { relancer, echecsInitiaux } from "../outils.js";
+
+const R = (exigences) => ({ annotation: [{ type: "responsable", description: "Mohamed Hosni Missaoui" }, { type: "exigences", description: exigences }] });
+const echappe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+mkdirSync("../qa/results/plan/relances", { recursive: true });
+
+async function verifier(ti, nom, tests, minimum = 1) {
+  writeFileSync(`../qa/results/plan/relances/${nom}.json`, JSON.stringify(tests, null, 2));
+  await ti.attach(`${nom}-tests-relances`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join("\n"), contentType: "text/plain" });
+  expect(tests.length, "nombre de tests relancés").toBeGreaterThanOrEqual(minimum);
+  for (const t of tests) expect.soft(t.statut, `[${t.projet}] ${t.titre}`).toBe("passed");
+}
 
 test.describe("Tests liés aux changements", () => {
-  // Système · Ré-exécution du test fonctionnel qui a échoué, sans le modifier
-  // Usage de Playwright : Navigateur · Exigences : EF-01, EF-02, EF-03, EF-06, EF-09
-  // Résultat attendu : Le test qui avait échoué (TF-xx) réussit sur la version corrigée
-  test.fixme("TC-01 : Confirmation d'une anomalie fonctionnelle corrigée", {
-    tag: ["@TC", "@système"],
-    annotation: [
-      { type: "responsable", description: "Mohamed Hosni Missaoui" },
-      { type: "exigences", description: "EF-01, EF-02, EF-03, EF-06, EF-09" },
-    ],
-  }, async ({ page }) => {
-    // À écrire par Mohamed Hosni Missaoui
+  test.describe.configure({ timeout: 20 * 60_000 });
+
+  // Confirmation · Système : tests fonctionnels (TF) en échec lors de la première exécution
+  test("TC-01 : Confirmation d'une anomalie fonctionnelle corrigée", { tag: ["@TC", "@système", "@regression"], ...R("EF-01, EF-02, EF-03, EF-06, EF-09") }, async ({}, ti) => {
+    const aConfirmer = echecsInitiaux().filter((t) => /^TF-/.test(t.titre));
+    test.skip(aConfirmer.length === 0, "Aucun test fonctionnel en échec lors de la première exécution : pas d'anomalie fonctionnelle à confirmer");
+    await verifier(ti, "TC-01", relancer(["--grep", `"${aConfirmer.map((t) => echappe(t.titre.split(" :")[0])).join("|")}"`]));
   });
 
-  // Intégration · Ré-exécution du test d'API qui a échoué
-  // Usage de Playwright : Module request · Exigences : ENF-02
-  // Résultat attendu : Le test de l'API qui avait échoué (TST-xx ou TNF-02) réussit sur la version corrigée
-  test.fixme("TC-02 : Confirmation d'une anomalie de l'API corrigée", {
-    tag: ["@TC", "@intégration"],
-    annotation: [
-      { type: "responsable", description: "Mohamed Hosni Missaoui" },
-      { type: "exigences", description: "ENF-02" },
-    ],
-  }, async ({ request }) => {
-    // À écrire par Mohamed Hosni Missaoui
+  // Confirmation · Intégration : tests de l'API (TNF, TST) en échec lors de la première exécution
+  test("TC-02 : Confirmation d'une anomalie de l'API corrigée", { tag: ["@TC", "@intégration", "@regression"], ...R("ENF-02") }, async ({}, ti) => {
+    const aConfirmer = echecsInitiaux().filter((t) => /^(TNF|TST)-/.test(t.titre));
+    test.skip(aConfirmer.length === 0, "Aucun test de l'API en échec lors de la première exécution");
+    await verifier(ti, "TC-02", relancer(["--project=edge", "--grep", `"${aConfirmer.map((t) => echappe(t.titre.split(" :")[0])).join("|")}"`]));
   });
 
-  // Système · Ré-exécution de TF-01 à TF-05
-  // Usage de Playwright : Navigateur · Exigences : EF-01, EF-02, EF-03, EF-06, EF-09
-  // Résultat attendu : TF-01 à TF-05 réussissent toujours après la correction
-  test.fixme("TC-03 : Régression fonctionnelle après chaque correctif", {
-    tag: ["@TC", "@système"],
-    annotation: [
-      { type: "responsable", description: "Mohamed Hosni Missaoui" },
-      { type: "exigences", description: "EF-01, EF-02, EF-03, EF-06, EF-09" },
-    ],
-  }, async ({ page }) => {
-    // À écrire par Mohamed Hosni Missaoui
+  // Régression · Système : TF-01 à TF-05 après chaque correctif
+  test("TC-03 : Régression fonctionnelle après chaque correctif", { tag: ["@TC", "@système", "@regression"], ...R("EF-01, EF-02, EF-03, EF-06, EF-09") }, async ({}, ti) => {
+    await verifier(ti, "TC-03", relancer(["--project=edge", "--grep", "@TF"]), 5);
   });
 
-  // Intégration · Ré-exécution de TST-01 à TST-04 et TNF-02
-  // Usage de Playwright : Module request · Exigences : EF-03, EF-06, EF-09, ENF-01, ENF-02
-  // Résultat attendu : Aucun test de l'API ne passe d'un succès à un échec
-  test.fixme("TC-04 : Régression de l'API après une modification du backend", {
-    tag: ["@TC", "@intégration"],
-    annotation: [
-      { type: "responsable", description: "Mohamed Hosni Missaoui" },
-      { type: "exigences", description: "EF-03, EF-06, EF-09, ENF-01, ENF-02" },
-    ],
-  }, async ({ request }) => {
-    // À écrire par Mohamed Hosni Missaoui
+  // Régression · Intégration : TST-01 à TST-04 et TNF-02 après une modification du backend
+  test("TC-04 : Régression de l'API après une modification du backend", { tag: ["@TC", "@intégration", "@regression"], ...R("EF-03, EF-06, EF-09, ENF-01, ENF-02") }, async ({}, ti) => {
+    await verifier(ti, "TC-04", relancer(["--project=edge", "--grep", '"TST-0[1-4]|TNF-02"']), 5);
   });
 
-  // Système · Ré-exécution de toute la suite sur Edge et Firefox
-  // Usage de Playwright : Projets Edge et Firefox · Exigences : ENF-05
-  // Résultat attendu : Toute la suite réussit sur les deux navigateurs avant de livrer la version
-  test.fixme("TC-05 : Régression complète sur deux navigateurs avant une version", {
-    tag: ["@TC", "@système"],
-    annotation: [
-      { type: "responsable", description: "Mohamed Hosni Missaoui" },
-      { type: "exigences", description: "ENF-05" },
-    ],
-  }, async ({ page }) => {
-    // À écrire par Mohamed Hosni Missaoui
+  // Régression complète · Système : toute la suite, Edge et Firefox (sans les tests manuels, de maintenance et de régression)
+  test("TC-05 : Régression complète sur deux navigateurs avant une version", { tag: ["@TC", "@système", "@regression"], ...R("ENF-05") }, async ({}, ti) => {
+    await verifier(ti, "TC-05", relancer(["--grep-invert", '"@regression|@manuel|@maintenance"']), 15);
   });
 });

@@ -1,0 +1,97 @@
+{
+  "global": 81.5,
+  "fichiers": [
+    {
+      "fichier": "pages/SettingsPage.jsx",
+      "couverture": 50.4
+    },
+    {
+      "fichier": "pages/ProfilePage.jsx",
+      "couverture": 55.2
+    },
+    {
+      "fichier": "pages/EventsPage.jsx",
+      "couverture": 56.7
+    },
+    {
+      "fichier": "pages/RegisterPage.jsx",
+      "couverture": 56.9
+    },
+    {
+      "fichier": "pages/NotificationsPage.jsx",
+      "couverture": 57.9
+    },
+    {
+      "fichier": "components/ErrorAlert.jsx",
+      "couverture": 69.7
+    },
+    {
+      "fichier": "components/ProtectedRoute.jsx",
+      "couverture": 76.2
+    },
+    {
+      "fichier": "components/Layout.jsx",
+      "couverture": 79.6
+    },
+    {
+      "fichier": "pages/ReservationsPage.jsx",
+      "couverture": 81.4
+    },
+    {
+      "fichier": "api/errors.js",
+      "couverture": 82.7
+    },
+    {
+      "fichier": "context/AuthContext.jsx",
+      "couverture": 85.3
+    },
+    {
+      "fichier": "api/axios.js",
+      "couverture": 88.1
+    },
+    {
+      "fichier": "components/Sidebar.jsx",
+      "couverture": 94.2
+    },
+    {
+      "fichier": "pages/LoginPage.jsx",
+      "couverture": 94.4
+    },
+    {
+      "fichier": "pages/ClubsPage.jsx",
+      "couverture": 95.5
+    },
+    {
+      "fichier": "App.jsx",
+      "couverture": 95.9
+    },
+    {
+      "fichier": "pages/EquipmentPage.jsx",
+      "couverture": 95.9
+    },
+    {
+      "fichier": "pages/RoomsPage.jsx",
+      "couverture": 96
+    },
+    {
+      "fichier": "pages/DashboardPage.jsx",
+      "couverture": 97.2
+    },
+    {
+      "fichier": "main.jsx",
+      "couverture": 100
+    },
+    {
+      "fichier": "context/useAuth.js",
+      "couverture": 100
+    }
+  ],
+  "non_couverts": [
+    "pages/SettingsPage.jsx",
+    "pages/ProfilePage.jsx",
+    "pages/EventsPage.jsx",
+    "pages/RegisterPage.jsx",
+    "pages/NotificationsPage.jsx",
+    "components/ErrorAlert.jsx"
+  ]
+}

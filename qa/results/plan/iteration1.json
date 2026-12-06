@@ -1,0 +1,2249 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.plan.config.js",
+      "--grep-invert",
+      "@regression|@maintenance"
+    ],
+    "configFile": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\playwright.plan.config.js",
+    "rootDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "snapshotDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "fr-FR",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      },
+      {
+        "grep": {},
+        "grepInvert": {},
+        "outputDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox",
+        "testDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "snapshotDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "fr-FR",
+          "browserName": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../qa/results/plan/resultats.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../qa/results/plan-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --port 5173 --strictPort",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "fonctionnels\\TF.spec.js",
+      "file": "fonctionnels/TF.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests fonctionnels",
+          "file": "fonctionnels/TF.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TF-01 : Connexion avec des identifiants valides et invalides",
+              "ok": true,
+              "tags": [
+                "TF",
+                "système"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-01",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6577,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Classe valide : admin@enicar.tn / admin123",
+                          "duration": 2747
+                        },
+                        {
+                          "title": "Classe invalide : mot de passe erroné",
+                          "duration": 1719
+                        },
+                        {
+                          "title": "Classe invalide : e-mail inconnu",
+                          "duration": 1110
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:38:49.701Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-01",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-01-1-connexion-valide",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97002-fiants-valides-et-invalides-edge\\attachments\\TF-01-1-connexion-valide-a7fcff72fb91cf3f001bf1ee85035f210fe00411.png"
+                        },
+                        {
+                          "name": "TF-01-2-connexion-refusee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97002-fiants-valides-et-invalides-edge\\attachments\\TF-01-2-connexion-refusee-e233f4f098e2f84aac57c171fd1d35c0436ae75f.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-01",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7669,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Classe valide : admin@enicar.tn / admin123",
+                          "duration": 3449
+                        },
+                        {
+                          "title": "Classe invalide : mot de passe erroné",
+                          "duration": 2263
+                        },
+                        {
+                          "title": "Classe invalide : e-mail inconnu",
+                          "duration": 491
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:40:59.558Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-01",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-01-1-connexion-valide",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97002-fiants-valides-et-invalides-firefox\\attachments\\TF-01-1-connexion-valide-8234930c643a6fadb2276922fd8f40a0b5b29ec0.png"
+                        },
+                        {
+                          "name": "TF-01-2-connexion-refusee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97002-fiants-valides-et-invalides-firefox\\attachments\\TF-01-2-connexion-refusee-c7d33cd8f7714299c86333e6993ed5a3b8b0d56d.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b27a345d71f73444b713-c4769633bf99786e6039",
+              "file": "fonctionnels/TF.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TF-02 : Inscription : adresse institutionnelle et longueur du mot de passe",
+              "ok": true,
+              "tags": [
+                "TF",
+                "système"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 32,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 32,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Valeur limite invalide : mot de passe de 5 caractères",
+                          "duration": 2181
+                        },
+                        {
+                          "title": "Partition invalide : adresse @gmail.com",
+                          "duration": 1794
+                        },
+                        {
+                          "title": "Valeur limite valide : 6 caractères et adresse @enicar.tn",
+                          "duration": 2004
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:38:57.140Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 32,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 32,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-02-1-mot-de-passe-5",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-edge\\attachments\\TF-02-1-mot-de-passe-5-9233eb137dbc4bc272f98ff22a39cb9007a49d22.png"
+                        },
+                        {
+                          "name": "TF-02-2-adresse-gmail",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-edge\\attachments\\TF-02-2-adresse-gmail-e8e0873551b7b28c8613afd23fd401a10edaa910.png"
+                        },
+                        {
+                          "name": "TF-02-3-inscription-valide",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-edge\\attachments\\TF-02-3-inscription-valide-043af37b4f43a9b2218643f8f03c4204dff21b7e.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 32,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 32,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6903,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Valeur limite invalide : mot de passe de 5 caractères",
+                          "duration": 2964
+                        },
+                        {
+                          "title": "Partition invalide : adresse @gmail.com",
+                          "duration": 2599
+                        },
+                        {
+                          "title": "Valeur limite valide : 6 caractères et adresse @enicar.tn",
+                          "duration": 856
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:41:08.222Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 32,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 32,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-02-1-mot-de-passe-5",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-firefox\\attachments\\TF-02-1-mot-de-passe-5-13bcbee5e7329d3aacd5f15e71ecb8c671fbc047.png"
+                        },
+                        {
+                          "name": "TF-02-2-adresse-gmail",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-firefox\\attachments\\TF-02-2-adresse-gmail-5aa970ffdc9ff79b6953de5a5294ce9e1b4c7d77.png"
+                        },
+                        {
+                          "name": "TF-02-3-inscription-valide",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-2e074-et-longueur-du-mot-de-passe-firefox\\attachments\\TF-02-3-inscription-valide-a334cc5c43d9a8fd21a80eacb62707b257b08701.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b27a345d71f73444b713-955ad4999b808e022393",
+              "file": "fonctionnels/TF.spec.js",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "TF-03 : Création d'un événement dans la limite de capacité de la salle",
+              "ok": true,
+              "tags": [
+                "TF",
+                "système"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 60,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-06",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 60,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7316,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Valeur limite invalide : 41 participants",
+                          "duration": 2389
+                        },
+                        {
+                          "title": "Valeur limite valide : 40 participants",
+                          "duration": 1464
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:39:03.812Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 60,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-06",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 60,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-03-1-41-participants",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-00ae4-ite-de-capacité-de-la-salle-edge\\attachments\\TF-03-1-41-participants-96d6c81f67d4141e670165783f1d811a3c63f8db.png"
+                        },
+                        {
+                          "name": "TF-03-2-40-participants",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-00ae4-ite-de-capacité-de-la-salle-edge\\attachments\\TF-03-2-40-participants-926a23f0ffbc4c858f7d701040ae058b706b8fe7.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 60,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-06",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 60,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Valeur limite invalide : 41 participants",
+                          "duration": 779
+                        },
+                        {
+                          "title": "Valeur limite valide : 40 participants",
+                          "duration": 837
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:41:15.156Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 60,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-06",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 60,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-03-1-41-participants",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-00ae4-ite-de-capacité-de-la-salle-firefox\\attachments\\TF-03-1-41-participants-17741b4705cf9a9d5c50f8ef497cd999b0918dab.png"
+                        },
+                        {
+                          "name": "TF-03-2-40-participants",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-00ae4-ite-de-capacité-de-la-salle-firefox\\attachments\\TF-03-2-40-participants-7aeb6c1be5a6e5ba4290982e60b217884bf983d0.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b27a345d71f73444b713-bb45b25385be23311702",
+              "file": "fonctionnels/TF.spec.js",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "TF-04 : Réservation d'une salle puis approbation par l'administration",
+              "ok": true,
+              "tags": [
+                "TF",
+                "acceptation"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12918,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Un membre réserve la salle : statut PENDING",
+                          "duration": 5275
+                        },
+                        {
+                          "title": "L'administration approuve : PENDING → APPROVED",
+                          "duration": 3455
+                        },
+                        {
+                          "title": "Un autre membre réserve la même salle à la même date : refus",
+                          "duration": 3258
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:39:11.175Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-04-1-reservation-pending",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-edge\\attachments\\TF-04-1-reservation-pending-51504a7500d402e47c6c96aacf13dcb8a734d686.png"
+                        },
+                        {
+                          "name": "TF-04-2-reservation-approuvee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-edge\\attachments\\TF-04-2-reservation-approuvee-55edf0d2859aa5c47409bbe9053ccf07415ca152.png"
+                        },
+                        {
+                          "name": "TF-04-3-double-reservation-refusee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-edge\\attachments\\TF-04-3-double-reservation-refusee-ed3688637c254aad1c8aa2a602d410daf8c88a14.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7752,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Un membre réserve la salle : statut PENDING",
+                          "duration": 4188
+                        },
+                        {
+                          "title": "L'administration approuve : PENDING → APPROVED",
+                          "duration": 1523
+                        },
+                        {
+                          "title": "Un autre membre réserve la même salle à la même date : refus",
+                          "duration": 1538
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:41:20.520Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-04-1-reservation-pending",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-firefox\\attachments\\TF-04-1-reservation-pending-d86cebea3f232f2347f8b87ec113a900572f9a65.png"
+                        },
+                        {
+                          "name": "TF-04-2-reservation-approuvee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-firefox\\attachments\\TF-04-2-reservation-approuvee-b996238891ddccd98c7fa47113893e71d3323c4d.png"
+                        },
+                        {
+                          "name": "TF-04-3-double-reservation-refusee",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-a0069-bation-par-l-administration-firefox\\attachments\\TF-04-3-double-reservation-refusee-fc41ad8ecfa2a7e190644ded4731e1afcc42737f.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b27a345d71f73444b713-904cc2a2f356297b444a",
+              "file": "fonctionnels/TF.spec.js",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "TF-05 : Actions visibles selon le rôle (membre, président, administration)",
+              "ok": true,
+              "tags": [
+                "TF",
+                "système"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-03, EF-04, EF-05, EF-07",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14068,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Profil membre",
+                          "duration": 4747
+                        },
+                        {
+                          "title": "Profil président",
+                          "duration": 4241
+                        },
+                        {
+                          "title": "Profil administration",
+                          "duration": 4171
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:39:24.140Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-03, EF-04, EF-05, EF-07",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-05-administration-reservations",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97244-e-président-administration--edge\\attachments\\TF-05-administration-reservations-7dbdabf1519aa80e65e3496ee3746b36709f4d26.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-03, EF-04, EF-05, EF-07",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Profil membre",
+                          "duration": 5118
+                        },
+                        {
+                          "title": "Profil président",
+                          "duration": 2902
+                        },
+                        {
+                          "title": "Profil administration",
+                          "duration": 3326
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:41:28.291Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-03, EF-04, EF-05, EF-07",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\fonctionnels\\TF.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TF-05-administration-reservations",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\fonctionnels-TF-Tests-fonc-97244-e-président-administration--firefox\\attachments\\TF-05-administration-reservations-5ee2165539c62798bf4a295b8d361217e9dba267.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b27a345d71f73444b713-e4921cb61e695375d941",
+              "file": "fonctionnels/TF.spec.js",
+              "line": 124,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "non-fonctionnels\\TNF.spec.js",
+      "file": "non-fonctionnels/TNF.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests non fonctionnels",
+          "file": "non-fonctionnels/TNF.spec.js",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TNF-01 : Temps de réponse sous 50 requêtes simultanées",
+              "ok": false,
+              "tags": [
+                "TNF",
+                "système",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-03",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 11,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 914,
+                      "error": {
+                        "message": "Error: 95e centile du temps de réponse (ms)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m638.8891000000003\u001b[39m",
+                        "stack": "Error: 95e centile du temps de réponse (ms)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m638.8891000000003\u001b[39m\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:23:57",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                          "column": 57,
+                          "line": 23
+                        },
+                        "snippet": " \u001b[90m 21 |\u001b[39m     writeFileSync(\u001b[32m\"../qa/results/plan/TNF-01-mesures.json\"\u001b[39m\u001b[33m,\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(bilan\u001b[33m,\u001b[39m \u001b[36mnull\u001b[39m\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m     expect(bilan\u001b[33m.\u001b[39merreurs\u001b[33m,\u001b[39m \u001b[32m\"requêtes en erreur\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 23 |\u001b[39m     expect(p95\u001b[33m,\u001b[39m \u001b[32m\"95e centile du temps de réponse (ms)\"\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 24 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[90m// Sécurité · Intégration · Inspection des réponses\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "column": 57,
+                            "line": 23
+                          },
+                          "message": "Error: 95e centile du temps de réponse (ms)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m638.8891000000003\u001b[39m\n\n  21 |     writeFileSync(\"../qa/results/plan/TNF-01-mesures.json\", JSON.stringify(bilan, null, 2));\n  22 |     expect(bilan.erreurs, \"requêtes en erreur\").toBe(0);\n> 23 |     expect(p95, \"95e centile du temps de réponse (ms)\").toBeLessThan(500);\n     |                                                         ^\n  24 |   });\n  25 |\n  26 |   // Sécurité · Intégration · Inspection des réponses\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:23:57"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:39:38.325Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-03",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 11,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "mesures",
+                          "contentType": "application/json",
+                          "body": "ewogICJyZXF1ZXRlcyI6IDUwLAogICJlcnJldXJzIjogMCwKICAibWluIjogMzM5LAogICJtb3llbm5lIjogNTE5LjIsCiAgInA5NSI6IDYzOC45LAogICJtYXgiOiA2NDYuNAp9"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-14f7e-ous-50-requêtes-simultanées-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-14f7e-ous-50-requêtes-simultanées-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "column": 57,
+                        "line": 23
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1a826f38de2fb5f6b9fa-cf8901f209d7dc228c02",
+              "file": "non-fonctionnels/TNF.spec.js",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TNF-02 : Mot de passe haché et jamais renvoyé par l'API",
+              "ok": true,
+              "tags": [
+                "TNF",
+                "intégration",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 27,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-01",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 27,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 829,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:39:41.928Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 27,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-01",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 27,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1a826f38de2fb5f6b9fa-e29ef6db2a53f7a77007",
+              "file": "non-fonctionnels/TNF.spec.js",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "TNF-04 : Mêmes parcours sous Microsoft Edge et Firefox",
+              "ok": false,
+              "tags": [
+                "TNF",
+                "système",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 66,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-05",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 66,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5448,
+                      "error": {
+                        "message": "Error: locator.isVisible: Error: strict mode violation: getByRole('heading', { name: /Compatibilité edge 40/ }) resolved to 2 elements:\n    1) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796559942327180</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796559942327180' })\n    2) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796560073598806</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796560073598806' })\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: /Compatibilité edge 40/ })\u001b[22m\n",
+                        "stack": "Error: locator.isVisible: Error: strict mode violation: getByRole('heading', { name: /Compatibilité edge 40/ }) resolved to 2 elements:\n    1) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796559942327180</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796559942327180' })\n    2) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796560073598806</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796560073598806' })\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: /Compatibilité edge 40/ })\u001b[22m\n\n    at parcours (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:84:181)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:99:18",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                          "column": 181,
+                          "line": 84
+                        },
+                        "snippet": " \u001b[90m 82 |\u001b[39m         \u001b[36mawait\u001b[39m champs\u001b[33m.\u001b[39mnth(\u001b[35m3\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[33mString\u001b[39m(n))\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m         \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Créer\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m         r[\u001b[32m`${n} participants`\u001b[39m] \u001b[33m=\u001b[39m n \u001b[33m===\u001b[39m \u001b[35m41\u001b[39m \u001b[33m?\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"alert\"\u001b[39m)\u001b[33m.\u001b[39mtextContent())\u001b[33m.\u001b[39mtrim() \u001b[33m:\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"heading\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m`Compatibilité ${nom} 40`\u001b[39m) })\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m       }\n \u001b[90m 86 |\u001b[39m       \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m`../qa/results/plan/captures/TNF-04-${nom}.png`\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m       \u001b[36mawait\u001b[39m ti\u001b[33m.\u001b[39mattach(\u001b[32m`TNF-04-${nom}`\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m \u001b[32m`../qa/results/plan/captures/TNF-04-${nom}.png`\u001b[39m\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"image/png\"\u001b[39m })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "column": 181,
+                            "line": 84
+                          },
+                          "message": "Error: locator.isVisible: Error: strict mode violation: getByRole('heading', { name: /Compatibilité edge 40/ }) resolved to 2 elements:\n    1) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796559942327180</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796559942327180' })\n    2) <h3 class=\"text-white text-lg font-bold mb-2\">Compatibilité edge 40 1796560073598806</h3> aka getByRole('heading', { name: 'Compatibilité edge 40 1796560073598806' })\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('heading', { name: /Compatibilité edge 40/ })\u001b[22m\n\n\n  82 |         await champs.nth(3).fill(String(n));\n  83 |         await page.getByRole(\"button\", { name: \"Créer\" }).click();\n> 84 |         r[`${n} participants`] = n === 41 ? (await page.getByRole(\"alert\").textContent()).trim() : await page.getByRole(\"heading\", { name: new RegExp(`Compatibilité ${nom} 40`) }).isVisible();\n     |                                                                                                                                                                                     ^\n  85 |       }\n  86 |       await page.screenshot({ path: `../qa/results/plan/captures/TNF-04-${nom}.png` });\n  87 |       await ti.attach(`TNF-04-${nom}`, { path: `../qa/results/plan/captures/TNF-04-${nom}.png`, contentType: \"image/png\" });\n    at parcours (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:84:181)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js:99:18"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:39:52.988Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 66,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-05",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 66,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-9f951-s-Microsoft-Edge-et-Firefox-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-9f951-s-Microsoft-Edge-et-Firefox-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-9f951-s-Microsoft-Edge-et-Firefox-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "column": 181,
+                        "line": 84
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1a826f38de2fb5f6b9fa-2d5cc26842a2c948ad3b",
+              "file": "non-fonctionnels/TNF.spec.js",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "TNF-05 : Données conservées après un redémarrage du serveur",
+              "ok": true,
+              "tags": [
+                "TNF",
+                "système",
+                "manuel"
+              ],
+              "tests": [
+                {
+                  "timeout": 360000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 107,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-08",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                        "line": 107,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 38118,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "\n>>> TNF-05 : ARRÊTEZ maintenant le backend (port 9090), puis redémarrez-le.\n\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Étape manuelle : le testeur arrête le serveur…",
+                          "duration": 10971
+                        },
+                        {
+                          "title": "… puis le redémarre",
+                          "duration": 26213
+                        }
+                      ],
+                      "startTime": "2026-12-06T12:40:01.518Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 107,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-08",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 107,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "avant",
+                          "contentType": "application/json",
+                          "body": "eyJjbHVicyI6MTQsImV2ZW5lbWVudHMiOjM4LCJzYWxsZXMiOjUyLCJyZXNlcnZhdGlvbnMiOjM0fQ=="
+                        },
+                        {
+                          "name": "apres",
+                          "contentType": "application/json",
+                          "body": "eyJjbHVicyI6MTQsImV2ZW5lbWVudHMiOjM4LCJzYWxsZXMiOjUyLCJyZXNlcnZhdGlvbnMiOjM0fQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1a826f38de2fb5f6b9fa-1e664b4de6c2c4dd0e1f",
+              "file": "non-fonctionnels/TNF.spec.js",
+              "line": 107,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "",
+              "file": "non-fonctionnels/TNF.spec.js",
+              "line": 42,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TNF-03 : Affichage sur smartphone (360 × 800)",
+                  "ok": true,
+                  "tags": [
+                    "TNF",
+                    "système"
+                  ],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 44,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-04",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 44,
+                            "column": 5
+                          }
+                        }
+                      ],
+                      "expectedStatus": "passed",
+                      "projectId": "edge",
+                      "projectName": "edge",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9120,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "Connexion (/login)",
+                              "duration": 1364
+                            },
+                            {
+                              "title": "Tableau de bord (/dashboard)",
+                              "duration": 1452
+                            },
+                            {
+                              "title": "Clubs (/clubs)",
+                              "duration": 1344
+                            },
+                            {
+                              "title": "Événements (/events)",
+                              "duration": 1191
+                            },
+                            {
+                              "title": "Réservations (/reservations)",
+                              "duration": 1184
+                            }
+                          ],
+                          "startTime": "2026-12-06T12:39:42.857Z",
+                          "annotations": [
+                            {
+                              "type": "responsable",
+                              "description": "Mohamed Bouchahda",
+                              "location": {
+                                "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                                "line": 44,
+                                "column": 5
+                              }
+                            },
+                            {
+                              "type": "exigences",
+                              "description": "ENF-04",
+                              "location": {
+                                "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                                "line": 44,
+                                "column": 5
+                              }
+                            }
+                          ],
+                          "attachments": [
+                            {
+                              "name": "TNF-03-login",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--edge\\attachments\\TNF-03-login-26620c679ec71b3617ed7ad35710cb3cf7ceb9f2.png"
+                            },
+                            {
+                              "name": "TNF-03-dashboard",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--edge\\attachments\\TNF-03-dashboard-dcac94a5b24c69014a3fb02955672f268559c20f.png"
+                            },
+                            {
+                              "name": "TNF-03-clubs",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--edge\\attachments\\TNF-03-clubs-3fe0476b516feb260bfee1f6fd7e1305c18965c4.png"
+                            },
+                            {
+                              "name": "TNF-03-events",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--edge\\attachments\\TNF-03-events-b2f9f74ff1e709f5ed9bede319a4e6d3b60873d8.png"
+                            },
+                            {
+                              "name": "TNF-03-reservations",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--edge\\attachments\\TNF-03-reservations-272cd62d92292bf4d97f49c832ae287c801e3a7b.png"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "expected"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 44,
+                            "column": 5
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-04",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                            "line": 44,
+                            "column": 5
+                          }
+                        }
+                      ],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [
+                        {
+                          "workerIndex": 4,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 15183,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "steps": [
+                            {
+                              "title": "Connexion (/login)",
+                              "duration": 3948
+                            },
+                            {
+                              "title": "Tableau de bord (/dashboard)",
+                              "duration": 1216
+                            },
+                            {
+                              "title": "Clubs (/clubs)",
+                              "duration": 2854
+                            },
+                            {
+                              "title": "Événements (/events)",
+                              "duration": 2133
+                            },
+                            {
+                              "title": "Réservations (/reservations)",
+                              "duration": 1382
+                            }
+                          ],
+                          "startTime": "2026-12-06T12:41:40.256Z",
+                          "annotations": [
+                            {
+                              "type": "responsable",
+                              "description": "Mohamed Bouchahda",
+                              "location": {
+                                "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                                "line": 44,
+                                "column": 5
+                              }
+                            },
+                            {
+                              "type": "exigences",
+                              "description": "ENF-04",
+                              "location": {
+                                "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\non-fonctionnels\\TNF.spec.js",
+                                "line": 44,
+                                "column": 5
+                              }
+                            }
+                          ],
+                          "attachments": [
+                            {
+                              "name": "TNF-03-login",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--firefox\\attachments\\TNF-03-login-2dd40a9104fde284a3cccce20d691da01b2f1d47.png"
+                            },
+                            {
+                              "name": "TNF-03-dashboard",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--firefox\\attachments\\TNF-03-dashboard-8f8aefb6a35d63011adbe926d706e1929884f6c3.png"
+                            },
+                            {
+                              "name": "TNF-03-clubs",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--firefox\\attachments\\TNF-03-clubs-102800854366672bc0f7a234ad3de0a204b45032.png"
+                            },
+                            {
+                              "name": "TNF-03-events",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--firefox\\attachments\\TNF-03-events-100d290019da7cd235a8a817211ea1535e9eb6fd.png"
+                            },
+                            {
+                              "name": "TNF-03-reservations",
+                              "contentType": "image/png",
+                              "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\non-fonctionnels-TNF-Tests-626b5-e-sur-smartphone-360-×-800--firefox\\attachments\\TNF-03-reservations-31ca3e88a449c1e573687eab577af45dd58aa802.png"
+                            }
+                          ]
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1a826f38de2fb5f6b9fa-c935670e225a41e9855b",
+                  "file": "non-fonctionnels/TNF.spec.js",
+                  "line": 44,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "structurels\\TST.spec.js",
+      "file": "structurels/TST.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests structurels (boîte blanche)",
+          "file": "structurels/TST.spec.js",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TST-01 : Décisions de ReservationController.createReservation",
+              "ok": true,
+              "tags": [
+                "TST",
+                "intégration",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Aziz Rouissi",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 29,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-09, ENF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 29,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1379,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:40:39.734Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Aziz Rouissi",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 29,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-09, ENF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 29,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TST-01-cas",
+                          "contentType": "text/plain",
+                          "body": "RDE9Uk9PTSwgRDMgdnJhaSwgRDQgZmF1eCwgRDUgZmF1eCDihpIgZW5yZWdpc3Ryw6llIFBFTkRJTkcgICAgICAgYXR0ZW5kdSAyMDAgIG9idGVudSAyMDAKRDE9Uk9PTSwgRDUgdnJhaSAobcOqbWUgc2FsbGUsIG3Dqm1lIGRhdGUpIOKGkiBjb25mbGl0ICAgICAgICAgICAgIGF0dGVuZHUgNDA5ICBvYnRlbnUgNDA5CkQxPVJPT00sIEQzIGZhdXggKHNhbGxlIGluZXhpc3RhbnRlKSAgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAwCkQxPVJPT00sIEQyIGZhdXggKGlkZW50aWZpYW50IGFic2VudCkgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAwCkQxPUVRVUlQTUVOVCwgRDMgdnJhaSDihpIgZW5yZWdpc3Ryw6llICAgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgMjAwICBvYnRlbnUgMjAwCkQxPUVRVUlQTUVOVCwgRDMgZmF1eCAow6lxdWlwZW1lbnQgaW5leGlzdGFudCkgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApEMT1kw6lmYXV0ICh0eXBlIGluY29ubnUgwqsgQlVTIMK7KSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApEMT1kw6lmYXV0ICh0eXBlIGFic2VudCkgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKRDQgdnJhaSAoZGF0ZSB2aWRlKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKRDUgOiByw6lzZXJ2YXRpb24gZXhpc3RhbnRlIFJFSkVDVEVEIOKGkiBub3V2ZWxsZSByw6lzZXJ2YXRpb24gYWNjZXB0w6llIGF0dGVuZHUgMjAwICBvYnRlbnUgMjAwCkQ1IDogcsOpc2VydmF0aW9uIGV4aXN0YW50ZSBBUFBST1ZFRCDihpIgY29uZmxpdCAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDA5ICBvYnRlbnUgNDA5"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9fd056d86b553cde838d-aa41d358885aadbd0677",
+              "file": "structurels/TST.spec.js",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "TST-02 : Conditions de EventController.createEvent",
+              "ok": false,
+              "tags": [
+                "TST",
+                "intégration",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Aziz Rouissi",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-06",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1498,
+                      "error": {
+                        "message": "Error: EF-06 : président du club 1 → événement du club d'un autre président — {\"attendees\":10,\"clubId\":17,\"date\":\"2028-01-10\",\"id\":43,\"room\":\"Salle 40 places 1796560841711801\",\"status\":\"PENDING\",\"ti\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: EF-06 : président du club 1 → événement du club d'un autre président — {\"attendees\":10,\"clubId\":17,\"date\":\"2028-01-10\",\"id\":43,\"room\":\"Salle 40 places 1796560841711801\",\"status\":\"PENDING\",\"ti\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at couvrir (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js:19:62)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js:69:5",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                          "column": 62,
+                          "line": 19
+                        },
+                        "snippet": " \u001b[90m 17 |\u001b[39m     \u001b[36mconst\u001b[39m obtenu \u001b[33m=\u001b[39m r\u001b[33m.\u001b[39mstatus()\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     lignes\u001b[33m.\u001b[39mpush({ cas\u001b[33m:\u001b[39m c\u001b[33m.\u001b[39mcas\u001b[33m,\u001b[39m attendu\u001b[33m:\u001b[39m c\u001b[33m.\u001b[39mattendu\u001b[33m,\u001b[39m obtenu\u001b[33m,\u001b[39m \u001b[33m...\u001b[39m(c\u001b[33m.\u001b[39mverif \u001b[33m?\u001b[39m { detail\u001b[33m:\u001b[39m c\u001b[33m.\u001b[39mverif(corps) } \u001b[33m:\u001b[39m {}) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(obtenu\u001b[33m,\u001b[39m \u001b[32m`${c.cas} — ${corps.slice(0, 120)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(c\u001b[33m.\u001b[39mattendu)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m     \u001b[36mif\u001b[39m (c\u001b[33m.\u001b[39mverif \u001b[33m&&\u001b[39m obtenu \u001b[33m===\u001b[39m \u001b[35m200\u001b[39m) expect\u001b[33m.\u001b[39msoft(c\u001b[33m.\u001b[39mverif(corps)\u001b[33m,\u001b[39m \u001b[32m`${c.cas} — contenu`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   }\n \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m ti\u001b[33m.\u001b[39mattach(\u001b[32m`${nom}-cas`\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m tableau(lignes)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"text/plain\"\u001b[39m })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "column": 62,
+                            "line": 19
+                          },
+                          "message": "Error: EF-06 : président du club 1 → événement du club d'un autre président — {\"attendees\":10,\"clubId\":17,\"date\":\"2028-01-10\",\"id\":43,\"room\":\"Salle 40 places 1796560841711801\",\"status\":\"PENDING\",\"ti\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  17 |     const obtenu = r.status();\n  18 |     lignes.push({ cas: c.cas, attendu: c.attendu, obtenu, ...(c.verif ? { detail: c.verif(corps) } : {}) });\n> 19 |     expect.soft(obtenu, `${c.cas} — ${corps.slice(0, 120)}`).toBe(c.attendu);\n     |                                                              ^\n  20 |     if (c.verif && obtenu === 200) expect.soft(c.verif(corps), `${c.cas} — contenu`).toBe(true);\n  21 |   }\n  22 |   await ti.attach(`${nom}-cas`, { body: tableau(lignes), contentType: \"text/plain\" });\n    at couvrir (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js:19:62)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js:69:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:40:41.130Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Aziz Rouissi",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-06",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TST-02-cas",
+                          "contentType": "text/plain",
+                          "body": "Q2hlbWluIG5vbWluYWwg4oaSIGVucmVnaXN0csOpLCBzdGF0dXQgZm9yY8OpIMOgIFBFTkRJTkcgICAgICAgICAgICBhdHRlbmR1IDIwMCAgb2J0ZW51IDIwMApDMSB2cmFpIDogdGl0cmUgdmlkZSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApDMiB2cmFpIDogY2x1YklkIGFic2VudCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApDMiB2cmFpIDogY2x1YiBpbmV4aXN0YW50ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApDMyB2cmFpIDogc2FsbGUgaW5leGlzdGFudGUgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApDNCA6IHBhcnRpY2lwYW50cyBhYnNlbnRzIOKGkiAwLCBhY2NlcHTDqSAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDIwMCAgb2J0ZW51IDIwMApDNSB2cmFpIDogcGFydGljaXBhbnRzID0gLTEgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApDNSBmYXV4IChsaW1pdGUpIDogcGFydGljaXBhbnRzID0gMCAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDIwMCAgb2J0ZW51IDIwMApDNSBmYXV4IChsaW1pdGUpIDogcGFydGljaXBhbnRzID0gY2FwYWNpdMOpICg0MCkgICAgICAgICAgICAgICAgYXR0ZW5kdSAyMDAgIG9idGVudSAyMDAKQzUgdnJhaSA6IHBhcnRpY2lwYW50cyA9IGNhcGFjaXTDqSArIDEgKDQxKSAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAwCkM2IHZyYWkgOiBkYXRlIGFic2VudGUgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAwCkM2IHZyYWkgOiBkYXRlIGludmFsaWRlIMKrIDE1LzAzLzIwMzEgwrsgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKQzYgdnJhaSA6IGRhdGUgcGFzc8OpZSAoaGllcikgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAwCkVGLTA2IDogcHLDqXNpZGVudCBkdSBjbHViIDEg4oaSIMOpdsOpbmVtZW50IGR1IGNsdWIgZCd1biBhdXRyZSBwcsOpc2lkZW50IGF0dGVuZHUgNDAzICBvYnRlbnUgMjAw"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\structurels-TST-Tests-stru-aa569-EventController-createEvent-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\structurels-TST-Tests-stru-aa569-EventController-createEvent-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "column": 62,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9fd056d86b553cde838d-7a82b67e16492f50ae18",
+              "file": "structurels/TST.spec.js",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "TST-03 : Branches de AuthController.register",
+              "ok": true,
+              "tags": [
+                "TST",
+                "intégration",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Aziz Rouissi",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 89,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:40:43.378Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Aziz Rouissi",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 89,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TST-03-cas",
+                          "contentType": "text/plain",
+                          "body": "QjEgdnJhaSA6IG5vbSB2aWRlICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKQjIgdnJhaSA6IGUtbWFpbCBhYnNlbnQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKQjIgdnJhaSA6IGUtbWFpbCBAZ21haWwuY29tICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKQjIgdnJhaSA6IGUtbWFpbCDCqyB4QGVuaWNhci50bi5mciDCuyAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMCAgb2J0ZW51IDQwMApCMyB2cmFpIDogbW90IGRlIHBhc3NlIGRlIDUgY2FyYWN0w6hyZXMgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDAgIG9idGVudSA0MDAKQjMgZmF1eCAobGltaXRlKSA6IDYgY2FyYWN0w6hyZXMsIHLDtGxlIEFETUlOSVNUUkFUT1IgZW52b3nDqSDihpIgQ0xVQl9NRU1CRVIgYXR0ZW5kdSAyMDAgIG9idGVudSAyMDAKQ2hlbWluIG5vbWluYWwgOiBlLW1haWwgZW4gbWFqdXNjdWxlcyDihpIgZW5yZWdpc3Ryw6kgZW4gbWludXNjdWxlcyBhdHRlbmR1IDIwMCAgb2J0ZW51IDIwMApCNCB2cmFpIDogbcOqbWUgZS1tYWlsIChjYXNzZSBkaWZmw6lyZW50ZSkgZMOpasOgIHV0aWxpc8OpICAgICAgICAgIGF0dGVuZHUgNDAwICBvYnRlbnUgNDAw"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9fd056d86b553cde838d-507c1c1e4e0513bbea2c",
+              "file": "structurels/TST.spec.js",
+              "line": 89,
+              "column": 3
+            },
+            {
+              "title": "TST-04 : Chemins du filtre TokenAuthenticationFilter",
+              "ok": true,
+              "tags": [
+                "TST",
+                "intégration",
+                "api"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Aziz Rouissi",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 106,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-03, ENF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 106,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 327,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:40:43.687Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Aziz Rouissi",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 106,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-03, ENF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 106,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TST-04-cas",
+                          "contentType": "text/plain",
+                          "body": "UDEgOiBzYW5zIGVuLXTDqnRlIEF1dGhvcml6YXRpb24gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGF0dGVuZHUgNDAxICBvYnRlbnUgNDAxClAyIDogZW4tdMOqdGUgwqsgQmFzaWMg4oCmIMK7IChwYXMgQmVhcmVyKSAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDEgIG9idGVudSA0MDEKUDIgOiBlbi10w6p0ZSDCqyBiZWFyZXIgwrsgZW4gbWludXNjdWxlcyAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDEgIG9idGVudSA0MDEKUDMgOiBqZXRvbiBpbmNvbm51ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYXR0ZW5kdSA0MDEgIG9idGVudSA0MDEKUDMgOiDCqyBCZWFyZXIgwrsgc2FucyBqZXRvbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhdHRlbmR1IDQwMSAgb2J0ZW51IDQwMQpQNCA6IGpldG9uIHZhbGlkZSAobWVtYnJlKSDihpIgcmVzc291cmNlIGF1dGhlbnRpZmnDqWUgICAgICAgICAgICBhdHRlbmR1IDIwMCAgb2J0ZW51IDIwMApQNCA6IGpldG9uIHZhbGlkZSAobWVtYnJlKSDihpIgYWN0aW9uIGQnYWRtaW5pc3RyYXRpb24gICAgICAgICAgIGF0dGVuZHUgNDAzICBvYnRlbnUgNDAzClA0IDogamV0b24gdmFsaWRlIChhZG1pbmlzdHJhdGlvbikg4oaSIGFjdGlvbiBkJ2FkbWluaXN0cmF0aW9uICAgYXR0ZW5kdSAyMDAgIG9idGVudSAyMDA="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9fd056d86b553cde838d-8d59ee9c6cf201deb71a",
+              "file": "structurels/TST.spec.js",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "TST-05 : Couverture des instructions du frontend pendant les scénarios",
+              "ok": true,
+              "tags": [
+                "TST",
+                "système",
+                "chromium"
+              ],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Aziz Rouissi",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-06",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                        "line": 124,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T12:40:44.022Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Aziz Rouissi",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-06",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\structurels\\TST.spec.js",
+                            "line": 124,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "couverture",
+                          "contentType": "application/json",
+                          "body": "ewogICJnbG9iYWwiOiA4Mi4yLAogICJmaWNoaWVycyI6IFsKICAgIHsKICAgICAgImZpY2hpZXIiOiAicGFnZXMvU2V0dGluZ3NQYWdlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogNTEuOAogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAicGFnZXMvUHJvZmlsZVBhZ2UuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA1Ni42CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJwYWdlcy9FdmVudHNQYWdlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogNTcuMQogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAicGFnZXMvUmVnaXN0ZXJQYWdlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogNTcuOAogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAicGFnZXMvTm90aWZpY2F0aW9uc1BhZ2UuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA1OS42CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJjb21wb25lbnRzL0Vycm9yQWxlcnQuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA3My4zCiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJjb21wb25lbnRzL1Byb3RlY3RlZFJvdXRlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogODAuMgogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAiY29tcG9uZW50cy9MYXlvdXQuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA4MC41CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJwYWdlcy9SZXNlcnZhdGlvbnNQYWdlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogODEuMQogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAiYXBpL2Vycm9ycy5qcyIsCiAgICAgICJjb3V2ZXJ0dXJlIjogODIuNwogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAiYXBpL2F4aW9zLmpzIiwKICAgICAgImNvdXZlcnR1cmUiOiA4Ni4yCiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJjb250ZXh0L0F1dGhDb250ZXh0LmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogODcKICAgIH0sCiAgICB7CiAgICAgICJmaWNoaWVyIjogImNvbXBvbmVudHMvU2lkZWJhci5qc3giLAogICAgICAiY291dmVydHVyZSI6IDk1LjEKICAgIH0sCiAgICB7CiAgICAgICJmaWNoaWVyIjogInBhZ2VzL0xvZ2luUGFnZS5qc3giLAogICAgICAiY291dmVydHVyZSI6IDk1LjQKICAgIH0sCiAgICB7CiAgICAgICJmaWNoaWVyIjogInBhZ2VzL0NsdWJzUGFnZS5qc3giLAogICAgICAiY291dmVydHVyZSI6IDk2CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJwYWdlcy9Sb29tc1BhZ2UuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA5Ni41CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJwYWdlcy9FcXVpcG1lbnRQYWdlLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogOTYuNQogICAgfSwKICAgIHsKICAgICAgImZpY2hpZXIiOiAiQXBwLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogOTcKICAgIH0sCiAgICB7CiAgICAgICJmaWNoaWVyIjogInBhZ2VzL0Rhc2hib2FyZFBhZ2UuanN4IiwKICAgICAgImNvdXZlcnR1cmUiOiA5Ny45CiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJtYWluLmpzeCIsCiAgICAgICJjb3V2ZXJ0dXJlIjogMTAwCiAgICB9LAogICAgewogICAgICAiZmljaGllciI6ICJjb250ZXh0L3VzZUF1dGguanMiLAogICAgICAiY291dmVydHVyZSI6IDEwMAogICAgfQogIF0sCiAgIm5vbl9jb3V2ZXJ0cyI6IFsKICAgICJwYWdlcy9TZXR0aW5nc1BhZ2UuanN4IiwKICAgICJwYWdlcy9Qcm9maWxlUGFnZS5qc3giLAogICAgInBhZ2VzL0V2ZW50c1BhZ2UuanN4IiwKICAgICJwYWdlcy9SZWdpc3RlclBhZ2UuanN4IiwKICAgICJwYWdlcy9Ob3RpZmljYXRpb25zUGFnZS5qc3giCiAgXQp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9fd056d86b553cde838d-7e850b8eb6cb42f08cc5",
+              "file": "structurels/TST.spec.js",
+              "line": 124,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T12:38:39.117Z",
+    "duration": 197743.677,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

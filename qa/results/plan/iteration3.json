@@ -1,0 +1,797 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.plan.config.js",
+      "--project=edge",
+      "--grep",
+      "@TM"
+    ],
+    "configFile": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\playwright.plan.config.js",
+    "rootDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "snapshotDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "fr-FR",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../qa/results/plan/resultats.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../qa/results/plan-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --port 5173 --strictPort",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "maintenance\\TM.spec.js",
+      "file": "maintenance/TM.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests de maintenance",
+          "file": "maintenance/TM.spec.js",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TM-01 : Migration de la base de données vers MariaDB (XAMPP)",
+              "ok": true,
+              "tags": [
+                "TM",
+                "intégration",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 27,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-10, ENF-08",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 27,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7631,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "(node:24684) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "La base de l'application est bien MariaDB",
+                          "duration": 403
+                        },
+                        {
+                          "title": "Régression de l'API sur MariaDB : TST-01 à TST-04 et TNF-02",
+                          "duration": 6995
+                        },
+                        {
+                          "title": "Les données écrites sont dans MariaDB",
+                          "duration": 220
+                        }
+                      ],
+                      "startTime": "2026-12-06T14:20:07.132Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 27,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-10, ENF-08",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 27,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "version-sgbd",
+                          "contentType": "text/plain",
+                          "body": "MTAuNC4zNC1NYXJpYURCLTE6MTAuNC4zNCttYXJpYX51YnUyMDA0"
+                        },
+                        {
+                          "name": "TM-01-regression",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRORi0wMiA6IE1vdCBkZSBwYXNzZSBoYWNow6kgZXQgamFtYWlzIHJlbnZvecOpIHBhciBsJ0FQSQpwYXNzZWQgICBbZWRnZV0gVFNULTAxIDogRMOpY2lzaW9ucyBkZSBSZXNlcnZhdGlvbkNvbnRyb2xsZXIuY3JlYXRlUmVzZXJ2YXRpb24KcGFzc2VkICAgW2VkZ2VdIFRTVC0wMiA6IENvbmRpdGlvbnMgZGUgRXZlbnRDb250cm9sbGVyLmNyZWF0ZUV2ZW50CnBhc3NlZCAgIFtlZGdlXSBUU1QtMDMgOiBCcmFuY2hlcyBkZSBBdXRoQ29udHJvbGxlci5yZWdpc3RlcgpwYXNzZWQgICBbZWRnZV0gVFNULTA0IDogQ2hlbWlucyBkdSBmaWx0cmUgVG9rZW5BdXRoZW50aWNhdGlvbkZpbHRlcg=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008aabee185c8673264a-76b9ca253e5bf49698d4",
+              "file": "maintenance/TM.spec.js",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "TM-02 : Mise à jour des dépendances du frontend",
+              "ok": false,
+              "tags": [
+                "TM",
+                "système",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 43,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-07",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 43,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 43115,
+                      "error": {
+                        "message": "Error: régression : TF-01 : Connexion avec des identifiants valides et invalides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m",
+                        "stack": "Error: régression : TF-01 : Connexion avec des identifiants valides et invalides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                          "column": 75,
+                          "line": 20
+                        },
+                        "snippet": " \u001b[90m 18 |\u001b[39m   \u001b[36mawait\u001b[39m ti\u001b[33m.\u001b[39mattach(\u001b[32m`${nom}-regression`\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m tests\u001b[33m.\u001b[39mmap((t) \u001b[33m=>\u001b[39m \u001b[32m`${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`\u001b[39m)\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"text/plain\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m   expect(tests\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(minimum)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m t \u001b[36mof\u001b[39m tests) expect\u001b[33m.\u001b[39msoft(t\u001b[33m.\u001b[39mstatut\u001b[33m,\u001b[39m \u001b[32m`régression : ${t.titre}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"passed\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m }\n \u001b[90m 22 |\u001b[39m\n \u001b[90m 23 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m\"Tests de maintenance\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 75,
+                            "line": 20
+                          },
+                          "message": "Error: régression : TF-01 : Connexion avec des identifiants valides et invalides\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n\n  18 |   await ti.attach(`${nom}-regression`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join(\"\\n\"), contentType: \"text/plain\" });\n  19 |   expect(tests.length).toBeGreaterThanOrEqual(minimum);\n> 20 |   for (const t of tests) expect.soft(t.statut, `régression : ${t.titre}`).toBe(\"passed\");\n     |                                                                           ^\n  21 | }\n  22 |\n  23 | test.describe(\"Tests de maintenance\", () => {\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 75,
+                            "line": 20
+                          },
+                          "message": "Error: régression : TF-02 : Inscription : adresse institutionnelle et longueur du mot de passe\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n\n  18 |   await ti.attach(`${nom}-regression`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join(\"\\n\"), contentType: \"text/plain\" });\n  19 |   expect(tests.length).toBeGreaterThanOrEqual(minimum);\n> 20 |   for (const t of tests) expect.soft(t.statut, `régression : ${t.titre}`).toBe(\"passed\");\n     |                                                                           ^\n  21 | }\n  22 |\n  23 | test.describe(\"Tests de maintenance\", () => {\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 75,
+                            "line": 20
+                          },
+                          "message": "Error: régression : TF-03 : Création d'un événement dans la limite de capacité de la salle\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n\n  18 |   await ti.attach(`${nom}-regression`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join(\"\\n\"), contentType: \"text/plain\" });\n  19 |   expect(tests.length).toBeGreaterThanOrEqual(minimum);\n> 20 |   for (const t of tests) expect.soft(t.statut, `régression : ${t.titre}`).toBe(\"passed\");\n     |                                                                           ^\n  21 | }\n  22 |\n  23 | test.describe(\"Tests de maintenance\", () => {\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 75,
+                            "line": 20
+                          },
+                          "message": "Error: régression : TF-04 : Réservation d'une salle puis approbation par l'administration\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n\n  18 |   await ti.attach(`${nom}-regression`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join(\"\\n\"), contentType: \"text/plain\" });\n  19 |   expect(tests.length).toBeGreaterThanOrEqual(minimum);\n> 20 |   for (const t of tests) expect.soft(t.statut, `régression : ${t.titre}`).toBe(\"passed\");\n     |                                                                           ^\n  21 | }\n  22 |\n  23 | test.describe(\"Tests de maintenance\", () => {\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 75,
+                            "line": 20
+                          },
+                          "message": "Error: régression : TF-05 : Actions visibles selon le rôle (membre, président, administration)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"\u001b[7mpass\u001b[27med\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7mfail\u001b[27med\"\u001b[39m\n\n  18 |   await ti.attach(`${nom}-regression`, { body: tests.map((t) => `${t.statut.padEnd(8)} [${t.projet}] ${t.titre}`).join(\"\\n\"), contentType: \"text/plain\" });\n  19 |   expect(tests.length).toBeGreaterThanOrEqual(minimum);\n> 20 |   for (const t of tests) expect.soft(t.statut, `régression : ${t.titre}`).toBe(\"passed\");\n     |                                                                           ^\n  21 | }\n  22 |\n  23 | test.describe(\"Tests de maintenance\", () => {\n    at regression (C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:20:75)\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:49:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:20:14.795Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 43,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-07",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 43,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "versions",
+                          "contentType": "application/json",
+                          "body": "ewogICJhdmFudCI6IHsKICAgICJyZWFjdCI6ICIxOS4yLjUiLAogICAgInJlYWN0LWRvbSI6ICIxOS4yLjUiLAogICAgInJlYWN0LXJvdXRlci1kb20iOiAiNy4xOC41IiwKICAgICJheGlvcyI6ICIxLjIxLjEiLAogICAgInZpdGUiOiAiOC4zLjgiCiAgfSwKICAiYXByZXMiOiB7CiAgICAicmVhY3QiOiAiMTkuMy4xIiwKICAgICJyZWFjdC1kb20iOiAiMTkuMy4xIiwKICAgICJyZWFjdC1yb3V0ZXItZG9tIjogIjcuMTguNyIsCiAgICAiYXhpb3MiOiAiMS4yMi4wIiwKICAgICJ2aXRlIjogIjguNC4xIgogIH0KfQ=="
+                        },
+                        {
+                          "name": "TM-02-regression",
+                          "contentType": "text/plain",
+                          "body": "ZmFpbGVkICAgW2VkZ2VdIFRGLTAxIDogQ29ubmV4aW9uIGF2ZWMgZGVzIGlkZW50aWZpYW50cyB2YWxpZGVzIGV0IGludmFsaWRlcwpmYWlsZWQgICBbZWRnZV0gVEYtMDIgOiBJbnNjcmlwdGlvbiA6IGFkcmVzc2UgaW5zdGl0dXRpb25uZWxsZSBldCBsb25ndWV1ciBkdSBtb3QgZGUgcGFzc2UKZmFpbGVkICAgW2VkZ2VdIFRGLTAzIDogQ3LDqWF0aW9uIGQndW4gw6l2w6luZW1lbnQgZGFucyBsYSBsaW1pdGUgZGUgY2FwYWNpdMOpIGRlIGxhIHNhbGxlCmZhaWxlZCAgIFtlZGdlXSBURi0wNCA6IFLDqXNlcnZhdGlvbiBkJ3VuZSBzYWxsZSBwdWlzIGFwcHJvYmF0aW9uIHBhciBsJ2FkbWluaXN0cmF0aW9uCmZhaWxlZCAgIFtlZGdlXSBURi0wNSA6IEFjdGlvbnMgdmlzaWJsZXMgc2Vsb24gbGUgcsO0bGUgKG1lbWJyZSwgcHLDqXNpZGVudCwgYWRtaW5pc3RyYXRpb24p"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-ed9ce-des-dépendances-du-frontend-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-ed9ce-des-dépendances-du-frontend-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "column": 75,
+                        "line": 20
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008aabee185c8673264a-76e2774a5070133a1183",
+              "file": "maintenance/TM.spec.js",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "TM-03 : Montée de version de Java (JDK 17 → 21)",
+              "ok": true,
+              "tags": [
+                "TM",
+                "intégration",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 53,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-10",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 53,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8452,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "(node:25132) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:20:58.490Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 53,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-10",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 53,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "version-java",
+                          "contentType": "text/plain",
+                          "body": "SmF2YSAyMS4wLjEzLjE="
+                        },
+                        {
+                          "name": "TM-03-regression",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRORi0wMiA6IE1vdCBkZSBwYXNzZSBoYWNow6kgZXQgamFtYWlzIHJlbnZvecOpIHBhciBsJ0FQSQpwYXNzZWQgICBbZWRnZV0gVFNULTAxIDogRMOpY2lzaW9ucyBkZSBSZXNlcnZhdGlvbkNvbnRyb2xsZXIuY3JlYXRlUmVzZXJ2YXRpb24KcGFzc2VkICAgW2VkZ2VdIFRTVC0wMiA6IENvbmRpdGlvbnMgZGUgRXZlbnRDb250cm9sbGVyLmNyZWF0ZUV2ZW50CnBhc3NlZCAgIFtlZGdlXSBUU1QtMDMgOiBCcmFuY2hlcyBkZSBBdXRoQ29udHJvbGxlci5yZWdpc3RlcgpwYXNzZWQgICBbZWRnZV0gVFNULTA0IDogQ2hlbWlucyBkdSBmaWx0cmUgVG9rZW5BdXRoZW50aWNhdGlvbkZpbHRlcg=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008aabee185c8673264a-c6e949c410f071b652cf",
+              "file": "maintenance/TM.spec.js",
+              "line": 53,
+              "column": 3
+            },
+            {
+              "title": "TM-04 : Ajout d'un statut CANCELLED aux réservations",
+              "ok": false,
+              "tags": [
+                "TM",
+                "système",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 7239,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\u001b[22m\n\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:88:50\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:83:5",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                          "column": 50,
+                          "line": 88
+                        },
+                        "snippet": " \u001b[90m 86 |\u001b[39m       \u001b[36mconst\u001b[39m ligne \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"tr\"\u001b[39m\u001b[33m,\u001b[39m { hasText\u001b[33m:\u001b[39m \u001b[32m`ID: ${salle.id}`\u001b[39m })\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m\"PENDING\"\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m       \u001b[36mawait\u001b[39m ligne\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Annuler\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 88 |\u001b[39m       \u001b[36mawait\u001b[39m expect(ligne\u001b[33m.\u001b[39mgetByText(\u001b[32m\"CANCELLED\"\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 89 |\u001b[39m       \u001b[36mawait\u001b[39m capture(page\u001b[33m,\u001b[39m ti\u001b[33m,\u001b[39m \u001b[32m\"TM-04-reservation-annulee\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m     \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m\"Régression : TF-04 et TST-01\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m regression(ti\u001b[33m,\u001b[39m \u001b[32m\"TM-04\"\u001b[39m\u001b[33m,\u001b[39m [\u001b[32m\"--project=edge\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"--grep\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'\"TF-04|TST-01\"'\u001b[39m]\u001b[33m,\u001b[39m {}\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 50,
+                            "line": 88
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\u001b[22m\n\n\n  86 |       const ligne = page.locator(\"tr\", { hasText: `ID: ${salle.id}` }).filter({ hasText: \"PENDING\" }).last();\n  87 |       await ligne.getByRole(\"button\", { name: \"Annuler\" }).click();\n> 88 |       await expect(ligne.getByText(\"CANCELLED\")).toBeVisible();\n     |                                                  ^\n  89 |       await capture(page, ti, \"TM-04-reservation-annulee\");\n  90 |     });\n  91 |     await test.step(\"Régression : TF-04 et TST-01\", () => regression(ti, \"TM-04\", [\"--project=edge\", \"--grep\", '\"TF-04|TST-01\"'], {}, 2));\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:88:50\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:83:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "API : une réservation APPROVED peut être annulée",
+                          "duration": 240
+                        },
+                        {
+                          "title": "API : une réservation annulée libère la salle",
+                          "duration": 34
+                        },
+                        {
+                          "title": "API : un statut inconnu reste refusé",
+                          "duration": 77
+                        },
+                        {
+                          "title": "Interface : l'administration annule une réservation",
+                          "duration": 6064,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\u001b[22m\n",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('tr').filter({ hasText: 'ID: 80' }).filter({ hasText: 'PENDING' }).last().getByText('CANCELLED')\u001b[22m\n\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:88:50\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:83:5",
+                            "location": {
+                              "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                              "column": 50,
+                              "line": 88
+                            },
+                            "snippet": " \u001b[90m 86 |\u001b[39m       \u001b[36mconst\u001b[39m ligne \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"tr\"\u001b[39m\u001b[33m,\u001b[39m { hasText\u001b[33m:\u001b[39m \u001b[32m`ID: ${salle.id}`\u001b[39m })\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[32m\"PENDING\"\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m;\u001b[39m\n \u001b[90m 87 |\u001b[39m       \u001b[36mawait\u001b[39m ligne\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m\"Annuler\"\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 88 |\u001b[39m       \u001b[36mawait\u001b[39m expect(ligne\u001b[33m.\u001b[39mgetByText(\u001b[32m\"CANCELLED\"\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 89 |\u001b[39m       \u001b[36mawait\u001b[39m capture(page\u001b[33m,\u001b[39m ti\u001b[33m,\u001b[39m \u001b[32m\"TM-04-reservation-annulee\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m     })\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m     \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39mstep(\u001b[32m\"Régression : TF-04 et TST-01\"\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m regression(ti\u001b[33m,\u001b[39m \u001b[32m\"TM-04\"\u001b[39m\u001b[33m,\u001b[39m [\u001b[32m\"--project=edge\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"--grep\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'\"TF-04|TST-01\"'\u001b[39m]\u001b[33m,\u001b[39m {}\u001b[33m,\u001b[39m \u001b[35m2\u001b[39m))\u001b[33m;\u001b[39m"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-12-06T14:21:06.974Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-76b7a--CANCELLED-aux-réservations-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-76b7a--CANCELLED-aux-réservations-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-76b7a--CANCELLED-aux-réservations-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "column": 50,
+                        "line": 88
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008aabee185c8673264a-f451dbc237bc5d3bc165",
+              "file": "maintenance/TM.spec.js",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "TM-05 : Changement de configuration (port, origine CORS, base) par variables d'environnement",
+              "ok": false,
+              "tags": [
+                "TM",
+                "système",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 96,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 96,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3149,
+                      "error": {
+                        "message": "Error: tous les appels vont vers le port 9093\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: tous les appels vont vers le port 9093\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:118:117\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:108:5",
+                        "location": {
+                          "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                          "column": 117,
+                          "line": 118
+                        },
+                        "snippet": " \u001b[90m 116 |\u001b[39m       \u001b[36mawait\u001b[39m ti\u001b[33m.\u001b[39mattach(\u001b[32m\"appels-api\"\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m appels\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"text/plain\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m       expect(appels\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 118 |\u001b[39m       expect(appels\u001b[33m.\u001b[39mevery((u) \u001b[33m=>\u001b[39m u\u001b[33m.\u001b[39mstartsWith(\u001b[32m\"http://localhost:9093/\"\u001b[39m))\u001b[33m,\u001b[39m \u001b[32m\"tous les appels vont vers le port 9093\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 119 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/dashboard/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 120 |\u001b[39m       \u001b[36mawait\u001b[39m capture(page\u001b[33m,\u001b[39m ti\u001b[33m,\u001b[39m \u001b[32m\"TM-05-frontend-port-4000\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 121 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "column": 117,
+                            "line": 118
+                          },
+                          "message": "Error: tous les appels vont vers le port 9093\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  116 |       await ti.attach(\"appels-api\", { body: appels.join(\"\\n\"), contentType: \"text/plain\" });\n  117 |       expect(appels.length).toBeGreaterThan(0);\n> 118 |       expect(appels.every((u) => u.startsWith(\"http://localhost:9093/\")), \"tous les appels vont vers le port 9093\").toBe(true);\n      |                                                                                                                     ^\n  119 |       await expect(page).toHaveURL(/\\/dashboard/);\n  120 |       await capture(page, ti, \"TM-05-frontend-port-4000\");\n  121 |     });\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:118:117\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:108:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Le backend répond sur le nouveau port",
+                          "duration": 240
+                        },
+                        {
+                          "title": "CORS : l'origine configurée est acceptée, l'ancienne est refusée",
+                          "duration": 188
+                        },
+                        {
+                          "title": "Le frontend (port 4000) utilise l'API configurée",
+                          "duration": 2312,
+                          "error": {
+                            "message": "Error: tous les appels vont vers le port 9093\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                            "stack": "Error: tous les appels vont vers le port 9093\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:118:117\n    at C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js:108:5",
+                            "location": {
+                              "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                              "column": 117,
+                              "line": 118
+                            },
+                            "snippet": " \u001b[90m 116 |\u001b[39m       \u001b[36mawait\u001b[39m ti\u001b[33m.\u001b[39mattach(\u001b[32m\"appels-api\"\u001b[39m\u001b[33m,\u001b[39m { body\u001b[33m:\u001b[39m appels\u001b[33m.\u001b[39mjoin(\u001b[32m\"\\n\"\u001b[39m)\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m\"text/plain\"\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m       expect(appels\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 118 |\u001b[39m       expect(appels\u001b[33m.\u001b[39mevery((u) \u001b[33m=>\u001b[39m u\u001b[33m.\u001b[39mstartsWith(\u001b[32m\"http://localhost:9093/\"\u001b[39m))\u001b[33m,\u001b[39m \u001b[32m\"tous les appels vont vers le port 9093\"\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 119 |\u001b[39m       \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/dashboard/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 120 |\u001b[39m       \u001b[36mawait\u001b[39m capture(page\u001b[33m,\u001b[39m ti\u001b[33m,\u001b[39m \u001b[32m\"TM-05-frontend-port-4000\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 121 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                          }
+                        }
+                      ],
+                      "startTime": "2026-12-06T14:21:15.308Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 96,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 96,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "appels-api",
+                          "contentType": "text/plain",
+                          "body": "aHR0cDovL2xvY2FsaG9zdDo0MDAwL3NyYy9hcGkvYXhpb3MuanMKaHR0cDovL2xvY2FsaG9zdDo0MDAwL3NyYy9hcGkvZXJyb3JzLmpzCmh0dHA6Ly9sb2NhbGhvc3Q6OTA5MC9hcGkvYXV0aC9sb2dpbg=="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-3ce70-r-variables-d-environnement-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-3ce70-r-variables-d-environnement-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-3ce70-r-variables-d-environnement-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "column": 117,
+                        "line": 118
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008aabee185c8673264a-9e88fff7cfefaeb7e93e",
+              "file": "maintenance/TM.spec.js",
+              "line": 96,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T14:19:57.603Z",
+    "duration": 82216.503,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

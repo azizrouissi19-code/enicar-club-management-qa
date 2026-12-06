@@ -1,0 +1,260 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.plan.config.js",
+      "--project=edge",
+      "--grep",
+      "TM-05"
+    ],
+    "configFile": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\playwright.plan.config.js",
+    "rootDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "snapshotDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "fr-FR",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../qa/results/plan/resultats.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../qa/results/plan-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --port 5173 --strictPort",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "maintenance\\TM.spec.js",
+      "file": "maintenance/TM.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests de maintenance",
+          "file": "maintenance/TM.spec.js",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TM-05 : Changement de configuration (port, origine CORS, base) par variables d'environnement",
+              "ok": true,
+              "tags": [
+                "TM",
+                "système",
+                "maintenance"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Bouchahda",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 99,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                        "line": 99,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3440,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Le backend répond sur le nouveau port",
+                          "duration": 471
+                        },
+                        {
+                          "title": "CORS : l'origine configurée est acceptée, l'ancienne est refusée",
+                          "duration": 27
+                        },
+                        {
+                          "title": "Le frontend (port 4000) utilise l'API configurée",
+                          "duration": 2590
+                        }
+                      ],
+                      "startTime": "2026-12-06T14:27:01.970Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Bouchahda",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 99,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\maintenance\\TM.spec.js",
+                            "line": 99,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "appels-api",
+                          "contentType": "text/plain",
+                          "body": "aHR0cDovL2xvY2FsaG9zdDo5MDkzL2FwaS9hdXRoL2xvZ2luCmh0dHA6Ly9sb2NhbGhvc3Q6OTA5My9hcGkvY2x1YnMKaHR0cDovL2xvY2FsaG9zdDo5MDkzL2FwaS9ldmVudHMKaHR0cDovL2xvY2FsaG9zdDo5MDkzL2FwaS9yb29tcwpodHRwOi8vbG9jYWxob3N0OjkwOTMvYXBpL2NsdWJzCmh0dHA6Ly9sb2NhbGhvc3Q6OTA5My9hcGkvZXZlbnRzCmh0dHA6Ly9sb2NhbGhvc3Q6OTA5My9hcGkvcm9vbXM="
+                        },
+                        {
+                          "name": "TM-05-frontend-port-4000",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts\\maintenance-TM-Tests-de-ma-3ce70-r-variables-d-environnement-edge\\attachments\\TM-05-frontend-port-4000-83c572df991bc60cd7de11165d3b9e6db03aa0ad.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008aabee185c8673264a-9e88fff7cfefaeb7e93e",
+              "file": "maintenance/TM.spec.js",
+              "line": 99,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T14:26:59.208Z",
+    "duration": 7441.25,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "titre": "TF-01 : Connexion avec des identifiants valides et invalides",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-01 : Connexion avec des identifiants valides et invalides",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-02 : Inscription : adresse institutionnelle et longueur du mot de passe",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-02 : Inscription : adresse institutionnelle et longueur du mot de passe",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-03 : Création d'un événement dans la limite de capacité de la salle",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-03 : Création d'un événement dans la limite de capacité de la salle",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-04 : Réservation d'une salle puis approbation par l'administration",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-04 : Réservation d'une salle puis approbation par l'administration",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-05 : Actions visibles selon le rôle (membre, président, administration)",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-05 : Actions visibles selon le rôle (membre, président, administration)",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TNF-01 : Temps de réponse sous 50 requêtes simultanées",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TNF-02 : Mot de passe haché et jamais renvoyé par l'API",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TNF-04 : Mêmes parcours sous Microsoft Edge et Firefox",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TNF-03 : Affichage sur smartphone (360 × 800)",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TNF-03 : Affichage sur smartphone (360 × 800)",
+    "projet": "firefox",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-01 : Décisions de ReservationController.createReservation",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-02 : Conditions de EventController.createEvent",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-03 : Branches de AuthController.register",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-04 : Chemins du filtre TokenAuthenticationFilter",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TST-05 : Couverture des instructions du frontend pendant les scénarios",
+    "projet": "edge",
+    "statut": "passed"
+  }
+]

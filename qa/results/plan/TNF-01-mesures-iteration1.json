@@ -1,0 +1,9 @@
+{
+  "version": "v1.0.2",
+  "requetes": 50,
+  "erreurs": 0,
+  "min": 534.6,
+  "moyenne": 582.4,
+  "p95": 626.4,
+  "max": 646.4
+}

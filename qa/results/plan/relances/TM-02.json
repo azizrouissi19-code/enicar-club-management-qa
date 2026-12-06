@@ -1,0 +1,27 @@
+[
+  {
+    "titre": "TF-01 : Connexion avec des identifiants valides et invalides",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-02 : Inscription : adresse institutionnelle et longueur du mot de passe",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-03 : Création d'un événement dans la limite de capacité de la salle",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-04 : Réservation d'une salle puis approbation par l'administration",
+    "projet": "edge",
+    "statut": "passed"
+  },
+  {
+    "titre": "TF-05 : Actions visibles selon le rôle (membre, président, administration)",
+    "projet": "edge",
+    "statut": "passed"
+  }
+]

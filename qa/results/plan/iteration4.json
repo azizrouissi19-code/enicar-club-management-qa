@@ -1,0 +1,585 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "-c",
+      "playwright.plan.config.js",
+      "--project=edge",
+      "--grep",
+      "@TC"
+    ],
+    "configFile": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\playwright.plan.config.js",
+    "rootDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/HP/atelier-test/enicar-platform/qa/results/plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Users/HP/atelier-test/enicar-platform/frontend/tests/plan",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\qa\\results\\plan-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "snapshotDir": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "fr-FR",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../qa/results/plan/resultats.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../qa/results/plan-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --port 5173 --strictPort",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "changements\\TC.spec.js",
+      "file": "changements/TC.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tests liés aux changements",
+          "file": "changements/TC.spec.js",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-01 : Confirmation d'une anomalie fonctionnelle corrigée",
+              "ok": true,
+              "tags": [
+                "TC",
+                "système",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 24,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-01, EF-02, EF-03, EF-06, EF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 24,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "Aucun test fonctionnel en échec lors de la première exécution : pas d'anomalie fonctionnelle à confirmer",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 26,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:24:03.908Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 24,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-01, EF-02, EF-03, EF-06, EF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 24,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "Aucun test fonctionnel en échec lors de la première exécution : pas d'anomalie fonctionnelle à confirmer",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 26,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "891f60a3a31c76ac55a0-e6362b58e4fcb01a4c26",
+              "file": "changements/TC.spec.js",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "TC-02 : Confirmation d'une anomalie de l'API corrigée",
+              "ok": true,
+              "tags": [
+                "TC",
+                "intégration",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 31,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 31,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:24:03.937Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 31,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 31,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-02-tests-relances",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRORi0wMSA6IFRlbXBzIGRlIHLDqXBvbnNlIHNvdXMgNTAgcmVxdcOqdGVzIHNpbXVsdGFuw6llcwpwYXNzZWQgICBbZWRnZV0gVFNULTAyIDogQ29uZGl0aW9ucyBkZSBFdmVudENvbnRyb2xsZXIuY3JlYXRlRXZlbnQ="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891f60a3a31c76ac55a0-ec827a67f2b4d3911930",
+              "file": "changements/TC.spec.js",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "TC-03 : Régression fonctionnelle après chaque correctif",
+              "ok": true,
+              "tags": [
+                "TC",
+                "système",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 38,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-01, EF-02, EF-03, EF-06, EF-09",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 38,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25348,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "(node:21208) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:24:08.542Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 38,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-01, EF-02, EF-03, EF-06, EF-09",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 38,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-03-tests-relances",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRGLTAxIDogQ29ubmV4aW9uIGF2ZWMgZGVzIGlkZW50aWZpYW50cyB2YWxpZGVzIGV0IGludmFsaWRlcwpwYXNzZWQgICBbZWRnZV0gVEYtMDIgOiBJbnNjcmlwdGlvbiA6IGFkcmVzc2UgaW5zdGl0dXRpb25uZWxsZSBldCBsb25ndWV1ciBkdSBtb3QgZGUgcGFzc2UKcGFzc2VkICAgW2VkZ2VdIFRGLTAzIDogQ3LDqWF0aW9uIGQndW4gw6l2w6luZW1lbnQgZGFucyBsYSBsaW1pdGUgZGUgY2FwYWNpdMOpIGRlIGxhIHNhbGxlCnBhc3NlZCAgIFtlZGdlXSBURi0wNCA6IFLDqXNlcnZhdGlvbiBkJ3VuZSBzYWxsZSBwdWlzIGFwcHJvYmF0aW9uIHBhciBsJ2FkbWluaXN0cmF0aW9uCnBhc3NlZCAgIFtlZGdlXSBURi0wNSA6IEFjdGlvbnMgdmlzaWJsZXMgc2Vsb24gbGUgcsO0bGUgKG1lbWJyZSwgcHLDqXNpZGVudCwgYWRtaW5pc3RyYXRpb24p"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891f60a3a31c76ac55a0-41712289bf9fcb8fc381",
+              "file": "changements/TC.spec.js",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "TC-04 : Régression de l'API après une modification du backend",
+              "ok": true,
+              "tags": [
+                "TC",
+                "intégration",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 43,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "EF-03, EF-06, EF-09, ENF-01, ENF-02",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 43,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5249,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:24:33.920Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 43,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "EF-03, EF-06, EF-09, ENF-01, ENF-02",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 43,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-04-tests-relances",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRORi0wMiA6IE1vdCBkZSBwYXNzZSBoYWNow6kgZXQgamFtYWlzIHJlbnZvecOpIHBhciBsJ0FQSQpwYXNzZWQgICBbZWRnZV0gVFNULTAxIDogRMOpY2lzaW9ucyBkZSBSZXNlcnZhdGlvbkNvbnRyb2xsZXIuY3JlYXRlUmVzZXJ2YXRpb24KcGFzc2VkICAgW2VkZ2VdIFRTVC0wMiA6IENvbmRpdGlvbnMgZGUgRXZlbnRDb250cm9sbGVyLmNyZWF0ZUV2ZW50CnBhc3NlZCAgIFtlZGdlXSBUU1QtMDMgOiBCcmFuY2hlcyBkZSBBdXRoQ29udHJvbGxlci5yZWdpc3RlcgpwYXNzZWQgICBbZWRnZV0gVFNULTA0IDogQ2hlbWlucyBkdSBmaWx0cmUgVG9rZW5BdXRoZW50aWNhdGlvbkZpbHRlcg=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891f60a3a31c76ac55a0-810d90409833a80590bf",
+              "file": "changements/TC.spec.js",
+              "line": 43,
+              "column": 3
+            },
+            {
+              "title": "TC-05 : Régression complète sur deux navigateurs avant une version",
+              "ok": true,
+              "tags": [
+                "TC",
+                "système",
+                "regression"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "responsable",
+                      "description": "Mohamed Hosni Missaoui",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 48,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "exigences",
+                      "description": "ENF-05",
+                      "location": {
+                        "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                        "line": 48,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 123700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-06T14:24:39.179Z",
+                      "annotations": [
+                        {
+                          "type": "responsable",
+                          "description": "Mohamed Hosni Missaoui",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 48,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "exigences",
+                          "description": "ENF-05",
+                          "location": {
+                            "file": "C:\\Users\\HP\\atelier-test\\enicar-platform\\frontend\\tests\\plan\\changements\\TC.spec.js",
+                            "line": 48,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "TC-05-tests-relances",
+                          "contentType": "text/plain",
+                          "body": "cGFzc2VkICAgW2VkZ2VdIFRGLTAxIDogQ29ubmV4aW9uIGF2ZWMgZGVzIGlkZW50aWZpYW50cyB2YWxpZGVzIGV0IGludmFsaWRlcwpwYXNzZWQgICBbZmlyZWZveF0gVEYtMDEgOiBDb25uZXhpb24gYXZlYyBkZXMgaWRlbnRpZmlhbnRzIHZhbGlkZXMgZXQgaW52YWxpZGVzCnBhc3NlZCAgIFtlZGdlXSBURi0wMiA6IEluc2NyaXB0aW9uIDogYWRyZXNzZSBpbnN0aXR1dGlvbm5lbGxlIGV0IGxvbmd1ZXVyIGR1IG1vdCBkZSBwYXNzZQpwYXNzZWQgICBbZmlyZWZveF0gVEYtMDIgOiBJbnNjcmlwdGlvbiA6IGFkcmVzc2UgaW5zdGl0dXRpb25uZWxsZSBldCBsb25ndWV1ciBkdSBtb3QgZGUgcGFzc2UKcGFzc2VkICAgW2VkZ2VdIFRGLTAzIDogQ3LDqWF0aW9uIGQndW4gw6l2w6luZW1lbnQgZGFucyBsYSBsaW1pdGUgZGUgY2FwYWNpdMOpIGRlIGxhIHNhbGxlCnBhc3NlZCAgIFtmaXJlZm94XSBURi0wMyA6IENyw6lhdGlvbiBkJ3VuIMOpdsOpbmVtZW50IGRhbnMgbGEgbGltaXRlIGRlIGNhcGFjaXTDqSBkZSBsYSBzYWxsZQpwYXNzZWQgICBbZWRnZV0gVEYtMDQgOiBSw6lzZXJ2YXRpb24gZCd1bmUgc2FsbGUgcHVpcyBhcHByb2JhdGlvbiBwYXIgbCdhZG1pbmlzdHJhdGlvbgpwYXNzZWQgICBbZmlyZWZveF0gVEYtMDQgOiBSw6lzZXJ2YXRpb24gZCd1bmUgc2FsbGUgcHVpcyBhcHByb2JhdGlvbiBwYXIgbCdhZG1pbmlzdHJhdGlvbgpwYXNzZWQgICBbZWRnZV0gVEYtMDUgOiBBY3Rpb25zIHZpc2libGVzIHNlbG9uIGxlIHLDtGxlIChtZW1icmUsIHByw6lzaWRlbnQsIGFkbWluaXN0cmF0aW9uKQpwYXNzZWQgICBbZmlyZWZveF0gVEYtMDUgOiBBY3Rpb25zIHZpc2libGVzIHNlbG9uIGxlIHLDtGxlIChtZW1icmUsIHByw6lzaWRlbnQsIGFkbWluaXN0cmF0aW9uKQpwYXNzZWQgICBbZWRnZV0gVE5GLTAxIDogVGVtcHMgZGUgcsOpcG9uc2Ugc291cyA1MCByZXF1w6p0ZXMgc2ltdWx0YW7DqWVzCnBhc3NlZCAgIFtlZGdlXSBUTkYtMDIgOiBNb3QgZGUgcGFzc2UgaGFjaMOpIGV0IGphbWFpcyByZW52b3nDqSBwYXIgbCdBUEkKcGFzc2VkICAgW2VkZ2VdIFRORi0wNCA6IE3Dqm1lcyBwYXJjb3VycyBzb3VzIE1pY3Jvc29mdCBFZGdlIGV0IEZpcmVmb3gKcGFzc2VkICAgW2VkZ2VdIFRORi0wMyA6IEFmZmljaGFnZSBzdXIgc21hcnRwaG9uZSAoMzYwIMOXIDgwMCkKcGFzc2VkICAgW2ZpcmVmb3hdIFRORi0wMyA6IEFmZmljaGFnZSBzdXIgc21hcnRwaG9uZSAoMzYwIMOXIDgwMCkKcGFzc2VkICAgW2VkZ2VdIFRTVC0wMSA6IETDqWNpc2lvbnMgZGUgUmVzZXJ2YXRpb25Db250cm9sbGVyLmNyZWF0ZVJlc2VydmF0aW9uCnBhc3NlZCAgIFtlZGdlXSBUU1QtMDIgOiBDb25kaXRpb25zIGRlIEV2ZW50Q29udHJvbGxlci5jcmVhdGVFdmVudApwYXNzZWQgICBbZWRnZV0gVFNULTAzIDogQnJhbmNoZXMgZGUgQXV0aENvbnRyb2xsZXIucmVnaXN0ZXIKcGFzc2VkICAgW2VkZ2VdIFRTVC0wNCA6IENoZW1pbnMgZHUgZmlsdHJlIFRva2VuQXV0aGVudGljYXRpb25GaWx0ZXIKcGFzc2VkICAgW2VkZ2VdIFRTVC0wNSA6IENvdXZlcnR1cmUgZGVzIGluc3RydWN0aW9ucyBkdSBmcm9udGVuZCBwZW5kYW50IGxlcyBzY8OpbmFyaW9z"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891f60a3a31c76ac55a0-e7657b877450fe8f3490",
+              "file": "changements/TC.spec.js",
+              "line": 48,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T14:23:59.977Z",
+    "duration": 163741.943,
+    "expected": 4,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
