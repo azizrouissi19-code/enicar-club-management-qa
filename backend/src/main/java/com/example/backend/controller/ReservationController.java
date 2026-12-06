@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/reservations")
 public class ReservationController {
 
-    private static final Set<String> STATUSES = Set.of("PENDING", "APPROVED", "REJECTED");
+    private static final Set<String> STATUSES = Set.of("PENDING", "APPROVED", "REJECTED", "CANCELLED"); // v1.2.0 : statut CANCELLED (maintenance évolutive)
 
     @Autowired
     private ReservationRepository reservationRepository;
@@ -46,8 +46,8 @@ public class ReservationController {
         if (ApiError.isBlank(reservation.getDate())) {
             throw ApiError.badRequest("La date est obligatoire");
         }
-        if (reservationRepository.existsByResourceTypeAndResourceIdAndDateAndStatusNot(
-                reservation.getResourceType(), id, reservation.getDate(), "REJECTED")) {
+        if (reservationRepository.existsByResourceTypeAndResourceIdAndDateAndStatusNotIn(
+                reservation.getResourceType(), id, reservation.getDate(), List.of("REJECTED", "CANCELLED"))) {
             throw ApiError.conflict("Ressource déjà réservée à cette date");
         }
         reservation.setStatus("PENDING"); // seule l'administration peut approuver

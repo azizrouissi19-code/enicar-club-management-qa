@@ -90,6 +90,7 @@ export default function ReservationsPage() {
     APPROVED: "text-green-400 bg-green-400/10 border-green-400/20",
     PENDING: "text-yellow-400 bg-yellow-400/10 border-yellow-400/20",
     REJECTED: "text-red-400 bg-red-400/10 border-red-400/20",
+    CANCELLED: "text-[#5a6080] bg-[#5a6080]/10 border-[#5a6080]/20",
   };
 
   return (
@@ -141,7 +142,10 @@ export default function ReservationsPage() {
                       <div className="flex gap-2 justify-end">
                         <button onClick={() => handleStatusChange(res.id, "APPROVED")} className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded hover:bg-green-500/30 transition-colors font-bold">Approuver</button>
                         <button onClick={() => handleStatusChange(res.id, "REJECTED")} className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded hover:bg-red-500/30 transition-colors font-bold">Rejeter</button>
+                        <button onClick={() => handleStatusChange(res.id, "CANCELLED")} className="text-xs bg-[#5a6080]/20 text-[#9aa0c0] px-2 py-1 rounded hover:bg-[#5a6080]/30 transition-colors font-bold">Annuler</button>
                       </div>
+                    ) : isAdmin && res.status === "APPROVED" ? (
+                      <button onClick={() => handleStatusChange(res.id, "CANCELLED")} className="text-xs bg-[#5a6080]/20 text-[#9aa0c0] px-2 py-1 rounded hover:bg-[#5a6080]/30 transition-colors font-bold">Annuler</button>
                     ) : (
                       <button className="text-[#5a6080] hover:text-white transition-colors">...</button>
                     )}
