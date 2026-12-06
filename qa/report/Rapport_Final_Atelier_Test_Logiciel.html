@@ -1,0 +1,576 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport final atelier test logiciel</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--c:#13233f;--c2:#0e7c86;--soft:#e9f3f4;--line:#cfd8e3}
+*{box-sizing:border-box}body{font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:10pt;line-height:1.5;color:#1b1b1b;background:#fff;margin:0}
+h1{color:var(--c);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:19pt;border-bottom:3px solid var(--c2);padding-bottom:4px;margin:0 0 10px;page-break-before:always}
+h2{color:var(--c2);font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:13pt;margin:16px 0 6px;page-break-after:avoid}
+h3{color:var(--c);font-size:10.8pt;margin:12px 0 4px;page-break-after:avoid}
+p{margin:4px 0 7px;text-align:justify}ul,ol{margin:3px 0 8px;padding-left:20px}li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 11px;font-size:8.7pt}tr{page-break-inside:avoid}
+th{background:var(--c);color:#fff;text-align:left;padding:4px 6px;font-weight:600}td{border:1px solid var(--line);padding:3px 6px;vertical-align:top}
+tr:nth-child(even) td{background:#f6f8fb}
+pre{font-family:Consolas,monospace;font-size:8pt;background:#f3f5f8;border-left:3px solid var(--c2);padding:7px 9px;white-space:pre-wrap;margin:5px 0 9px;page-break-inside:avoid}
+code{font-family:Consolas,monospace;font-size:8.6pt;background:#eef1f5;padding:0 3px}
+figure{margin:8px auto 12px;page-break-inside:avoid;text-align:center}figure img{max-width:100%}
+figcaption{font-size:8.4pt;color:#444;margin-top:4px}
+.note{background:var(--soft);border-left:4px solid var(--c2);padding:6px 10px;margin:8px 0}
+.cover{height:262mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover .top{color:var(--c2);font-weight:700;letter-spacing:1.5px;font-size:10pt}
+.cover .t{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:30pt;color:var(--c);font-weight:700;line-height:1.12;margin-top:46px}
+.cover .s{font-size:13.5pt;margin-top:12px;color:#333}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}.pills span{border:1.5px solid var(--c2);color:var(--c2);border-radius:999px;padding:3px 12px;font-weight:600;font-size:10pt}
+.band{background:var(--c);color:#fff;padding:14px 18px;border-radius:6px}.band div{margin:3px 0}
+.toc div{display:flex;justify-content:space-between;border-bottom:1px dotted #aaa;padding:3px 0}.toc .l2{padding-left:18px;font-size:9.3pt;color:#333}
+.badge{display:inline-block;padding:0 7px;border-radius:9px;font-size:8pt;font-weight:600;background:#e6ecf3;color:#36495e}
+.b-f{background:#dff1e5;color:#17633a}.b-nf{background:#fbeed8;color:#7a4e00}
+.part{page-break-before:always;height:250mm;display:flex;flex-direction:column;justify-content:center;border-left:8px solid var(--c2);padding-left:24px}
+.part .k{color:var(--c2);font-weight:700;letter-spacing:2px;font-size:11pt}
+.part .t{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:26pt;color:var(--c);font-weight:700;margin:8px 0 14px}
+.part ul{font-size:11.5pt;color:#333}
+.v{display:inline-block;border-radius:999px;padding:1px 8px;font-weight:700;font-size:8pt;white-space:nowrap}
+.v.ok{background:#dcfce7;color:#166534}.v.fix{background:#fef3c7;color:#92400e}.v.na{background:#e5e7eb;color:#374151}
+table.res td{font-size:8.3pt}
+.kpis{display:flex;gap:10px;margin:10px 0 14px}.kpis div{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft)}
+.kpis b{display:block;font-size:20pt;color:var(--c)}.kpis span{font-size:9pt;color:#444}
+.duo{display:flex;gap:4%;align-items:flex-start}.duo figure{width:48% !important}
+</style></head><body>
+
+<section class="cover">
+<div>
+<div class="top">ÉCOLE NATIONALE D'INGÉNIEURS DE CARTHAGE · ATELIER TEST LOGICIEL</div>
+<div class="t">Plateforme de gestion des clubs de l'ENICarthage</div>
+<div class="s">Rapport final de l'atelier — objectifs 1 à 5 : projet, besoins, outil de gestion des tests, plan de test et exécution du plan</div>
+<div class="pills"><span>Objectifs 1 à 5</span><span>25 tests : 5 par type de test</span><span>Exécution : 4 itérations, 3 anomalies corrigées</span><span>Un outil de test : Playwright</span><span>Gestion des tests : GitHub</span></div>
+</div>
+<div class="band">
+<div><b>Réalisé par :</b> Mohamed Aziz Rouissi · Mohamed Bouchahda · Mohamed Hosni Missaoui</div>
+<div><b>Chef d'équipe :</b> Mohamed Aziz Rouissi</div>
+<div><b>Encadrement :</b> M. Jaidi</div>
+<div><b>Outil de test :</b> Playwright · <b>Outil de gestion des tests :</b> GitHub</div>
+<div><b>Date :</b> 6 décembre 2026 · Année universitaire 2026 – 2027</div>
+</div>
+</section>
+<section class="toc"><h1 style="page-break-before:always">Sommaire</h1>
+<div>1. Introduction</div>
+<div><b>Partie 1 — CR1 : description du projet et outil de gestion des tests</b></div>
+<div class="l2">2. Description du projet · 3. Outil de gestion des tests : GitHub</div>
+<div><b>Partie 2 — CR2 : plan de test</b></div>
+<div class="l2">4. Plan de test (document) · 5. Outil de test : Playwright · 6. Le plan de test dans l'outil de gestion</div>
+<div><b>Partie 3 — Compléments du rapport</b></div>
+<div class="l2">7. Spécification des besoins · 8. Architecture · 9. Conception · 10. Revue formelle du rapport</div>
+<div><b>Partie 4 — Exécution du plan de test (objectif 5)</b></div>
+<div class="l2">11. Exécution du plan de test : itérations, tests statiques, tests manuels et automatisés, résultats, anomalies, mesures, critères de sortie</div>
+<div>12. Conclusion</div>
+</section>
+<h1>1. Introduction</h1>
+<p>Ce rapport présente notre travail pour l'atelier de test logiciel : le test d'une plateforme web de gestion des clubs de l'ENICarthage. Il répond aux cinq objectifs de l'atelier et réunit les comptes rendus CR1 et CR2, les compléments demandés (besoins, architecture, conception, revue formelle) et l'exécution du plan de test.</p>
+<table><tr><th>Objectif de l'atelier</th><th>Notre réponse</th><th>Chapitres</th></tr>
+<tr><td><b>1.</b> Choisir votre projet</td><td>Plateforme de gestion des clubs de l'ENICarthage (Spring Boot, React, MySQL), trois profils d'utilisateurs</td><td>2</td></tr>
+<tr><td><b>2.</b> Présenter textuellement les besoins fonctionnels et non fonctionnels</td><td>10 exigences fonctionnelles et 10 non fonctionnelles, avec criticité et critère vérifiable</td><td>7</td></tr>
+<tr><td><b>3.</b> Utiliser un outil de gestion des tests (qui gère aussi les exigences)</td><td>GitHub : exigences, 25 tests, anomalies et corrections reliés par des issues, un jalon et un tableau Projects</td><td>3, 6, 11</td></tr>
+<tr><td><b>4.</b> Élaborer un plan de test : niveaux et types</td><td>Niveaux intégration, système et acceptation ; 5 tests pour chacun des 5 types (fonctionnels, non fonctionnels, structurels, liés aux changements, de maintenance) ; équipe boîte noire et équipe boîte blanche</td><td>4, 5</td></tr>
+<tr><td><b>5.</b> Exécuter ce plan : techniques statiques et dynamiques, tests manuels et automatisés</td><td>4 itérations avec Playwright ; revue de code, ESLint, PMD, CPD, npm audit ; étapes manuelles ; 3 anomalies détectées, corrigées et confirmées</td><td>11</td></tr></table>
+<p>Organisation demandée par l'encadrant : <b>CR1</b> = description du projet + outil de gestion des tests (partie 1) ; <b>CR2</b> = plan de test, sous forme de document et dans l'outil (partie 2) ; <b>CR3</b> = ce rapport, complété par les besoins, l'architecture, la conception et la revue formelle (partie 3) ; puis l'exécution (partie 4).</p>
+<section class="part"><div class="k">PARTIE 1 — COMPTE RENDU 1 (CR1)</div><div class="t">Description du projet et outil de gestion des tests</div><ul><li>2. Description du projet</li><li>3. Outil de gestion des tests : GitHub</li></ul></section>
+<h1>2. Description du projet</h1>
+<h2>2.1 Contexte et problématique</h2>
+<p>La vie associative de l'ENICarthage repose sur de nombreux clubs. Leur gestion (création des clubs, organisation des événements, réservation des salles et du matériel, validation par l'administration) se fait aujourd'hui par des échanges dispersés, sans vue d'ensemble ni traçabilité. Une même salle peut être demandée deux fois pour la même date, et l'administration n'a pas de tableau de bord commun.</p>
+<h2>2.2 Objectifs de la plateforme</h2>
+<ul><li>Centraliser les clubs, leurs membres et leurs événements dans une seule application web.</li>
+<li>Permettre la réservation des salles et des équipements, avec validation par l'administration et sans double réservation.</li>
+<li>Donner à chaque profil uniquement les actions qui le concernent.</li>
+<li>Offrir à l'administration un tableau de bord de l'activité.</li></ul>
+<h2>2.3 Profils d'utilisateurs</h2>
+<table><tr><th>Profil</th><th>Rôle technique</th><th>Ce qu'il peut faire</th></tr>
+<tr><td>Visiteur</td><td>—</td><td>S'inscrire (adresse institutionnelle @enicar.tn) et se connecter</td></tr>
+<tr><td>Membre de club</td><td><code>CLUB_MEMBER</code></td><td>Consulter les clubs et les événements, réserver une salle ou un équipement, suivre ses réservations, consulter son profil</td></tr>
+<tr><td>Président de club</td><td><code>CLUB_PRESIDENT</code></td><td>Tout ce que fait un membre, plus créer et supprimer les événements de son club</td></tr>
+<tr><td>Administration</td><td><code>ADMINISTRATOR</code></td><td>Créer les clubs et le compte de leur président, gérer les salles et les équipements, approuver ou rejeter les réservations</td></tr></table>
+<h2>2.4 Fonctionnalités par module</h2>
+<table><tr><th>Module</th><th>Fonctionnalités</th></tr>
+<tr><td>Authentification</td><td>Inscription, connexion, déconnexion, session conservée dans le navigateur</td></tr>
+<tr><td>Tableau de bord</td><td>Nombre de clubs, d'événements, de salles et de membres ; événements récents ; clubs actifs</td></tr>
+<tr><td>Clubs</td><td>Liste ; création d'un club avec le compte de son président ; suppression</td></tr>
+<tr><td>Événements</td><td>Liste ; création pour son club (salle, date, nombre de participants) ; suppression</td></tr>
+<tr><td>Salles et équipements</td><td>Liste avec capacité et type ; ajout par l'administration</td></tr>
+<tr><td>Réservations</td><td>Demande d'un membre ; approbation ou rejet par l'administration</td></tr>
+<tr><td>Compte</td><td>Profil, paramètres, notifications</td></tr></table>
+
+<h1>3. Outil de gestion des tests : GitHub</h1>
+<p>L'outil de gestion des tests (O.G.T.) retenu est <b>GitHub</b>, qui héberge déjà le code du projet. Il gère dans un même dépôt les exigences, les tests, les campagnes, les anomalies et leurs corrections, avec la traçabilité entre eux.</p>
+<h2>3.1 Pourquoi GitHub</h2>
+<ul><li>Le code, les tests et leur suivi sont au même endroit : une anomalie peut être reliée au test qui l'a détectée et à la modification de code qui la corrige.</li>
+<li>Chaque test peut être <b>assigné</b> à son responsable, qui voit ses tâches dans son espace.</li>
+<li>Gratuit, accessible à toute l'équipe et à l'encadrant, utilisable depuis le navigateur ou en ligne de commande (<code>gh</code>).</li></ul>
+<h2>3.2 Organisation</h2>
+<table><tr><th>Fonction d'un outil de gestion des tests</th><th>Réalisation dans GitHub</th></tr>
+<tr><td>Référentiel des exigences</td><td>Une <b>issue</b> par exigence, titrée <code>[EF-xx]</code> ou <code>[ENF-xx]</code>, avec les libellés <code>exigence</code> et sa criticité (<code>critique</code>, <code>majeure</code>, <code>mineure</code>)</td></tr>
+<tr><td>Tests</td><td>Une issue par test, titrée <code>[TF-xx]</code>, <code>[TNF-xx]</code> ou <code>[API-xx]</code>, avec le libellé de sa famille (<code>fonctionnel</code>, <code>non fonctionnel</code>, <code>api</code>), l'objet, le résultat attendu, la technique et les exigences vérifiées</td></tr>
+<tr><td>Responsable d'un test</td><td>Le champ <b>Assignees</b> de l'issue</td></tr>
+<tr><td>Traçabilité</td><td>Dans chaque test, la ligne « Vérifie #n » renvoie aux issues des exigences ; GitHub affiche le lien dans les deux sens</td></tr>
+<tr><td>Campagne de test</td><td>Un <b>jalon</b> (milestone) par campagne : il regroupe les tests à exécuter sur une version et affiche leur avancement</td></tr>
+<tr><td>Résultats d'exécution</td><td>Un commentaire de résultat sur l'issue du test, puis sa fermeture</td></tr>
+<tr><td>Anomalies</td><td>Une issue <code>[ANO-xx]</code> par anomalie : gravité, étapes de reproduction, exigence concernée, test qui l'a détectée</td></tr>
+<tr><td>Correction</td><td>Une <b>Pull Request</b> dont la description contient « Fixes #n » : sa fusion ferme automatiquement l'anomalie</td></tr>
+<tr><td>Suivi visuel</td><td>Un tableau <b>GitHub Projects</b> avec les colonnes À faire → En cours → Corrigée → Re-testée → Fermée</td></tr></table>
+<h2>3.3 Cycle de vie d'une anomalie dans l'outil</h2>
+<table><tr><th>Étape</th><th>Dans GitHub</th><th>Qui</th></tr>
+<tr><td>Détectée</td><td>Issue <code>[ANO-xx]</code> créée, liée au test et à l'exigence</td><td>Responsable du test</td></tr>
+<tr><td>Confirmée</td><td>Reproduite, gravité fixée (libellé), colonne « À faire »</td><td>Chef d'équipe</td></tr>
+<tr><td>Corrigée</td><td>Pull Request « Fixes #n », colonne « Corrigée »</td><td>Développeur</td></tr>
+<tr><td>Re-testée</td><td>Le test est rejoué ; résultat en commentaire, colonne « Re-testée »</td><td>Responsable du test</td></tr>
+<tr><td>Fermée</td><td>Fusion de la Pull Request ; colonne « Fermée »</td><td>Chef d'équipe</td></tr></table>
+<section class="part"><div class="k">PARTIE 2 — COMPTE RENDU 2 (CR2)</div><div class="t">Plan de test</div><ul><li>4. Plan de test (document)</li><li>5. Outil de test : Playwright</li><li>6. Le plan de test dans l'outil de gestion</li></ul></section>
+<h1>4. Plan de test (document)</h1>
+<p>Ce plan suit la structure de la norme IEEE 829 / ISO/IEC/IEEE 29119-3 et les deux premiers chapitres du cours (« Fondamentaux des tests » et « Tester pendant le cycle de vie »). Il prévoit <b>5 tests pour chacun des 5 types de test</b> du cours, soit 25 tests, répartis sur les niveaux d'intégration, système et acceptation.</p>
+<h2>4.1 Objet et périmètre</h2>
+<table><tr><th>Dans le périmètre</th><th>Hors périmètre</th></tr><tr><td>Authentification, inscription, rôles · clubs · événements · salles · équipements · réservations · tableau de bord · profil, paramètres, notifications · sécurité de l'API · performance · robustesse · affichage mobile · compatibilité · maintenabilité · dépendances · persistance · portabilité de la base</td><td>Déploiement en production ; envoi d'e-mails (non prévu) ; accessibilité avancée (lecteurs d'écran)</td></tr></table>
+<h2>4.2 Stratégie : approche basée sur les risques</h2>
+<p>Le plan retient 25 tests : <b>5 tests fonctionnels</b>, <b>5 tests non fonctionnels</b>, <b>5 tests structurels</b>, <b>5 tests liés aux changements</b>, <b>5 tests de maintenance</b>. À l'intérieur de chaque type, les tests sont choisis en priorité sur les risques les plus élevés, de sorte que toutes les exigences critiques soient couvertes.</p>
+<table><tr><th>Risque produit</th><th>Probabilité</th><th>Impact</th><th>Priorité</th><th>Tests prévus</th></tr>
+<tr><td>Action d'administration par un utilisateur non autorisé</td><td>Élevée</td><td>Critique</td><td>P1</td><td>TF-05, TST-04</td></tr>
+<tr><td>Fuite des mots de passe</td><td>Moyenne</td><td>Critique</td><td>P1</td><td>TNF-02, TST-03</td></tr>
+<tr><td>Double réservation d'une salle</td><td>Moyenne</td><td>Majeur</td><td>P1</td><td>TF-04, TST-01</td></tr>
+<tr><td>Événement dépassant la capacité d'une salle</td><td>Moyenne</td><td>Majeur</td><td>P1</td><td>TF-03, TST-02</td></tr>
+<tr><td>Une correction casse une fonction qui marchait</td><td>Élevée</td><td>Majeur</td><td>P1</td><td>TC-01 à TC-05</td></tr>
+<tr><td>Lenteur en période d'inscription</td><td>Faible</td><td>Majeur</td><td>P2</td><td>TNF-01</td></tr>
+<tr><td>Mauvais affichage sur smartphone</td><td>Moyenne</td><td>Moyen</td><td>P2</td><td>TNF-03</td></tr>
+<tr><td>Perte de données au redémarrage ou lors d'une migration</td><td>Faible</td><td>Critique</td><td>P2</td><td>TNF-05, TM-01</td></tr>
+<tr><td>Mise à jour (dépendances, Java) qui rend l'application inutilisable</td><td>Moyenne</td><td>Majeur</td><td>P2</td><td>TM-02, TM-03</td></tr></table>
+
+<h2>4.3 Niveaux de test (cycle en V)</h2>
+<figure style="width:62%"><img src="conception/cycleV.svg"><figcaption>Figure 1 – Correspondance entre phases de développement et niveaux de test</figcaption></figure>
+<table><tr><th>Niveau</th><th>Objectif</th><th>Tests</th><th>Usage de Playwright</th></tr>
+<tr><td>Intégration</td><td>Vérifier l'API avec la sécurité et la base de données réelles</td><td>TNF-02, TST-01, TST-02, TST-03, TST-04, TC-02, TC-04, TM-01, TM-03</td><td>Module <code>request</code></td></tr>
+<tr><td>Système</td><td>Vérifier l'application complète dans un navigateur</td><td>TF-01, TF-02, TF-03, TF-05, TNF-01, TNF-03, TNF-04, TNF-05, TST-05, TC-01, TC-03, TC-05, TM-02, TM-04, TM-05</td><td>Navigateur, émulation smartphone, projets Edge / Firefox</td></tr>
+<tr><td>Acceptation</td><td>Valider le besoin du point de vue de chaque profil</td><td>TF-04</td><td>Navigateur, scénario multi-profils</td></tr>
+<tr><td>Unitaire</td><td>Vérifier chaque composant isolément</td><td>—</td><td>Hors de ce plan : Playwright teste à travers l'interface et l'API (§ 5.5)</td></tr></table>
+
+<h2>4.4 Les cinq types de test du cours</h2>
+<p>Le chapitre 2 du cours distingue cinq types de test. Chacun répond à une question différente ; le plan en prévoit 5 de chaque.</p>
+<table><tr><th>Type</th><th>Question</th><th>Définition (cours, chapitre 2)</th><th>Tests</th><th>Responsable</th></tr>
+<tr><td><b>Tests fonctionnels</b><br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td><i>Que fait le système ?</i></td><td>Ils évaluent les fonctionnalités que le système doit réaliser, à partir des spécifications (exigences, cas d'utilisation, règles de gestion).</td><td>TF-01, TF-02, TF-03, TF-04, TF-05</td><td>M. Hosni Missaoui</td></tr><tr><td><b>Tests non fonctionnels</b><br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td><i>Comment le système fonctionne-t-il ?</i></td><td>Ils évaluent les caractéristiques du système : performance, sécurité, utilisabilité, compatibilité, fiabilité.</td><td>TNF-01, TNF-02, TNF-03, TNF-04, TNF-05</td><td>M. Bouchahda</td></tr><tr><td><b>Tests structurels (boîte blanche)</b><br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte blanche</span></td><td><i>Comment le système est-il construit ?</i></td><td>Ils sont conçus à partir de la structure interne du code (décisions, conditions, chemins) et mesurent la couverture atteinte. Ils sont exécutés au niveau de l'API (intégration).</td><td>TST-01, TST-02, TST-03, TST-04, TST-05</td><td>M. Aziz Rouissi</td></tr><tr><td><b>Tests liés aux changements</b><br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td><i>La correction fonctionne-t-elle sans rien casser ?</i></td><td>Tests de confirmation : rejouer les tests qui ont échoué après la correction. Tests de régression : rejouer les tests existants pour vérifier qu'une modification n'a pas introduit de défaut ailleurs.</td><td>TC-01, TC-02, TC-03, TC-04, TC-05</td><td>M. Hosni Missaoui</td></tr><tr><td><b>Tests de maintenance</b><br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td><i>Le système reste-t-il correct après une évolution ?</i></td><td>Effectués sur le système existant lors de modifications, de migrations ou de mises à jour : tests des modifications puis tests de régression.</td><td>TM-01, TM-02, TM-03, TM-04, TM-05</td><td>M. Bouchahda</td></tr></table>
+
+<h2>4.5 Équipe boîte noire et équipe boîte blanche</h2>
+<p>À la demande de l'encadrant, l'équipe est organisée en <b>deux équipes de test</b> qui n'abordent pas le logiciel de la même façon :</p>
+<ul><li>l'<b>équipe boîte noire</b> teste le logiciel <b>de l'extérieur</b>, comme un utilisateur : elle conçoit ses tests à partir des exigences et observe seulement les entrées et les sorties, <b>sans lire le code</b> ;</li>
+<li>l'<b>équipe boîte blanche</b> teste le logiciel <b>de l'intérieur</b> : elle conçoit ses tests en lisant le code source, pour que chaque décision, condition et chemin du code soit exécuté.</li></ul>
+<table><tr><th>Équipe</th><th>Membres</th><th>Se base sur</th><th>N'a pas le droit de</th><th>Techniques</th><th>Tests</th></tr>
+<tr><td><b>Équipe boîte noire</b></td><td>Mohamed Hosni Missaoui<br>Mohamed Bouchahda</td><td>Exigences EF / ENF, cas d'utilisation, interface et documentation de l'API</td><td>Lire le code source du backend ou du frontend</td><td>Partitions d'équivalence, valeurs limites, table de décision, transitions d'états, mesures (performance, affichage, navigateurs)</td><td style="white-space:nowrap">TF-01 à TF-05<br>TNF-01 à TNF-05<br>TC-01 à TC-05<br>TM-01 à TM-05</td></tr><tr><td><b>Équipe boîte blanche</b></td><td>Mohamed Aziz Rouissi</td><td>Code source : contrôleurs Spring Boot, filtre de sécurité, code React</td><td>—</td><td>Couverture des instructions, des décisions, des conditions, des branches et des chemins</td><td style="white-space:nowrap">TST-01 à TST-05</td></tr></table>
+<h3>Règles de fonctionnement</h3>
+<ol><li><b>Séparation :</b> l'équipe boîte noire travaille sur l'application démarrée (navigateur, API) et sur le cahier des exigences ; elle n'ouvre pas les dossiers <code>backend/src</code> et <code>frontend/src</code>.</li>
+<li><b>Conception indépendante :</b> chaque équipe conçoit ses tests sans voir ceux de l'autre, puis les saisit dans GitHub avec le libellé de son équipe.</li>
+<li><b>Mise en commun :</b> après l'exécution, l'équipe boîte blanche mesure la couverture du code atteinte par les tests de l'équipe boîte noire (TST-05) et signale les parties du code qu'aucun test n'a exécutées ; des tests sont ajoutés pour ces parties.</li>
+<li><b>Anomalies :</b> une anomalie trouvée par une équipe est re-testée par la même équipe (tests de confirmation TC-01 et TC-02).</li></ol>
+<h3>Exemple : la même fonction testée par les deux équipes</h3>
+<table><tr><th></th><th>Équipe boîte noire — TF-04</th><th>Équipe boîte blanche — TST-01</th></tr>
+<tr><td>Fonction</td><td colspan="2" style="text-align:center">Réservation d'une salle (exigence EF-09)</td></tr>
+<tr><td>Point de départ</td><td>L'exigence EF-09 et le diagramme d'états : une réservation commence à PENDING puis devient APPROVED ou REJECTED</td><td>Le code de <code>ReservationController.createReservation</code> et ses décisions : type de ressource, ressource existante, déjà réservée</td></tr>
+<tr><td>Comment les cas sont choisis</td><td>Transitions d'états, comme un utilisateur : un membre réserve, l'administration approuve, une seconde réservation est refusée</td><td>Couverture des décisions : chaque <code>if</code> du code est vrai au moins une fois et faux au moins une fois</td></tr>
+<tr><td>Ce que l'équipe observe</td><td>Ce qui s'affiche à l'écran</td><td>Le code de réponse de l'API (200, 400, 409) et les branches du code exécutées</td></tr>
+<tr><td>Ce qu'elle peut trouver</td><td>Une fonction qui ne correspond pas au besoin</td><td>Du code jamais exécuté, une condition oubliée, un cas d'erreur mal traité</td></tr></table>
+<p class="note">Les deux approches se complètent : la boîte noire vérifie que le logiciel fait ce qui est demandé ; la boîte blanche vérifie que tout le code écrit est testé.</p>
+
+<h2>4.6 Tests fonctionnels (5)</h2>
+<p>Ils vérifient <b>ce que fait</b> l'application : les règles métier des exigences fonctionnelles, en boîte noire.</p>
+<table><tr><th>Test</th><th>Objet</th><th>Résultat attendu</th><th>Niveau</th><th>Technique</th><th>Exigences</th><th>Responsable</th></tr><tr><td style="white-space:nowrap"><b>TF-01</b></td><td>Connexion avec des identifiants valides et invalides</td><td>Identifiants valides : accès au tableau de bord ; sinon message « Email ou mot de passe incorrect »</td><td>Système</td><td>Partitions d'équivalence</td><td>EF-01</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TF-02</b></td><td>Inscription : adresse institutionnelle et longueur du mot de passe</td><td>5 caractères ou adresse non institutionnelle refusés ; 6 caractères et @enicar.tn acceptés, rôle CLUB_MEMBER</td><td>Système</td><td>Valeurs limites (5 / 6 caractères), partitions (@enicar.tn / @gmail.com)</td><td>EF-02</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TF-03</b></td><td>Création d'un événement dans la limite de capacité de la salle</td><td>40 participants : événement créé, statut PENDING ; 41 : refus avec message</td><td>Système</td><td>Valeurs limites (40 / 41 participants pour 40 places)</td><td>EF-06</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TF-04</b></td><td>Réservation d'une salle puis approbation par l'administration</td><td>La réservation passe de PENDING à APPROVED ; une seconde réservation de la même salle à la même date est refusée</td><td>Acceptation</td><td>Transitions d'états (PENDING → APPROVED / REJECTED)</td><td>EF-09</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TF-05</b></td><td>Actions visibles selon le rôle (membre, président, administration)</td><td>Un membre ne voit ni création ni suppression ; le président gère les événements de son club ; l'administration gère clubs, salles et réservations</td><td>Système</td><td>Table de décision rôle × action</td><td>EF-03, EF-04, EF-05, EF-07</td><td>M. Hosni Missaoui</td></tr></table>
+
+<h2>4.7 Tests non fonctionnels (5)</h2>
+<p>Ils vérifient <b>comment se comporte</b> l'application : une caractéristique de qualité par test (performance, sécurité, utilisabilité, compatibilité, fiabilité).</p>
+<table><tr><th>Test</th><th>Objet</th><th>Résultat attendu</th><th>Niveau</th><th>Technique</th><th>Exigences</th><th>Responsable</th></tr><tr><td style="white-space:nowrap"><b>TNF-01</b><br><span style="color:#0e7c86;font-size:8.5pt">Performance</span></td><td>Temps de réponse sous 50 requêtes simultanées</td><td>95 % des requêtes en moins de 500 ms, aucune erreur</td><td>Système</td><td>Mesure sous charge</td><td>ENF-03</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TNF-02</b><br><span style="color:#0e7c86;font-size:8.5pt">Sécurité</span></td><td>Mot de passe haché et jamais renvoyé par l'API</td><td>Aucun champ password ni hash BCrypt dans les réponses de connexion et d'inscription</td><td>Intégration</td><td>Inspection des réponses</td><td>ENF-01</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TNF-03</b><br><span style="color:#0e7c86;font-size:8.5pt">Utilisabilité</span></td><td>Affichage sur smartphone (360 × 800)</td><td>Pas de défilement horizontal ; contenu sur au moins 80 % de la largeur</td><td>Système</td><td>Émulation d'écran, mesure de mise en page</td><td>ENF-04</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TNF-04</b><br><span style="color:#0e7c86;font-size:8.5pt">Compatibilité</span></td><td>Mêmes parcours sous Microsoft Edge et Firefox</td><td>TF-03 et TF-05 donnent le même résultat dans les deux navigateurs</td><td>Système</td><td>Exécution sur deux navigateurs</td><td>ENF-05</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TNF-05</b><br><span style="color:#0e7c86;font-size:8.5pt">Fiabilité</span></td><td>Données conservées après un redémarrage du serveur</td><td>Clubs, événements et réservations identiques avant et après le redémarrage</td><td>Système</td><td>Comparaison avant / après redémarrage</td><td>ENF-08</td><td>M. Bouchahda</td></tr></table>
+
+<h2>4.8 Tests structurels — boîte blanche (5)</h2>
+<p>Ils sont conçus en lisant le <b>code</b> : chaque décision, condition ou chemin du code testé est exercé au moins une fois. Les quatre premiers visent les contrôleurs et le filtre de sécurité du backend, à travers l'API ; le cinquième mesure la couverture du code du frontend pendant les scénarios.</p>
+<table><tr><th>Test</th><th>Objet</th><th>Résultat attendu</th><th>Niveau</th><th>Technique</th><th>Exigences</th><th>Responsable</th></tr><tr><td style="white-space:nowrap"><b>TST-01</b></td><td>Décisions de ReservationController.createReservation</td><td>Chaque décision prise au moins une fois vraie et une fois fausse : 200 PENDING, 400 ressource inexistante ou type inconnu, 409 double réservation</td><td>Intégration</td><td>Couverture des décisions : type ROOM / EQUIPMENT / inconnu, ressource existante ou non, déjà réservée ou non</td><td>EF-09, ENF-02</td><td>M. Aziz Rouissi</td></tr><tr><td style="white-space:nowrap"><b>TST-02</b></td><td>Conditions de EventController.createEvent</td><td>Chaque condition de refus donne 400 avec son message ; le chemin nominal donne 200 et le statut PENDING</td><td>Intégration</td><td>Couverture des conditions : titre vide, club inexistant, salle inexistante, participants &lt; 0 ou &gt; capacité, date invalide ou passée</td><td>EF-06</td><td>M. Aziz Rouissi</td></tr><tr><td style="white-space:nowrap"><b>TST-03</b></td><td>Branches de AuthController.register</td><td>Les 4 branches d'erreur renvoient 400 ; la branche nominale renvoie 200 avec le rôle CLUB_MEMBER</td><td>Intégration</td><td>Couverture des branches : nom vide, e-mail non institutionnel, mot de passe &lt; 6, e-mail déjà utilisé, chemin nominal</td><td>EF-02</td><td>M. Aziz Rouissi</td></tr><tr><td style="white-space:nowrap"><b>TST-04</b></td><td>Chemins du filtre TokenAuthenticationFilter</td><td>Les 3 premiers chemins laissent la requête non authentifiée (401 sur une ressource protégée) ; le jeton valide authentifie (200)</td><td>Intégration</td><td>Couverture des chemins : sans en-tête, en-tête sans « Bearer », jeton inconnu, jeton valide</td><td>EF-03, ENF-02</td><td>M. Aziz Rouissi</td></tr><tr><td style="white-space:nowrap"><b>TST-05</b></td><td>Couverture des instructions du frontend pendant les scénarios</td><td>Au moins 70 % des instructions des pages testées exécutées ; les parties non couvertes sont listées</td><td>Système</td><td>Mesure de couverture des instructions (page.coverage, navigateur Edge)</td><td>ENF-06</td><td>M. Aziz Rouissi</td></tr></table>
+
+<h2>4.9 Tests liés aux changements (5)</h2>
+<p>Ils sont exécutés <b>après une modification</b> : les tests de <b>confirmation</b> rejouent le test qui avait échoué pour vérifier la correction ; les tests de <b>régression</b> rejouent les tests existants pour vérifier que rien d'autre n'a été cassé.</p>
+<table><tr><th>Test</th><th>Objet</th><th>Résultat attendu</th><th>Niveau</th><th>Technique</th><th>Exigences</th><th>Responsable</th></tr><tr><td style="white-space:nowrap"><b>TC-01</b><br><span style="color:#0e7c86;font-size:8.5pt">Confirmation</span></td><td>Confirmation d'une anomalie fonctionnelle corrigée</td><td>Le test qui avait échoué (TF-xx) réussit sur la version corrigée</td><td>Système</td><td>Ré-exécution du test fonctionnel qui a échoué, sans le modifier</td><td>EF-01, EF-02, EF-03, EF-06, EF-09</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TC-02</b><br><span style="color:#0e7c86;font-size:8.5pt">Confirmation</span></td><td>Confirmation d'une anomalie de l'API corrigée</td><td>Le test de l'API qui avait échoué (TST-xx ou TNF-02) réussit sur la version corrigée</td><td>Intégration</td><td>Ré-exécution du test d'API qui a échoué</td><td>ENF-02</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TC-03</b><br><span style="color:#0e7c86;font-size:8.5pt">Régression</span></td><td>Régression fonctionnelle après chaque correctif</td><td>TF-01 à TF-05 réussissent toujours après la correction</td><td>Système</td><td>Ré-exécution de TF-01 à TF-05</td><td>EF-01, EF-02, EF-03, EF-06, EF-09</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TC-04</b><br><span style="color:#0e7c86;font-size:8.5pt">Régression</span></td><td>Régression de l'API après une modification du backend</td><td>Aucun test de l'API ne passe d'un succès à un échec</td><td>Intégration</td><td>Ré-exécution de TST-01 à TST-04 et TNF-02</td><td>EF-03, EF-06, EF-09, ENF-01, ENF-02</td><td>M. Hosni Missaoui</td></tr><tr><td style="white-space:nowrap"><b>TC-05</b><br><span style="color:#0e7c86;font-size:8.5pt">Régression</span></td><td>Régression complète sur deux navigateurs avant une version</td><td>Toute la suite réussit sur les deux navigateurs avant de livrer la version</td><td>Système</td><td>Ré-exécution de toute la suite sur Edge et Firefox</td><td>ENF-05</td><td>M. Hosni Missaoui</td></tr></table>
+
+<h2>4.10 Tests de maintenance (5)</h2>
+<p>Ils portent sur le système existant lorsqu'il <b>évolue</b> : migration de la base, mises à jour, modification d'une fonction, changement de configuration. Chacun teste la modification puis enchaîne une régression.</p>
+<table><tr><th>Test</th><th>Objet</th><th>Résultat attendu</th><th>Niveau</th><th>Technique</th><th>Exigences</th><th>Responsable</th></tr><tr><td style="white-space:nowrap"><b>TM-01</b><br><span style="color:#0e7c86;font-size:8.5pt">Migration</span></td><td>Migration de la base de données vers MariaDB (XAMPP)</td><td>L'application démarre sur MariaDB et les tests de l'API réussissent sans modifier le code</td><td>Intégration</td><td>Test de migration puis régression de l'API</td><td>ENF-10, ENF-08</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TM-02</b><br><span style="color:#0e7c86;font-size:8.5pt">Mise à jour</span></td><td>Mise à jour des dépendances du frontend</td><td>Après la mise à jour, TF-01 à TF-05 réussissent toujours</td><td>Système</td><td>Test après mise à jour (npm), puis régression fonctionnelle</td><td>ENF-07</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TM-03</b><br><span style="color:#0e7c86;font-size:8.5pt">Mise à jour</span></td><td>Montée de version de Java (JDK 17 → 21)</td><td>Le backend démarre sur le JDK 21 et les tests de l'API réussissent</td><td>Intégration</td><td>Test de l'environnement modifié, puis régression de l'API</td><td>ENF-10</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TM-04</b><br><span style="color:#0e7c86;font-size:8.5pt">Modification</span></td><td>Ajout d'un statut CANCELLED aux réservations</td><td>Une réservation peut être annulée ; les transitions existantes PENDING → APPROVED / REJECTED fonctionnent toujours</td><td>Système</td><td>Test de la modification, puis régression des réservations (TF-04, TST-01)</td><td>EF-09</td><td>M. Bouchahda</td></tr><tr><td style="white-space:nowrap"><b>TM-05</b><br><span style="color:#0e7c86;font-size:8.5pt">Configuration</span></td><td>Changement de configuration (port, origine CORS, base) par variables d'environnement</td><td>Avec la nouvelle configuration, l'application fonctionne et une origine non autorisée reste refusée</td><td>Système</td><td>Test de configuration, puis régression</td><td>ENF-09</td><td>M. Bouchahda</td></tr></table>
+
+<h2>4.11 Techniques de test</h2>
+<table><tr><th>Famille</th><th>Technique</th><th>Tests</th></tr>
+<tr><td>Statique</td><td>Revue des exigences et revue de code</td><td>Reformulation des besoins en critères mesurables ; lecture du code pour concevoir TST-01 à TST-04 ; revue formelle du rapport (chapitre 10)</td></tr>
+<tr><td rowspan="4">Boîte noire</td><td>Partitions d'équivalence</td><td>TF-01, TF-02</td></tr>
+<tr><td>Valeurs limites</td><td>TF-02 (mot de passe 5 / 6 caractères), TF-03 (40 / 41 participants)</td></tr>
+<tr><td>Table de décision</td><td>TF-05 (rôle × action)</td></tr>
+<tr><td>Transitions d'états</td><td>TF-04 (réservation PENDING → APPROVED / REJECTED, § 9.5), TM-04 (nouvel état CANCELLED)</td></tr>
+<tr><td rowspan="4">Boîte blanche</td><td>Couverture des décisions</td><td>TST-01</td></tr>
+<tr><td>Couverture des conditions</td><td>TST-02</td></tr>
+<tr><td>Couverture des branches et des chemins</td><td>TST-03, TST-04</td></tr>
+<tr><td>Couverture des instructions</td><td>TST-05</td></tr>
+<tr><td>Liés aux changements</td><td>Confirmation et régression</td><td>TC-01 à TC-05 ; la régression termine aussi chaque test de maintenance</td></tr>
+<tr><td>Mesure</td><td>Charge, mise en page, navigateurs</td><td>TNF-01 (50 requêtes simultanées), TNF-03 (360 px), TNF-04 (deux navigateurs)</td></tr></table>
+
+<h2>4.12 Répartition des tests dans l'équipe</h2>
+<table><tr><th>Membre</th><th>Rôle</th><th>Fonctionnels</th><th>Non fonctionnels</th><th>Structurels</th><th>Liés aux changements</th><th>De maintenance</th><th>Total</th></tr>
+<tr><td><b>Mohamed Aziz Rouissi</b></td><td>Chef d'équipe<br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte blanche</span></td><td>—</td><td>—</td><td>TST-01, TST-02, TST-03, TST-04, TST-05</td><td>—</td><td>—</td><td>5</td></tr><tr><td><b>Mohamed Bouchahda</b></td><td>Membre<br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td>—</td><td>TNF-01, TNF-02, TNF-03, TNF-04, TNF-05</td><td>—</td><td>—</td><td>TM-01, TM-02, TM-03, TM-04, TM-05</td><td>10</td></tr><tr><td><b>Mohamed Hosni Missaoui</b></td><td>Membre<br><span style="color:#0e7c86;font-size:8.5pt">Équipe boîte noire</span></td><td>TF-01, TF-02, TF-03, TF-04, TF-05</td><td>—</td><td>—</td><td>TC-01, TC-02, TC-03, TC-04, TC-05</td><td>—</td><td>10</td></tr>
+<tr><td colspan="7"><b>Total</b></td><td><b>25</b></td></tr></table>
+<p>La répartition suit les types de test. Mohamed Hosni Missaoui prend les tests fonctionnels et les tests liés aux changements, qui rejouent surtout ses propres tests après chaque correction. Mohamed Bouchahda prend les tests non fonctionnels et les tests de maintenance, qui touchent l'environnement (base, versions, configuration). Le chef d'équipe, Mohamed Aziz Rouissi, prend les tests structurels, qui demandent de lire le code du backend, en plus de la coordination : il relit les tests, suit l'avancement dans le tableau de suivi et valide les critères de sortie.</p>
+
+<h2>4.13 Matrice de traçabilité exigences → tests</h2>
+<table><tr><th>Exigence</th><th>Criticité</th><th>Tests qui la vérifieront</th></tr>
+<tr><td>EF-01 Authentification</td><td>Critique</td><td>TF-01, TC-01, TC-03</td></tr><tr><td>EF-02 Inscription d'un étudiant</td><td>Majeure</td><td>TF-02, TST-03, TC-01, TC-03</td></tr><tr><td>EF-03 Rôles et contrôle d'accès</td><td>Critique</td><td>TF-05, TST-04, TC-01, TC-03, TC-04</td></tr><tr><td>EF-04 Tableau de bord</td><td>Majeure</td><td>TF-05</td></tr><tr><td>EF-05 Gestion des clubs</td><td>Critique</td><td>TF-05</td></tr><tr><td>EF-06 Gestion des événements</td><td>Critique</td><td>TF-03, TST-02, TC-01, TC-03, TC-04</td></tr><tr><td>EF-07 Gestion des salles</td><td>Majeure</td><td>TF-05</td></tr><tr><td>EF-08 Gestion des équipements</td><td>Mineure</td><td><i>hors périmètre de cette campagne</i></td></tr><tr><td>EF-09 Réservation de ressources</td><td>Critique</td><td>TF-04, TST-01, TC-01, TC-03, TC-04, TM-04</td></tr><tr><td>EF-10 Profil, paramètres et notifications</td><td>Mineure</td><td><i>hors périmètre de cette campagne</i></td></tr><tr><td>ENF-01 Sécurité des identifiants</td><td>Critique</td><td>TNF-02, TC-04</td></tr><tr><td>ENF-02 Sécurité et robustesse de l'API</td><td>Critique</td><td>TST-01, TST-04, TC-02, TC-04</td></tr><tr><td>ENF-03 Performance</td><td>Majeure</td><td>TNF-01</td></tr><tr><td>ENF-04 Utilisabilité et affichage mobile</td><td>Majeure</td><td>TNF-03</td></tr><tr><td>ENF-05 Compatibilité navigateurs</td><td>Mineure</td><td>TNF-04, TC-05</td></tr><tr><td>ENF-06 Maintenabilité</td><td>Mineure</td><td>TST-05</td></tr><tr><td>ENF-07 Sécurité des dépendances</td><td>Majeure</td><td>TM-02</td></tr><tr><td>ENF-08 Persistance des données</td><td>Majeure</td><td>TNF-05, TM-01</td></tr><tr><td>ENF-09 Configuration sécurisée</td><td>Majeure</td><td>TM-05</td></tr><tr><td>ENF-10 Portabilité de la base de données</td><td>Mineure</td><td>TM-01, TM-03</td></tr></table>
+<div class="note">Toutes les exigences <b>critiques</b> sont couvertes. Au total, 18 exigences sur 20 sont vérifiées par au moins un test. Les autres, de criticité majeure ou mineure, sont hors périmètre de cette campagne et seront ajoutées si le temps le permet.</div>
+
+<h2>4.14 Environnement et données de test</h2>
+<ul>
+<li><b>Intégration et système :</b> backend réel sur MySQL 8 (Docker) ; chaque test crée ses propres données pour pouvoir être rejoué.</li>
+<li><b>Acceptation :</b> base réinitialisée ; comptes admin@enicar.tn et ahmed@enicar.tn.</li>
+<li><b>Navigateurs :</b> Microsoft Edge et Firefox, en 1440 × 900 et en 360 × 800 (smartphone).</li></ul>
+<h2>4.15 Critères d'entrée, de sortie et de suspension</h2>
+<table><tr><th>Critère</th><th>Définition</th></tr>
+<tr><td>Entrée</td><td>Application compilée et démarrée ; base de test accessible ; exigences et cas de test publiés sur GitHub</td></tr>
+<tr><td>Sortie</td><td>100 % des cas exécutés ; aucune anomalie critique ou majeure ouverte ; 100 % des exigences critiques couvertes ; couverture des instructions ≥ 70 % ; p95 &lt; 500 ms</td></tr>
+<tr><td>Suspension</td><td>Environnement indisponible ou anomalie bloquante empêchant plus de 30 % des tests</td></tr>
+<tr><td>Reprise</td><td>Correctif livré ; re-test de confirmation puis non-régression complète</td></tr></table>
+<h2>4.16 Gestion des anomalies et des tests</h2>
+<p><b>Cycle de vie d'une anomalie :</b> Détectée → Confirmée → Corrigée → Re-testée → Fermée. <b>Gravité :</b> critique (sécurité, perte de données), majeure (fonction dégradée), mineure (gêne). Sur GitHub, chaque exigence, chaque cas de test et chaque anomalie est une issue ; une anomalie est liée à l'exigence concernée et au test qui l'a détectée, et la Pull Request qui la corrige la ferme. Les jalons représentent les campagnes de test.</p>
+
+<h1>5. Outil de test : Playwright</h1>
+<p>Les 25 tests du plan s'exécutent avec <b>un seul outil : Playwright</b> (version 1.65), déjà installé dans le projet. Playwright pilote un vrai navigateur, envoie des requêtes HTTP directement à l'API et simule différents écrans et navigateurs : il couvre donc les cinq types de test. Pour les tests structurels, il mesure aussi la couverture du code exécuté dans le navigateur (<code>page.coverage</code>).</p>
+<h2>5.1 Les trois usages de Playwright dans le plan</h2>
+<table><tr><th>Usage</th><th>Ce qu'il fait</th><th>Tests</th><th>Responsable</th></tr>
+<tr><td><b>Navigateur</b></td><td>Ouvre l'application dans Microsoft Edge et rejoue un parcours d'utilisateur : saisir, cliquer, vérifier ce qui s'affiche ; peut mesurer la couverture du code exécuté</td><td>TF-01, TF-02, TF-03, TF-04, TF-05, TST-05, TC-01, TC-03, TM-02, TM-04, TM-05</td><td>M. Hosni Missaoui, M. Aziz Rouissi, M. Bouchahda</td></tr>
+<tr><td><b>Module <code>request</code></b></td><td>Envoie des requêtes HTTP à l'API REST, sans interface, et vérifie le code de réponse, le contenu et le temps de réponse</td><td>TNF-01, TNF-02, TNF-05, TST-01, TST-02, TST-03, TST-04, TC-02, TC-04, TM-01, TM-03, TM-04, TM-05</td><td>M. Bouchahda, M. Aziz Rouissi, M. Hosni Missaoui</td></tr>
+<tr><td><b>Émulation et projets</b></td><td>Simule un écran de smartphone (360 × 800) et rejoue les mêmes tests dans Edge et dans Firefox</td><td>TNF-03, TNF-04, TC-05</td><td>M. Bouchahda, M. Hosni Missaoui</td></tr></table>
+<h2>5.2 Interface graphique et rapports</h2>
+<ul><li><b>UI Mode</b> (<code>npx playwright test --ui</code>) : application graphique qui affiche l'arborescence des tests, les lance d'un clic et montre pour chaque test la liste des actions, une chronologie avec des captures de la page avant et après chaque action, la console et les requêtes réseau.</li>
+<li><b>Rapport HTML</b> (<code>npx playwright show-report</code>) : la liste des tests avec leur statut et leur durée, et pour un test en échec la capture d'écran et la trace de l'exécution.</li>
+<li><b>Ligne de commande</b> (<code>npx playwright test</code>) : exécution de toute la suite, par exemple avant chaque version.</li></ul>
+<h2>5.3 Configuration</h2>
+<p>Le fichier <code>frontend/playwright.plan.config.js</code> configure Playwright pour le plan de test :</p>
+<pre>import { defineConfig } from "@playwright/test";
+
+const BASE_URL = process.env.BASE_URL || "http://localhost:5173";
+
+export default defineConfig({
+  testDir: "./tests/plan",          // fonctionnels/, non-fonctionnels/, structurels/, changements/, maintenance/
+  outputDir: process.env.PW_OUTPUT || "../qa/results/plan-artifacts",
+  timeout: 60000,
+  workers: 1,                       // exécution séquentielle : les tests partagent la même base de données
+  reporter: process.env.PW_NESTED
+    ? [["json"]]
+    : [["list"], ["json", { outputFile: "../qa/results/plan/resultats.json" }], ["html", { outputFolder: "../qa/results/plan-report", open: "never" }]],
+  use: {
+    baseURL: BASE_URL,              // frontend React (Vite)
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
+    viewport: { width: 1440, height: 900 },
+    locale: "fr-FR",
+  },
+  projects: [
+    { name: "edge", use: { channel: "msedge" } },                                            // Microsoft Edge installé sur le poste
+    { name: "firefox", use: { browserName: "firefox" }, grepInvert: /@api|@manuel|@maintenance|@regression|@chromium/ }, // Firefox téléchargé par « npx playwright install firefox »
+  ],
+  webServer: {
+    command: `npx vite --port ${new URL(BASE_URL).port} --strictPort`,
+    url: BASE_URL,
+    reuseExistingServer: true,
+    timeout: 60000,
+  },
+});</pre>
+<table><tr><th>Dossier</th><th>Contenu</th><th>Responsable</th></tr>
+<tr><td><code>tests/plan/fonctionnels/</code></td><td>TF-01, TF-02, TF-03, TF-04, TF-05</td><td>M. Hosni Missaoui</td></tr><tr><td><code>tests/plan/non-fonctionnels/</code></td><td>TNF-01, TNF-02, TNF-03, TNF-04, TNF-05</td><td>M. Bouchahda</td></tr><tr><td><code>tests/plan/structurels/</code></td><td>TST-01, TST-02, TST-03, TST-04, TST-05</td><td>M. Aziz Rouissi</td></tr><tr><td><code>tests/plan/changements/</code></td><td>TC-01, TC-02, TC-03, TC-04, TC-05</td><td>M. Hosni Missaoui</td></tr><tr><td><code>tests/plan/maintenance/</code></td><td>TM-01, TM-02, TM-03, TM-04, TM-05</td><td>M. Bouchahda</td></tr></table>
+<h2>5.4 Exemples de tests prévus</h2>
+<h3>Test fonctionnel — TF-03 (navigateur, valeurs limites)</h3>
+<pre>test("TF-03 : 41 participants pour une salle de 40 places sont refusés", async ({ page }) =&gt; {
+  await connecter(page, PRESIDENT);
+  await page.getByRole("link", { name: "Événements" }).click();
+  await page.getByRole("button", { name: /nouvel événement/i }).click();
+  await remplirEvenement(page, { salle: "Salle 40 places", participants: "41" });
+  await page.getByRole("button", { name: "Créer" }).click();
+  await expect(page.getByRole("alert")).toContainText("entre 0 et 40");
+});</pre>
+<h3>Test non fonctionnel — TNF-01 (performance, module request)</h3>
+<pre>test("TNF-01 : 95 % de 50 requêtes simultanées en moins de 500 ms", async ({ request }) =&gt; {
+  const mesures = await Promise.all(Array.from({ length: 50 }, async () =&gt; {
+    const debut = Date.now();
+    const reponse = await request.get(API + "/clubs");
+    expect(reponse.status()).toBe(200);
+    return Date.now() - debut;
+  }));
+  mesures.sort((a, b) =&gt; a - b);
+  expect(mesures[Math.ceil(0.95 * mesures.length) - 1]).toBeLessThan(500);
+});</pre>
+<h3>Test structurel — TST-04 (chemins du filtre de sécurité, module request)</h3>
+<pre>// Un test par chemin de TokenAuthenticationFilter
+test("TST-04 : un jeton inconnu laisse la requête non authentifiée (401)", async ({ request }) =&gt; {
+  const reponse = await request.post(API + "/rooms", {
+    headers: { Authorization: "Bearer jeton-inconnu" },
+    data: { name: "Salle test", capacity: 10, type: "SALLE" },
+  });
+  expect(reponse.status()).toBe(401);
+});</pre>
+<h3>Test lié aux changements — TC-03 (régression)</h3>
+<pre># Après chaque correctif : rejouer tous les tests fonctionnels, sans les modifier
+npx playwright test tests/fonctionnels --project=edge</pre>
+<h2>5.5 Limites assumées</h2>
+<ul><li><b>Tests unitaires :</b> Playwright teste l'application à travers l'interface et l'API ; les composants isolés ne font pas partie de ce plan.</li>
+<li><b>Couverture :</b> TST-05 mesure la couverture du code du frontend (navigateur Chromium/Edge) ; la couverture du backend est visée par la conception des tests TST-01 à TST-04, sans outil de mesure dédié.</li>
+<li><b>Charge :</b> TNF-01 envoie 50 requêtes simultanées depuis un seul poste ; c'est une mesure de temps de réponse sous charge, plus légère qu'un outil de charge dédié.</li></ul>
+
+<h2>5.6 Installation sur le poste</h2>
+<p>Playwright est installé sur le poste de l'équipe (Windows 11 Pro) comme dépendance de développement du frontend. Les captures ci-dessous sont des captures réelles du poste.</p>
+<table><tr><th>Étape</th><th>Commande</th><th>Rôle</th></tr>
+<tr><td>1. Prérequis</td><td><code>node -v</code> · <code>npm -v</code></td><td>Vérifier Node.js (v24) et npm, nécessaires à Playwright</td></tr>
+<tr><td>2. Installation</td><td><code>npm install --save-dev @playwright/test@1.65.0</code></td><td>Ajouter Playwright au projet (dossier <code>frontend</code>)</td></tr>
+<tr><td>3. Navigateurs</td><td><code>npx playwright install firefox</code></td><td>Télécharger Firefox pour Playwright ; Microsoft Edge, déjà installé, est utilisé directement (<code>channel: "msedge"</code>)</td></tr>
+<tr><td>4. Vérification</td><td><code>npx playwright --version</code> · <code>npx playwright install --list</code></td><td>Contrôler la version et les navigateurs installés</td></tr>
+<tr><td>5. Configuration</td><td><code>playwright.plan.config.js</code> (§ 5.3)</td><td>Dossier des tests, URL de l'application, navigateurs, rapports</td></tr>
+<tr><td>6. Tests du plan</td><td><code>node qa/plan-squelette.mjs</code></td><td>Créer les 25 tests du plan dans <code>tests/plan/</code>, déclarés « à écrire » (<code>test.fixme</code>)</td></tr></table>
+<figure style="width:100%"><img src="captures-outil/c1-installation.png"><figcaption>Figure 2 – Installation de Playwright et du navigateur Firefox, vérification de la version (capture du poste)</figcaption></figure>
+
+<h2>5.7 Environnement de test</h2>
+<table><tr><th>Élément</th><th>Version / valeur</th><th>Rôle</th></tr>
+<tr><td>Système d'exploitation</td><td>Windows 11 Pro</td><td>Poste de test</td></tr>
+<tr><td>Node.js · npm</td><td>24.12.0 · 11.6.2</td><td>Exécution de Playwright et du frontend</td></tr>
+<tr><td>Playwright (@playwright/test)</td><td>1.65.0</td><td>Outil de test</td></tr>
+<tr><td>Microsoft Edge</td><td>157.0</td><td>Navigateur du projet <code>edge</code></td></tr>
+<tr><td>Firefox (Playwright)</td><td>build 1572</td><td>Navigateur du projet <code>firefox</code></td></tr>
+<tr><td>Java (OpenJDK)</td><td>17.0.18</td><td>Backend Spring Boot (port 9090)</td></tr>
+<tr><td>Docker · MySQL</td><td>29.7.2 · MySQL 8.4 (conteneur)</td><td>Base de données de test (port 3306)</td></tr>
+<tr><td>Vite</td><td>8</td><td>Frontend React (port 5173), lancé automatiquement par Playwright (<code>webServer</code>)</td></tr>
+<tr><td>Visual Studio Code</td><td>1.145</td><td>Écriture des tests</td></tr></table>
+<figure style="width:100%"><img src="captures-outil/c2-environnement.png"><figcaption>Figure 3 – Environnement de test du poste : versions, navigateurs de Playwright, dossiers et configuration du plan</figcaption></figure>
+
+<h2>5.8 Les tests du plan dans Playwright (état au CR2)</h2>
+<p>Playwright reconnaît les 25 tests du plan, dans les cinq dossiers, pour chacun des deux navigateurs (50 exécutions prévues). Au moment du CR2, ils étaient déclarés « à écrire » (<code>test.fixme</code>) ; ils ont ensuite été écrits puis exécutés (chapitre 11).</p>
+<figure style="width:100%"><img src="captures-outil/c3-liste.png"><figcaption>Figure 4 – Liste des 25 tests du plan par Playwright (npx playwright test --list)</figcaption></figure>
+<figure style="width:100%"><img src="captures-outil/c4-uimode.png"><figcaption>Figure 5 – Interface graphique de Playwright (UI Mode) : arborescence des tests du plan, par type</figcaption></figure>
+<figure style="width:100%"><img src="captures-outil/c5-uimode-test.png"><figcaption>Figure 6 – UI Mode : fiche du test TST-01 — source, responsable et exigences en annotations, statut « Did not run »</figcaption></figure>
+
+<h1>6. Le plan de test dans l'outil de gestion</h1>
+<p>Le plan de test est livré sous deux formes : ce document, et sa saisie dans l'outil de gestion des tests (GitHub), où il est consultable à l'adresse <code>github.com/azizrouissi19-code/enicar-club-management-qa/milestone/4</code>. Chacun des 25 tests y est une issue assignée à son responsable et rangée dans le jalon de la campagne.</p>
+<table><tr><th>Élément GitHub</th><th>Contenu</th></tr>
+<tr><td>Jalon</td><td>« CR2 — Plan de test » : regroupe les 25 tests de la campagne</td></tr>
+<tr><td>Issues</td><td>25 issues : 5 <code>[TF-xx]</code>, 5 <code>[TNF-xx]</code>, 5 <code>[TST-xx]</code>, 5 <code>[TC-xx]</code>, 5 <code>[TM-xx]</code></td></tr>
+<tr><td>Libellés</td><td>type : <code>type: fonctionnel</code>, <code>type: non fonctionnel</code>, <code>type: structurel</code>, <code>type: changements</code>, <code>type: maintenance</code> ; niveau : <code>niveau: intégration</code>, <code>niveau: système</code>, <code>niveau: acceptation</code> ; équipe : <code>équipe boîte noire</code>, <code>équipe boîte blanche</code> ; responsable : <code>responsable: …</code></td></tr>
+<tr><td>Assignation</td><td>Tests fonctionnels : M. Hosni Missaoui · Tests non fonctionnels : M. Bouchahda · Tests structurels : M. Aziz Rouissi · Tests liés aux changements : M. Hosni Missaoui · Tests de maintenance : M. Bouchahda</td></tr>
+<tr><td>Tableau Projects</td><td>Les 25 tests dans la colonne « À faire » au début de la campagne</td></tr></table>
+<figure style="width:100%"><img src="captures-outil/g1-jalon.png"><figcaption>Figure 7 – Le jalon « CR2 — Plan de test » dans GitHub : les 25 tests, avec leurs libellés de type, de niveau, d'équipe et de responsable</figcaption></figure>
+<figure style="width:100%"><img src="captures-outil/g2-projects.png"><figcaption>Figure 8 – Le tableau GitHub Projects « CR2 — Plan de test » : les 25 tests dans la colonne Todo</figcaption></figure>
+<p class="note">Seuls les membres invités comme collaborateurs du dépôt peuvent être assignés à une issue. En attendant l'invitation des deux membres, le libellé <code>responsable: …</code> indique le responsable de chaque test.</p>
+<h3>Exemple de fiche de test dans l'outil : issue [TST-01]</h3>
+<pre>Titre : [TST-01] Décisions de ReservationController.createReservation
+Libellés : type: structurel · niveau: intégration · équipe boîte blanche · responsable: Aziz Rouissi          Assignée à : Mohamed Aziz Rouissi          Jalon : CR2 — Plan de test
+
+| Niveau      | Technique                                          | Outil                        |
+|-------------|----------------------------------------------------|------------------------------|
+| Intégration | Couverture des décisions (boîte blanche)           | Playwright — module request  |
+
+Décisions du code à couvrir (vraie et fausse au moins une fois) :
+  type = ROOM ?   type = EQUIPMENT ?   ressource existante ?   déjà réservée à cette date ?
+Vérifie : EF-09 (Réservation de ressources), ENF-02 (Sécurité et robustesse de l'API)
+Résultat attendu : 200 PENDING ; 400 ressource inexistante ou type inconnu ; 409 double réservation.
+Fichier : frontend/tests/plan/structurels/TST.spec.js</pre>
+<figure style="width:100%"><img src="captures-outil/g3-issue-TST01.png"><figcaption>Figure 9 – La fiche du test TST-01 dans GitHub (issue #84)</figcaption></figure>
+
+<section class="part"><div class="k">PARTIE 3 — COMPLÉMENTS DU RAPPORT</div><div class="t">Besoins, architecture, conception et revue</div><ul><li>7. Spécification des besoins</li><li>8. Architecture</li><li>9. Conception</li><li>10. Revue formelle du rapport</li></ul></section>
+<h1>7. Spécification des besoins</h1>
+<p>Chaque exigence a un identifiant unique, repris dans les cas de test pour assurer la traçabilité. La criticité (critique, majeure, mineure) oriente l'effort de test.</p>
+<h2>7.1 Exigences fonctionnelles</h2>
+<table><tr><th>Réf.</th><th>Exigence</th><th>Description</th><th>Criticité</th></tr>
+<tr><td>EF-01</td><td>Authentification</td><td>Connexion par e-mail et mot de passe ; le jeton et le profil sont conservés pendant la session ; déconnexion. En cas d'échec, un message explicite reste affiché.</td><td>Critique</td></tr><tr><td>EF-02</td><td>Inscription d'un étudiant</td><td>Un étudiant s'inscrit avec un nom, une adresse institutionnelle @enicar.tn unique et un mot de passe d'au moins 6 caractères ; il reçoit le rôle CLUB_MEMBER (le rôle envoyé par le client est ignoré).</td><td>Majeure</td></tr><tr><td>EF-03</td><td>Rôles et contrôle d'accès</td><td>Trois rôles : ADMINISTRATOR, CLUB_PRESIDENT, CLUB_MEMBER. Toute page exige une session. Clubs, salles, équipements et validation des réservations sont réservés à l'administrateur ; la création d'événements au président (pour son club) et à l'administrateur.</td><td>Critique</td></tr><tr><td>EF-04</td><td>Tableau de bord</td><td>Statistiques (clubs, événements, salles, membres) et listes récentes calculées à partir des données réelles de la base.</td><td>Majeure</td></tr><tr><td>EF-05</td><td>Gestion des clubs</td><td>Consultation par tous. Création par l'administrateur avec création du compte du président (e-mail unique, nom de club obligatoire). Suppression par l'administrateur.</td><td>Critique</td></tr><tr><td>EF-06</td><td>Gestion des événements</td><td>Le président crée un événement pour son club : titre, salle existante, date future, participants entre 0 et la capacité de la salle. Statut initial PENDING.</td><td>Critique</td></tr><tr><td>EF-07</td><td>Gestion des salles</td><td>L'administrateur ajoute une salle : nom, capacité strictement positive, type AMPHI / SALLE / LABO.</td><td>Majeure</td></tr><tr><td>EF-08</td><td>Gestion des équipements</td><td>L'administrateur ajoute un équipement (nom, type) ; statut initial AVAILABLE.</td><td>Mineure</td></tr><tr><td>EF-09</td><td>Réservation de ressources</td><td>Un membre réserve une ressource existante (salle ou équipement) à une date. Pas de double réservation d'une ressource à la même date. L'administrateur approuve ou rejette (PENDING → APPROVED / REJECTED).</td><td>Critique</td></tr><tr><td>EF-10</td><td>Profil, paramètres et notifications</td><td>Consultation du profil ; paramètres et notifications fonctionnels (pas de données fixes).</td><td>Mineure</td></tr></table>
+<h2>7.2 Exigences non fonctionnelles</h2>
+<table><tr><th>Réf.</th><th>Exigence</th><th>Catégorie</th><th>Description (mesurable)</th><th>Criticité</th></tr>
+<tr><td>ENF-01</td><td>Sécurité des identifiants</td><td>Sécurité</td><td>Mots de passe hachés (BCrypt). Le hash n'est jamais renvoyé par l'API ni stocké dans le navigateur.</td><td>Critique</td></tr><tr><td>ENF-02</td><td>Sécurité et robustesse de l'API</td><td>Sécurité</td><td>Jeton vérifié à chaque requête ; non authentifié → 401 ; non autorisé → 403 ; entrée invalide → 4xx, jamais 500.</td><td>Critique</td></tr><tr><td>ENF-03</td><td>Performance</td><td>Performance</td><td>95 % des requêtes en moins de 500 ms avec 50 utilisateurs simultanés.</td><td>Majeure</td></tr><tr><td>ENF-04</td><td>Utilisabilité et affichage mobile</td><td>Utilisabilité</td><td>Messages d'erreur visibles ; utilisable sur smartphone 360 px (zone de contenu ≥ 80 % de la largeur, sans défilement horizontal).</td><td>Majeure</td></tr><tr><td>ENF-05</td><td>Compatibilité navigateurs</td><td>Compatibilité</td><td>Fonctionnement identique sous Edge (Chromium) et Firefox.</td><td>Mineure</td></tr><tr><td>ENF-06</td><td>Maintenabilité</td><td>Maintenabilité</td><td>0 erreur ESLint ; analyse PMD ; couverture des tests ≥ 70 % des instructions (frontend et backend).</td><td>Mineure</td></tr><tr><td>ENF-07</td><td>Sécurité des dépendances</td><td>Sécurité</td><td>Aucune vulnérabilité connue de sévérité haute ou critique dans les dépendances de production.</td><td>Majeure</td></tr><tr><td>ENF-08</td><td>Persistance des données</td><td>Fiabilité</td><td>Les données sont conservées après un redémarrage du backend.</td><td>Majeure</td></tr><tr><td>ENF-09</td><td>Configuration sécurisée</td><td>Sécurité</td><td>Secrets hors du code source ; CORS limité au frontend ; pas de journalisation SQL en production.</td><td>Majeure</td></tr><tr><td>ENF-10</td><td>Portabilité de la base de données</td><td>Portabilité</td><td>Fonctionne avec MySQL 8 et avec MariaDB (XAMPP), sans modification du code.</td><td>Mineure</td></tr></table>
+<h2>7.3 Règles de gestion</h2>
+<table><tr><th>Règle</th><th>Exigence</th></tr>
+<tr><td>Seules les adresses se terminant par @enicar.tn peuvent s'inscrire ; mot de passe d'au moins 6 caractères</td><td>EF-02</td></tr>
+<tr><td>Un nouvel inscrit reçoit toujours le rôle CLUB_MEMBER, quel que soit le rôle envoyé</td><td>EF-02</td></tr>
+<tr><td>L'e-mail du président d'un nouveau club ne doit pas déjà exister</td><td>EF-05</td></tr>
+<tr><td>Un événement a lieu dans une salle existante, à une date future, avec 0 à N participants (N = capacité de la salle)</td><td>EF-06</td></tr>
+<tr><td>La capacité d'une salle est strictement positive</td><td>EF-07</td></tr>
+<tr><td>Une ressource ne peut être réservée qu'une fois par date (hors réservations rejetées)</td><td>EF-09</td></tr>
+<tr><td>Toute réservation commence à PENDING ; seule l'administration la passe à APPROVED ou REJECTED</td><td>EF-09</td></tr></table>
+
+<h1>8. Architecture</h1>
+<h2>8.1 Architecture générale</h2>
+<p>La plateforme suit une architecture en trois couches. Le navigateur exécute une application React (SPA) qui appelle une API REST Spring Boot. L'API applique la sécurité et les règles métier, puis lit et écrit les données dans MySQL par Spring Data JPA.</p>
+<figure style="width:50%"><img src="conception/architecture.svg"><figcaption>Figure 10 – Architecture générale en trois couches</figcaption></figure>
+<h2>8.2 Technologies</h2>
+<table><tr><th>Couche</th><th>Technologies</th><th>Rôle</th></tr>
+<tr><td>Présentation</td><td>React 19, Vite 8, React Router 7, Axios, Tailwind CSS</td><td>Pages, navigation, appels à l'API, affichage responsive</td></tr>
+<tr><td>Métier</td><td>Java 17, Spring Boot 4, Spring Web MVC, Spring Security, Lombok</td><td>API REST, authentification, contrôle d'accès, règles métier</td></tr>
+<tr><td>Données</td><td>Spring Data JPA, Hibernate 7, MySQL 8 (ou XAMPP)</td><td>Persistance, schéma généré par Hibernate</td></tr>
+<tr><td>Outillage</td><td>Maven, npm, Docker, Git / GitHub</td><td>Construction, dépendances, base de données de test, versionnement</td></tr></table>
+<h2>8.3 Architecture du backend</h2>
+<pre>backend/src/main/java/com/example/backend/
+├── BackendApplication.java        démarrage de Spring Boot
+├── DataLoader.java                données initiales (admin, président, club IEEE, salle, équipements)
+├── security/   SecurityConfig, TokenService, TokenAuthenticationFilter   authentification et règles d'accès
+├── controller/ AuthController, ClubController, EventController,          points d'entrée REST
+│               RoomController, EquipmentController, ReservationController
+├── repository/ UserRepository, ClubRepository, EventRepository, …       accès aux données (Spring Data JPA)
+├── model/      User, Club, Event, Room, Equipment, Reservation          entités JPA
+├── dto/        ClubCreationRequest                                      données reçues à la création d'un club
+└── web/        ApiError, ApiExceptionHandler                            erreurs renvoyées au client (400, 404, 409)</pre>
+<p>Chaque requête traverse le filtre de jetons, puis les règles d'accès de <code>SecurityConfig</code>, avant d'atteindre le contrôleur. Les contrôleurs vérifient les règles métier et renvoient des erreurs explicites (400, 404, 409) plutôt qu'une erreur serveur.</p>
+<h2>8.4 Architecture du frontend</h2>
+<pre>frontend/src/
+├── main.jsx, App.jsx        démarrage et routes (React Router)
+├── api/        axios.js (client HTTP, jeton), errors.js (messages d'erreur)
+├── context/    AuthContext.jsx, useAuth.js     session de l'utilisateur
+├── components/ Layout, Sidebar, ProtectedRoute, ErrorAlert
+└── pages/      Login, Register, Dashboard, Clubs, Events, Rooms, Equipment,
+                Reservations, Profile, Settings, Notifications</pre>
+<p><code>ProtectedRoute</code> redirige vers la page de connexion toute personne non connectée. Les pages affichent ou masquent les actions selon le rôle de l'utilisateur ; l'API applique de nouveau ces règles côté serveur.</p>
+<h2>8.5 API REST</h2>
+<table><tr><th>Méthode</th><th>Chemin</th><th>Description</th><th>Accès</th></tr>
+<tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Inscription d'un étudiant (rôle CLUB_MEMBER)</td><td>Public</td></tr><tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Connexion : renvoie un jeton et le profil</td><td>Public</td></tr><tr><td><code>GET</code></td><td><code>/api/clubs</code></td><td>Liste des clubs</td><td>Public</td></tr><tr><td><code>POST</code></td><td><code>/api/clubs</code></td><td>Création d'un club et du compte de son président</td><td>ADMINISTRATOR</td></tr><tr><td><code>DELETE</code></td><td><code>/api/clubs/{id}</code></td><td>Suppression d'un club</td><td>ADMINISTRATOR</td></tr><tr><td><code>GET</code></td><td><code>/api/events</code></td><td>Liste des événements</td><td>Public</td></tr><tr><td><code>POST</code></td><td><code>/api/events</code></td><td>Création d'un événement (statut PENDING)</td><td>CLUB_PRESIDENT, ADMINISTRATOR</td></tr><tr><td><code>DELETE</code></td><td><code>/api/events/{id}</code></td><td>Suppression d'un événement</td><td>CLUB_PRESIDENT, ADMINISTRATOR</td></tr><tr><td><code>GET</code></td><td><code>/api/rooms</code></td><td>Liste des salles</td><td>Public</td></tr><tr><td><code>POST · DELETE</code></td><td><code>/api/rooms</code></td><td>Ajout et suppression d'une salle</td><td>ADMINISTRATOR</td></tr><tr><td><code>GET</code></td><td><code>/api/equipment</code></td><td>Liste des équipements</td><td>Public</td></tr><tr><td><code>POST · DELETE</code></td><td><code>/api/equipment</code></td><td>Ajout et suppression d'un équipement</td><td>ADMINISTRATOR</td></tr><tr><td><code>GET</code></td><td><code>/api/reservations</code></td><td>Liste des réservations</td><td>Utilisateur connecté</td></tr><tr><td><code>POST</code></td><td><code>/api/reservations</code></td><td>Demande de réservation d'une salle ou d'un équipement</td><td>Utilisateur connecté</td></tr><tr><td><code>PUT</code></td><td><code>/api/reservations/{id}/status</code></td><td>Approbation ou rejet d'une réservation</td><td>ADMINISTRATOR</td></tr></table>
+<h2>8.6 Sécurité</h2>
+<ul><li><b>Mots de passe :</b> hachés avec BCrypt ; le hash n'est jamais renvoyé par l'API.</li>
+<li><b>Authentification :</b> à la connexion, le serveur délivre un jeton aléatoire de 256 bits ; le client l'envoie dans l'en-tête <code>Authorization: Bearer</code>, et le filtre le vérifie à chaque requête.</li>
+<li><b>Autorisation :</b> règles par rôle dans <code>SecurityConfig</code> ; une requête sans jeton reçoit 401, une requête d'un rôle non autorisé reçoit 403.</li>
+<li><b>CORS :</b> seule l'origine du frontend est autorisée (configurable).</li>
+<li><b>Configuration :</b> identifiants de la base lus dans des variables d'environnement.</li></ul>
+<h2>8.7 Déploiement</h2>
+<figure style="width:85%"><img src="conception/deploiement.svg"><figcaption>Figure 11 – Diagramme de déploiement (environnement de développement et de test)</figcaption></figure>
+
+<h1>9. Conception</h1>
+<h2>9.1 Diagramme de cas d'utilisation</h2>
+<figure style="width:72%"><img src="conception/casUtilisation.svg"><figcaption>Figure 12 – Diagramme de cas d'utilisation</figcaption></figure>
+<h3>Description textuelle : « Réserver une salle ou un équipement »</h3>
+<table><tr><th style="width:24%">Élément</th><th>Description</th></tr>
+<tr><td>Acteur principal</td><td>Membre de club (le président hérite de ce cas)</td></tr>
+<tr><td>Préconditions</td><td>Le membre est connecté ; la ressource existe</td></tr>
+<tr><td>Scénario nominal</td><td>1. Le membre ouvre « Réservations » et clique sur « Nouvelle réservation ». 2. Il choisit le type (salle ou équipement), la ressource et la date. 3. Le système vérifie que la ressource existe et qu'elle est libre à cette date. 4. Le système enregistre la réservation avec le statut PENDING et l'affiche.</td></tr>
+<tr><td>Scénarios alternatifs</td><td>3a. Ressource déjà réservée à cette date : message « Ressource déjà réservée », rien n'est enregistré. 3b. Ressource inexistante : message d'erreur.</td></tr>
+<tr><td>Postcondition</td><td>Une réservation PENDING attend la décision de l'administration</td></tr>
+<tr><td>Exigences</td><td>EF-09, EF-03</td></tr></table>
+<h2>9.2 Diagramme de classes</h2>
+<figure style="width:92%"><img src="conception/classes.svg"><figcaption>Figure 13 – Diagramme de classes du domaine</figcaption></figure>
+<p>Les associations sont portées par des identifiants : un club référence son président (<code>presidentId</code>) et ses membres (<code>members</code>) ; un événement référence son club et sa salle ; une réservation référence son club et la ressource réservée (<code>resourceType</code> + <code>resourceId</code>).</p>
+<h2>9.3 Modèle de données</h2>
+<figure style="width:80%"><img src="conception/donnees.svg"><figcaption>Figure 14 – Modèle physique des données (MySQL)</figcaption></figure>
+<h2>9.4 Diagrammes de séquence</h2>
+<figure style="width:100%"><img src="conception/sequenceConnexion.svg"><figcaption>Figure 15 – Diagramme de séquence : connexion</figcaption></figure>
+<figure style="width:100%"><img src="conception/sequenceReservation.svg"><figcaption>Figure 16 – Diagramme de séquence : réservation par un membre et approbation par l'administration</figcaption></figure>
+<h2>9.5 Diagramme d'états : réservation</h2>
+<figure style="width:80%"><img src="conception/etatsReservation.svg"><figcaption>Figure 17 – Cycle de vie d'une réservation</figcaption></figure>
+
+<h1>10. Revue formelle du rapport</h1>
+<p>Le rapport (CR1, CR2 et compléments) est soumis à une <b>revue formelle</b> : une technique de test statique, sans exécuter le code, qui examine un document selon un processus défini, avec des rôles, une liste de contrôle et un compte rendu écrit.</p>
+<h2>10.1 Revue informelle et revue formelle</h2>
+<table><tr><th>Critère</th><th>Revue informelle</th><th>Revue formelle</th></tr>
+<tr><td>Processus</td><td>Libre, sans étapes fixées</td><td>Étapes définies : planification, lancement, préparation, réunion, correction, suivi</td></tr>
+<tr><td>Rôles</td><td>Un collègue relit</td><td>Auteur, modérateur, relecteurs, secrétaire</td></tr>
+<tr><td>Support</td><td>Remarques orales</td><td>Liste de contrôle et fiche d'anomalies de revue</td></tr>
+<tr><td>Résultat</td><td>Non tracé</td><td>Compte rendu écrit, décision (accepté, accepté avec corrections, à revoir)</td></tr></table>
+<h2>10.2 Rôles</h2>
+<table><tr><th>Rôle</th><th>Personne</th><th>Responsabilité</th></tr>
+<tr><td>Auteur</td><td>Mohamed Aziz Rouissi</td><td>Présente le rapport et corrige les anomalies relevées</td></tr>
+<tr><td>Modérateur</td><td>M. Jaidi (encadrant)</td><td>Conduit la réunion, veille au respect du processus, décide de l'issue de la revue</td></tr>
+<tr><td>Relecteurs</td><td>Mohamed Bouchahda, Mohamed Hosni Missaoui</td><td>Examinent le rapport avant la réunion avec la liste de contrôle</td></tr>
+<tr><td>Secrétaire</td><td>Mohamed Bouchahda</td><td>Consigne les anomalies et les décisions dans la fiche de revue</td></tr></table>
+<h2>10.3 Étapes</h2>
+<table><tr><th>Étape</th><th>Activité</th></tr>
+<tr><td>1. Planification</td><td>Choix du document (version du rapport), des rôles, des critères d'entrée et de la date</td></tr>
+<tr><td>2. Lancement</td><td>Présentation des objectifs, de la liste de contrôle et du rapport aux relecteurs</td></tr>
+<tr><td>3. Préparation individuelle</td><td>Chaque relecteur examine le rapport et note ses anomalies</td></tr>
+<tr><td>4. Réunion de revue</td><td>Les anomalies sont discutées, classées par gravité et consignées</td></tr>
+<tr><td>5. Correction</td><td>L'auteur corrige le rapport</td></tr>
+<tr><td>6. Suivi</td><td>Le modérateur vérifie les corrections et clôt la revue</td></tr></table>
+<h2>10.4 Liste de contrôle</h2>
+<table><tr><th>N°</th><th>Point de contrôle</th></tr>
+<tr><td>1</td><td>Chaque exigence a un identifiant unique et un critère vérifiable</td></tr>
+<tr><td>2</td><td>Chaque exigence critique est vérifiée par au moins un test (matrice de traçabilité)</td></tr>
+<tr><td>3</td><td>Chaque test a un résultat attendu précis, une technique, un niveau et un responsable</td></tr>
+<tr><td>4</td><td>Les diagrammes de conception sont cohérents entre eux et avec l'API décrite</td></tr>
+<tr><td>5</td><td>Les critères d'entrée et de sortie sont mesurables</td></tr>
+<tr><td>6</td><td>Le vocabulaire est le même dans tout le rapport (noms des profils, des statuts, des tests)</td></tr></table>
+<h2>10.5 Fiche d'anomalies de revue</h2>
+<table><tr><th>N°</th><th>Section</th><th>Description de l'anomalie</th><th>Gravité</th><th>Relevée par</th><th>Statut</th></tr>
+<tr><td>R-01</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>R-02</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>R-03</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class="note">La fiche est remplie pendant la réunion de revue. Décision finale : ☐ accepté · ☐ accepté avec corrections · ☐ à revoir.</p>
+<section class="part"><div class="k">PARTIE 4 — EXÉCUTION DU PLAN DE TEST (OBJECTIF 5)</div><div class="t">Exécution, résultats et anomalies</div><ul><li>11. Exécution du plan de test</li><li>12. Conclusion</li></ul></section>
+<h1>11. Exécution du plan de test</h1>
+<p>Le plan de test a été exécuté le 6 déc. 2026 sur le poste de l'équipe, avec Playwright 1.65 (Edge 157 et Firefox), le backend Spring Boot réel et la base MySQL 8.4 en conteneur. L'exécution combine des <b>techniques statiques</b> (sans exécuter le code) et <b>dynamiques</b> (en exécutant l'application), des <b>tests automatisés</b> et des <b>étapes manuelles</b>.</p>
+
+<h2>11.1 Déroulement : quatre itérations</h2>
+<table><tr><th>Itération</th><th>Version testée</th><th>Tests exécutés</th><th>Bilan</th></tr>
+<tr><td style="white-space:nowrap"><b>1</b></td><td>v1.0.2</td><td>Tests fonctionnels, non fonctionnels et structurels (Edge + Firefox)</td><td>21 exécutions : 18 réussies, 3 en échec (TNF-01, TST-02 : anomalies ANO-20, ANO-21 ; TNF-04 : défaut du script de test, corrigé puis réussi)</td></tr><tr><td style="white-space:nowrap"><b>2</b></td><td>v1.1.0</td><td>Tests liés aux changements : confirmation et régression</td><td>TC-02 à TC-05 réussis (32 tests relancés, tous réussis) ; TC-01 sans objet</td></tr><tr><td style="white-space:nowrap"><b>3</b></td><td>v1.2.0</td><td>Tests de maintenance dans les environnements modifiés</td><td>TM-01, TM-03 réussis ; TM-05 en échec (anomalie ANO-22) ; TM-02 (préparation CORS) et TM-04 (script) en échec, corrigés puis réussis</td></tr><tr><td style="white-space:nowrap"><b>4</b></td><td>v1.2.1</td><td>Confirmation de ANO-22 (TM-05) et régression finale (TC)</td><td>TM-05 réussi ; TC-02 à TC-05 réussis (32 tests relancés, tous réussis)</td></tr></table>
+<table><tr><th>Version</th><th>Contenu</th></tr>
+<tr><td>v1.0.2</td><td>Version de départ, testée à l'itération 1</td></tr>
+<tr><td>v1.1.0</td><td>Corrections de ANO-20 (performance) et ANO-21 (contrôle d'accès)</td></tr>
+<tr><td>v1.2.0</td><td>Évolution de maintenance : statut CANCELLED (objet du test TM-04)</td></tr>
+<tr><td>v1.2.1</td><td>Correction de ANO-22 (adresse de l'API configurable) : version finale</td></tr></table>
+
+<h2>11.2 Tests statiques</h2>
+<p>Les techniques statiques examinent le code et les documents <b>sans exécuter l'application</b>. Elles ont été appliquées avant les tests dynamiques, sur la version v1.0.2.</p>
+<table><tr><th>Technique</th><th>Outil</th><th>Objet examiné</th><th>Résultat</th></tr>
+<tr><td>Revue de code (manuelle)</td><td>Lecture du code par l'équipe boîte blanche</td><td>AuthController, EventController, ReservationController, TokenAuthenticationFilter, Club</td><td>Condition oubliée dans EventController (ANO-21, confirmée par TST-02) ; chargement N+1 des membres d'un club (cause de ANO-20)</td></tr><tr><td>Analyse statique (automatisée)</td><td>ESLint 9</td><td>Frontend (src) et tests (tests/plan) : 27 fichiers</td><td>Code de l'application : 0 erreur. Code des tests : 10 erreurs (motif vide imposé par Playwright, variable process non déclarée, import inutilisé), corrigées : 0 erreur</td></tr><tr><td>Analyse statique (automatisée)</td><td>PMD (maven-pmd-plugin 3.26 : bonnes pratiques, erreurs, sécurité, conception)</td><td>Backend v1.0.2</td><td>4 avertissements de priorité 3 : complexité cyclomatique de register (11) et createEvent (12), classe utilitaire, signature « throws Exception »</td></tr><tr><td>Détection de code dupliqué</td><td>CPD</td><td>Backend v1.0.2</td><td>0 duplication</td></tr><tr><td>Audit des dépendances</td><td>npm audit</td><td>Dépendances du frontend</td><td>Production : 0 vulnérabilité. Outils de développement : 20 (1 critique, 1 élevée, 18 moyennes)</td></tr><tr><td>Revue formelle (manuelle)</td><td>Liste de contrôle du chapitre 10</td><td>Rapport : exigences, plan de test, conception</td><td>Préparée : rôles, étapes, liste de contrôle et fiche de revue (chapitre 10) ; réunion de revue à tenir avec l'encadrant (modérateur)</td></tr></table>
+<p class="note">La revue de code a orienté les tests dynamiques : la condition manquante repérée dans <code>EventController</code> a été transformée en cas de test (TST-02), qui l'a confirmée en exécution.</p>
+
+<h2>11.3 Tests manuels et tests automatisés</h2>
+<table><tr><th>Mode</th><th>Ce qui a été fait</th><th>Tests</th></tr>
+<tr><td><b>Automatisé</b></td><td>Les 25 tests sont des scripts Playwright, relancés à chaque itération par une seule commande ; les tests liés aux changements relancent eux-mêmes les autres tests</td><td>Tous</td></tr>
+<tr><td><b>Manuel</b></td><td>Arrêt puis redémarrage du serveur par le testeur pendant que le test attend (le test compare les données avant et après)</td><td>TNF-05</td></tr>
+<tr><td><b>Manuel</b></td><td>Préparation à la main des environnements modifiés : base MariaDB, copie du frontend mise à jour, conteneur Java 21, nouvelle configuration (procédure en annexe des résultats)</td><td>TM-01, TM-02, TM-03, TM-05</td></tr>
+<tr><td><b>Manuel</b></td><td>Revue de code et revue formelle (techniques statiques)</td><td>§ 11.2</td></tr></table>
+<p>Commandes d'exécution : <code>npx playwright test -c playwright.plan.config.js</code> (toute la suite), <code>--grep @TF</code> (un type de test), <code>--ui</code> (interface graphique).</p>
+<figure style="width:100%"><img src="captures-outil/e1-execution-terminal.png"><figcaption>Figure 18 – Exécution des tests fonctionnels dans Edge et Firefox : 10 réussis (capture du poste)</figcaption></figure>
+
+<h2>11.4 Résultats par test</h2>
+<table class="res"><tr><th>Test</th><th>Résultat obtenu</th><th>Verdict</th><th>Itérations</th><th>Navigateurs</th><th>Mode</th></tr>
+<tr><td style="white-space:nowrap"><b>TF-01</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>Connexion acceptée pour admin@enicar.tn ; « Email ou mot de passe incorrect » pour un mot de passe erroné et pour un e-mail inconnu</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TF-02</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>5 caractères et adresse @gmail.com refusés avec message ; 6 caractères et @enicar.tn acceptés, rôle CLUB_MEMBER</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TF-03</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>41 participants : message « entre 0 et 40 » ; 40 participants : événement créé, statut PENDING</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TF-04</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>Réservation PENDING puis APPROVED par l'administration ; seconde réservation de la même salle à la même date refusée</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2, 3 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TF-05</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>Table de décision respectée pour les 3 profils × 4 actions (12 cas)</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TNF-01</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Itération 1 : p95 = 626 ms (&gt; 500 ms) → ANO-20. Après correction (v1.1.0) : p95 = 354,5 ms, aucune erreur</td><td><span class="v fix">Réussi après correction</span></td><td>1 (échec), 2 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TNF-02</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Aucun champ password, aucun hash BCrypt ni mot de passe en clair dans 4 réponses de l'API</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2, 3 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TNF-03</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>5 pages sans défilement horizontal à 360 px ; contenu ≥ 80 % de la largeur</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge, Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TNF-04</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Résultats identiques dans Edge et Firefox (TF-03 et TF-05). 1re exécution en échec : défaut du script (sélecteur ambigu), corrigé</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge et Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TNF-05</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Clubs, événements, salles et réservations identiques avant et après le redémarrage</td><td><span class="v ok">Réussi</span></td><td>1</td><td>API</td><td>Manuel (arrêt et redémarrage du serveur par le testeur) + automatisé</td></tr><tr><td style="white-space:nowrap"><b>TST-01</b><br><span style="color:#0e7c86;font-size:8pt">M. Aziz Rouissi</span></td><td>11 cas : toutes les décisions prises vraies et fausses (200 PENDING, 400, 409)</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2, 3 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TST-02</b><br><span style="color:#0e7c86;font-size:8pt">M. Aziz Rouissi</span></td><td>13 conditions conformes ; condition oubliée : un président crée un événement pour un autre club (200 au lieu de 403) → ANO-21. Après correction : 403</td><td><span class="v fix">Réussi après correction</span></td><td>1 (échec), 2 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TST-03</b><br><span style="color:#0e7c86;font-size:8pt">M. Aziz Rouissi</span></td><td>8 cas : 6 branches d'erreur → 400 ; chemin nominal : e-mail en minuscules, rôle forcé à CLUB_MEMBER</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TST-04</b><br><span style="color:#0e7c86;font-size:8pt">M. Aziz Rouissi</span></td><td>8 cas : sans en-tête, « Basic », « bearer », jeton inconnu ou vide → 401 ; jeton valide → 200 ou 403 selon le rôle</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2, 3 et 4</td><td>API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TST-05</b><br><span style="color:#0e7c86;font-size:8pt">M. Aziz Rouissi</span></td><td>Couverture des instructions du frontend : 81,1 % à l'itération 1, 81,5 % à l'exécution finale (objectif 70 %) ; 5 fichiers sous 70 % signalés</td><td><span class="v ok">Réussi</span></td><td>1, régressions 2 et 4</td><td>Edge</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TC-01</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>Aucun test fonctionnel en échec lors de l'itération 1 : aucune anomalie fonctionnelle à confirmer</td><td><span class="v na">Sans objet</span></td><td>2 et 4</td><td>—</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TC-02</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>TNF-01 et TST-02, en échec en itération 1, réussis sur v1.1.0 : ANO-20 et ANO-21 confirmées corrigées</td><td><span class="v ok">Réussi</span></td><td>2 et 4</td><td>Edge</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TC-03</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>TF-01 à TF-05 relancés : 5 / 5 réussis</td><td><span class="v ok">Réussi</span></td><td>2 et 4</td><td>Edge</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TC-04</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>TST-01 à TST-04 et TNF-02 relancés : 5 / 5 réussis</td><td><span class="v ok">Réussi</span></td><td>2 et 4</td><td>Edge</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TC-05</b><br><span style="color:#0e7c86;font-size:8pt">M. Hosni Missaoui</span></td><td>Suite complète relancée sur Edge et Firefox : 20 / 20 réussis</td><td><span class="v ok">Réussi</span></td><td>2 et 4</td><td>Edge et Firefox</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TM-01</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Application sur MariaDB 10.4.34 sans modification du code ; régression de l'API 5 / 5 ; données écrites dans MariaDB</td><td><span class="v ok">Réussi</span></td><td>3</td><td>API</td><td>Préparation manuelle + automatisé</td></tr><tr><td style="white-space:nowrap"><b>TM-02</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>React 19.2.5 → 19.3.1, Vite 8.3.8 → 8.4.1, axios 1.21.1 → 1.22.0… ; TF-01 à TF-05 : 5 / 5. 1re exécution : préparation incomplète (CORS), corrigée</td><td><span class="v ok">Réussi</span></td><td>3</td><td>Edge</td><td>Préparation manuelle + automatisé</td></tr><tr><td style="white-space:nowrap"><b>TM-03</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Même jar exécuté par Java 21.0.13 ; régression de l'API 5 / 5</td><td><span class="v ok">Réussi</span></td><td>3</td><td>API</td><td>Préparation manuelle + automatisé</td></tr><tr><td style="white-space:nowrap"><b>TM-04</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>APPROVED → CANCELLED ; la salle annulée est de nouveau réservable ; statut inconnu refusé ; bouton « Annuler » ; régression 2 / 2. 1re exécution : défaut du script, corrigé</td><td><span class="v ok">Réussi</span></td><td>3</td><td>Edge + API</td><td>Automatisé</td></tr><tr><td style="white-space:nowrap"><b>TM-05</b><br><span style="color:#0e7c86;font-size:8pt">M. Bouchahda</span></td><td>Backend : port 9093 et CORS conformes. Frontend : appels toujours vers le port 9090 → ANO-22. Après correction (v1.2.1) : tous les appels vers le port 9093</td><td><span class="v fix">Réussi après correction</span></td><td>3 (échec), 4</td><td>Edge + API</td><td>Préparation manuelle + automatisé</td></tr></table>
+
+<h2>11.5 Synthèse</h2>
+<div class="kpis">
+<div><b>24 / 25</b><span>tests exécutés</span></div>
+<div><b>21</b><span>réussis du premier coup</span></div>
+<div><b>3</b><span>réussis après correction d'une anomalie</span></div>
+<div><b>3</b><span>anomalies détectées et corrigées</span></div>
+</div>
+<table><tr><th>Type de test</th><th>Équipe</th><th>Réussis</th><th>Réussis après correction</th><th>Sans objet</th><th>Anomalies trouvées</th></tr>
+<tr><td>Tests fonctionnels</td><td>Équipe boîte noire</td><td>5</td><td>0</td><td>0</td><td>—</td></tr><tr><td>Tests non fonctionnels</td><td>Équipe boîte noire</td><td>4</td><td>1</td><td>0</td><td>ANO-20</td></tr><tr><td>Tests structurels (boîte blanche)</td><td>Équipe boîte blanche</td><td>4</td><td>1</td><td>0</td><td>ANO-21</td></tr><tr><td>Tests liés aux changements</td><td>Équipe boîte noire</td><td>4</td><td>0</td><td>1</td><td>—</td></tr><tr><td>Tests de maintenance</td><td>Équipe boîte noire</td><td>4</td><td>1</td><td>0</td><td>ANO-22</td></tr></table>
+<p>Chaque type de test a joué son rôle : les tests <b>fonctionnels</b> n'ont trouvé aucun défaut visible par l'utilisateur ; le test <b>non fonctionnel</b> de performance a révélé une lenteur ; le test <b>structurel</b> a trouvé un défaut de contrôle d'accès invisible depuis l'interface ; un test de <b>maintenance</b> a trouvé un défaut de configuration ; les tests <b>liés aux changements</b> ont confirmé les corrections et vérifié l'absence de régression.</p>
+<p class="note">Trois exécutions ont aussi échoué pour une raison extérieure à l'application, puis ont été corrigées et relancées : un sélecteur ambigu dans TNF-04 et TM-04 (défauts des scripts de test) et une préparation incomplète de l'environnement de TM-02 (origine CORS). Elles ne sont pas comptées comme des anomalies.</p>
+
+<h2>11.6 Anomalies</h2>
+<table><tr><th>Anomalie</th><th>Détectée par</th><th>Gravité</th><th>Description et cause</th><th>Correction</th><th>Confirmée par</th></tr>
+<tr><td style="white-space:nowrap"><b>ANO-20</b><br><span style="font-size:8pt">issue #99</span></td><td>TNF-01</td><td>Majeure</td><td><b>Temps de réponse : p95 de 626 ms sous 50 requêtes simultanées (une requête SQL par club)</b><br>Liste des membres (@ElementCollection) chargée club par club : 14 requêtes SQL pour 13 clubs</td><td>@BatchSize : 2 requêtes SQL ; p95 354,5 ms (v1.1.0)</td><td>TC-02</td></tr><tr><td style="white-space:nowrap"><b>ANO-21</b><br><span style="font-size:8pt">issue #100</span></td><td>TST-02</td><td>Critique</td><td><b>Un président peut créer et supprimer les événements d'un autre club</b><br>Aucune condition de createEvent / deleteEvent ne compare le président connecté au président du club (condition oubliée)</td><td>Contrôle du club : 403 pour un autre club (v1.1.0)</td><td>TC-02</td></tr><tr><td style="white-space:nowrap"><b>ANO-22</b><br><span style="font-size:8pt">issue #101</span></td><td>TM-05</td><td>Majeure</td><td><b>L'adresse de l'API est codée en dur dans le frontend : impossible de changer le port du backend</b><br>baseURL fixe dans frontend/src/api/axios.js</td><td>Adresse lue dans VITE_API_URL (v1.2.1)</td><td>TM-05 (itération 4)</td></tr></table>
+<p>Chaque anomalie a suivi le cycle de vie défini au chapitre 3 : issue créée dans GitHub et liée au test et à l'exigence → correction dans un commit contenant « Fixes #n », qui ferme l'issue → test de confirmation → régression.</p>
+<figure style="width:100%"><img src="captures-outil/x4-anomalie-ANO21.png"><figcaption>Figure 19 – L'anomalie ANO-21 dans GitHub (issue #100), fermée par le commit de correction</figcaption></figure>
+
+<h2>11.7 Mesures</h2>
+<h3>Performance (TNF-01) avant et après la correction de ANO-20</h3>
+<table><tr><th>Mesure (50 requêtes simultanées)</th><th>v1.0.2</th><th>v1.1.0</th></tr>
+<tr><td>Requêtes SQL pour GET /api/clubs (13 clubs)</td><td>14</td><td>2</td></tr>
+<tr><td>Temps minimal</td><td>534,6 ms</td><td>201,8 ms</td></tr>
+<tr><td>Temps moyen</td><td>582,4 ms</td><td>286,6 ms</td></tr>
+<tr><td><b>95e centile (objectif &lt; 500 ms)</b></td><td><b>626,4 ms ✗</b></td><td><b>354,5 ms ✓</b></td></tr>
+<tr><td>Erreurs</td><td>0</td><td>0</td></tr></table>
+<h3>Couverture du code du frontend (TST-05)</h3>
+<p>Couverture globale des instructions : <b>81,5 %</b> (objectif 70 %). Fichiers sous 70 %, transmis par l'équipe boîte blanche à l'équipe boîte noire : <code>pages/SettingsPage.jsx</code>, <code>pages/ProfilePage.jsx</code>, <code>pages/EventsPage.jsx</code>, <code>pages/RegisterPage.jsx</code>, <code>pages/NotificationsPage.jsx</code>, <code>components/ErrorAlert.jsx</code>.</p>
+<table><tr><th>Fichier</th><th>Couverture</th><th>Fichier</th><th>Couverture</th></tr>
+<tr><td>pages/SettingsPage.jsx</td><td>50,4 %</td><td>api/axios.js</td><td>88,1 %</td></tr><tr><td>pages/ProfilePage.jsx</td><td>55,2 %</td><td>components/Sidebar.jsx</td><td>94,2 %</td></tr><tr><td>pages/EventsPage.jsx</td><td>56,7 %</td><td>pages/LoginPage.jsx</td><td>94,4 %</td></tr><tr><td>pages/RegisterPage.jsx</td><td>56,9 %</td><td>pages/ClubsPage.jsx</td><td>95,5 %</td></tr><tr><td>pages/NotificationsPage.jsx</td><td>57,9 %</td><td>App.jsx</td><td>95,9 %</td></tr><tr><td>components/ErrorAlert.jsx</td><td>69,7 %</td><td>pages/EquipmentPage.jsx</td><td>95,9 %</td></tr><tr><td>components/ProtectedRoute.jsx</td><td>76,2 %</td><td>pages/RoomsPage.jsx</td><td>96 %</td></tr><tr><td>components/Layout.jsx</td><td>79,6 %</td><td>pages/DashboardPage.jsx</td><td>97,2 %</td></tr><tr><td>pages/ReservationsPage.jsx</td><td>81,4 %</td><td>main.jsx</td><td>100 %</td></tr><tr><td>api/errors.js</td><td>82,7 %</td><td>context/useAuth.js</td><td>100 %</td></tr><tr><td>context/AuthContext.jsx</td><td>85,3 %</td><td></td><td></td></tr></table>
+
+<h2>11.8 Captures de l'exécution</h2>
+<figure style="width:100%"><img src="captures-outil/e2-rapport-html.png"><figcaption>Figure 20 – Rapport HTML de Playwright : exécution finale de la suite sur la version v1.2.1 (24 réussis, 0 en échec, TC-01 sans objet)</figcaption></figure>
+<div class="duo"><figure style="width:100%"><img src="../results/plan/captures/TF-03-1-41-participants-firefox.png"><figcaption>Figure 21 – TF-03 dans Firefox : 41 participants refusés</figcaption></figure><figure style="width:100%"><img src="../results/plan/captures/TF-04-2-reservation-approuvee-edge.png"><figcaption>Figure 22 – TF-04 dans Edge : réservation approuvée</figcaption></figure></div>
+<div class="duo"><figure style="width:46%"><img src="../results/plan/captures/TNF-03-reservations-edge.png"><figcaption>Figure 23 – TNF-03 : affichage sur smartphone (360 × 800)</figcaption></figure><figure style="width:100%"><img src="../results/plan/captures/TM-04-reservation-annulee-edge.png"><figcaption>Figure 24 – TM-04 : réservation annulée (statut CANCELLED)</figcaption></figure></div>
+<figure style="width:100%"><img src="captures-outil/x1-jalon-termine.png"><figcaption>Figure 25 – Le jalon « CR2 — Plan de test » dans GitHub à la fin de la campagne : 28 issues fermées (25 tests et 3 anomalies), avec leur verdict</figcaption></figure>
+<figure style="width:100%"><img src="captures-outil/x3-issue-TST02-resultat.png"><figcaption>Figure 26 – Résultat d'exécution enregistré dans la fiche du test TST-02 (issue #85)</figcaption></figure>
+
+<h2>11.9 Critères de sortie</h2>
+<table><tr><th>Critère de sortie (§ 4.15)</th><th>Résultat</th><th>Atteint</th></tr>
+<tr><td>100 % des tests exécutés</td><td>24 tests exécutés ; TC-01 sans objet (aucune anomalie fonctionnelle à confirmer)</td><td>✓</td></tr>
+<tr><td>Aucune anomalie critique ou majeure ouverte</td><td>3 anomalies (1 critique, 2 majeures), toutes corrigées et confirmées</td><td>✓</td></tr>
+<tr><td>100 % des exigences critiques couvertes</td><td>7 exigences critiques, toutes vérifiées par au moins un test réussi</td><td>✓</td></tr>
+<tr><td>Couverture des instructions ≥ 70 %</td><td>81,5 % (TST-05)</td><td>✓</td></tr>
+<tr><td>95e centile du temps de réponse &lt; 500 ms</td><td>354,5 ms après correction (TNF-01)</td><td>✓</td></tr></table>
+<p><b>Verdict :</b> les critères de sortie sont atteints sur la version <b>v1.2.1</b>.</p>
+
+<h1>12. Conclusion</h1>
+<p>Nous avons choisi de tester la plateforme de gestion des clubs de l'ENICarthage et en avons exprimé les besoins sous forme de 20 exigences vérifiables. GitHub nous a servi d'outil de gestion des tests : chaque exigence, chaque test et chaque anomalie y est une issue, et les liens entre eux assurent la traçabilité. Le plan de test prévoit 25 tests, 5 pour chacun des 5 types du cours, répartis entre une équipe boîte noire (Mohamed Hosni Missaoui, Mohamed Bouchahda) et une équipe boîte blanche (Mohamed Aziz Rouissi), tous exécutés avec un seul outil, Playwright.</p>
+<p>L'exécution, en quatre itérations, a associé des techniques statiques (revue de code, ESLint, PMD, CPD, audit des dépendances) et dynamiques, des tests automatisés et des étapes manuelles. Elle a détecté <b>3 anomalies</b> que les tests fonctionnels ne voyaient pas : une lenteur due à une requête SQL par club (test de performance), un contrôle d'accès oublié dans l'API (test structurel, boîte blanche) et une adresse d'API codée en dur (test de maintenance). Toutes ont été corrigées, confirmées par des tests de confirmation et suivies de tests de régression. La version finale v1.2.1 atteint tous les critères de sortie : couverture de 81,5 %, temps de réponse au 95e centile de 354,5 ms et aucune anomalie ouverte.</p>
+<p>Ce travail montre l'intérêt de combiner les types de test : chaque type a trouvé ce que les autres ne pouvaient pas voir. Les limites restent les tests unitaires (hors de ce plan), une mesure de charge depuis un seul poste, et les exigences de criticité mineure non couvertes (équipements, profil et notifications).</p>
+</body></html>
