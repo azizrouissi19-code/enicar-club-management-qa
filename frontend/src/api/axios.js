@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:9090/api",
+  // ANO-22 : adresse de l'API configurable (VITE_API_URL), valeur par défaut pour le développement
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:9090/api",
   headers: { "Content-Type": "application/json" },
 });
 
