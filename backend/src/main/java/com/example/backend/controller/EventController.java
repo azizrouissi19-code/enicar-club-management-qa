@@ -2,6 +2,7 @@ package com.example.backend.controller;
 
 import com.example.backend.model.Event;
 import com.example.backend.model.Room;
+import com.example.backend.model.User;
 import com.example.backend.repository.ClubRepository;
 import com.example.backend.repository.EventRepository;
 import com.example.backend.repository.RoomRepository;
@@ -10,6 +11,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -31,7 +33,7 @@ public class EventController {
     }
 
     @PostMapping
-    public Event createEvent(@RequestBody Event event) {
+    public Event createEvent(@RequestBody Event event, @AuthenticationPrincipal User user) {
         // ANO-04 : règles métier de l'exigence EF-06
         if (ApiError.isBlank(event.getTitle())) {
             throw ApiError.badRequest("Le titre est obligatoire");
@@ -39,6 +41,7 @@ public class EventController {
         if (event.getClubId() == null || !clubRepository.existsById(event.getClubId())) {
             throw ApiError.badRequest("Club inexistant");
         }
+        verifierClub(user, event.getClubId());
         Room room = roomRepository.findFirstByName(event.getRoom())
             .orElseThrow(() -> ApiError.badRequest("Salle inexistante : " + event.getRoom()));
         int attendees = event.getAttendees() == null ? 0 : event.getAttendees();
@@ -53,6 +56,14 @@ public class EventController {
         return eventRepository.save(event);
     }
 
+    /** ANO-21 (EF-06) : un président ne gère que les événements de son propre club ; l'administration gère tous les clubs */
+    private void verifierClub(User user, Long clubId) {
+        if (user != null && "CLUB_PRESIDENT".equals(user.getRole())
+                && clubRepository.findById(clubId).map(c -> !user.getId().equals(c.getPresidentId())).orElse(true)) {
+            throw ApiError.forbidden("Un président ne peut gérer que les événements de son club");
+        }
+    }
+
     private static LocalDate parseDate(String date) {
         if (date == null) {
             throw ApiError.badRequest("La date est obligatoire");
@@ -65,7 +76,9 @@ public class EventController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteEvent(@PathVariable Long id) {
+    public void deleteEvent(@PathVariable Long id, @AuthenticationPrincipal User user) {
+        Event event = eventRepository.findById(id).orElseThrow(() -> ApiError.notFound("Événement introuvable : " + id));
+        verifierClub(user, event.getClubId());
         eventRepository.deleteById(id);
     }
 }
